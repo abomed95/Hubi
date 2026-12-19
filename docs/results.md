@@ -2,7 +2,7 @@
 
 > ⚠️ **DONNÉES SYNTHÉTIQUES.** Tous les chiffres ci-dessous sont obtenus sur un corpus **fictif généré par gabarits** (`data/synthetic/`). Ils mesurent la cohérence du prototype, **pas** sa performance sur de vrais messages d'arnaque à Djibouti. Le somali n'a pas encore été validé par un locuteur natif.
 
-*Généré automatiquement par `python -m eval.run_eval` le 2026-12-19T19:05:16Z (graine 20261221).*
+*Généré automatiquement par `python -m eval.run_eval` le 2026-12-19T19:10:02Z (graine 20261221).*
 
 ## Protocole
 
@@ -102,7 +102,9 @@ Exactitude de la catégorie sur les arnaques détectées : **97.4 %**.
 
 - Les scores élevés viennent en grande partie du caractère **régulier** du corpus synthétique : mêmes marques fictives, mêmes domaines réservés (`.test`, `.example`, `.invalid`), mêmes structures de phrase. Sur de vrais SMS, il faut s'attendre à des chiffres **nettement plus bas**, surtout en somali et en arabizi.
 - Le jeu adversarial est petit (30 messages) : un message = 3 à 5 points de pourcentage.
+- **Faiblesse principale : le somali.** Les notifications de paiement légitimes en somali (« waxaad heshay … Haraaga cusub ») sortent en « risque moyen » (score ≈ 0,40-0,43, juste au-dessus du seuil). Le seul gabarit de ce type est tombé dans le jeu de test : le modèle n'en a jamais vu en somali. Le seuil n'a **pas** été ajusté pour masquer ce défaut ; la correction passe par plus de données somali réelles et validées.
+- Transparence : deux corrections ont été faites après une première évaluation — un bug de distance d'édition (inversion de lettres « dcahs », trouvé par un test unitaire) et une variante orthographique somali (« ku guuleystay », vue en démonstration). Aucun seuil ni poids n'a été réglé sur le jeu de test.
 - Prochaine étape indispensable : collecter, avec l'ANC et les opérateurs, un jeu de **vrais signalements anonymisés**, le faire annoter par des locuteurs natifs, et ré-évaluer.
 
-Latence moyenne (hybride, CPU) : 10.08 ms par message. Durée totale de l'évaluation : 33.2 s.
+Latence moyenne (hybride, CPU) : 9.74 ms par message. Durée totale de l'évaluation : 31.4 s.
 

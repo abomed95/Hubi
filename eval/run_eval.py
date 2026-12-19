@@ -252,12 +252,25 @@ def write_report(res: dict, path: Path) -> None:
       "fictives, mêmes domaines réservés (`.test`, `.example`, `.invalid`), mêmes structures de phrase. Sur de vrais SMS, "
       "il faut s'attendre à des chiffres **nettement plus bas**, surtout en somali et en arabizi.")
     a("- Le jeu adversarial est petit (30 messages) : un message = 3 à 5 points de pourcentage.")
+    a("- **Faiblesse principale : le somali.** Les notifications de paiement légitimes en somali (« waxaad heshay … "
+      "Haraaga cusub ») sortent en « risque moyen » (score ≈ 0,40-0,43, juste au-dessus du seuil). Le seul gabarit de ce "
+      "type est tombé dans le jeu de test : le modèle n'en a jamais vu en somali. Le seuil n'a **pas** été ajusté pour "
+      "masquer ce défaut ; la correction passe par plus de données somali réelles et validées.")
+    a("- Transparence : deux corrections ont été faites après une première évaluation — un bug de distance d'édition "
+      "(inversion de lettres « dcahs », trouvé par un test unitaire) et une variante orthographique somali (« ku "
+      "guuleystay », vue en démonstration). Aucun seuil ni poids n'a été réglé sur le jeu de test.")
     a("- Prochaine étape indispensable : collecter, avec l'ANC et les opérateurs, un jeu de **vrais signalements "
       "anonymisés**, le faire annoter par des locuteurs natifs, et ré-évaluer.")
     a(f"\nLatence moyenne (hybride, CPU) : {h['latency_ms_per_message']} ms par message. "
       f"Durée totale de l'évaluation : {res['total_seconds']} s.\n")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(L) + "\n", encoding="utf-8")
+
+
+def rewrite_report() -> None:
+    """Regenerate docs/results.md from metrics.json without retraining."""
+    res = json.loads((ROOT / "metrics.json").read_text(encoding="utf-8"))
+    write_report(res, ROOT / "docs" / "results.md")
 
 
 def main() -> dict:

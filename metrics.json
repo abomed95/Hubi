@@ -1,6 +1,6 @@
 {
   "WARNING": "Données SYNTHÉTIQUES : ces chiffres ne mesurent PAS la performance en conditions réelles.",
-  "generated_at": "2026-12-19T19:05:16Z",
+  "generated_at": "2026-12-19T19:10:02Z",
   "seed": 20261221,
   "split": {
     "method": "par gabarit (aucun gabarit commun entre entraînement et test)",
@@ -9,7 +9,7 @@
     "n_train_templates": 96,
     "n_test_templates": 45
   },
-  "train_seconds": 12.3,
+  "train_seconds": 12.0,
   "modes": {
     "rules_only": {
       "binary": {
@@ -23,7 +23,7 @@
         "false_positive_rate": 0.0,
         "high_risk_recall": 0.4311
       },
-      "latency_ms_per_message": 3.21,
+      "latency_ms_per_message": 2.47,
       "by_lang": {
         "fr": {
           "precision": 1.0,
@@ -212,7 +212,7 @@
         "false_positive_rate": 0.3529,
         "high_risk_recall": 0.9923
       },
-      "latency_ms_per_message": 11.91,
+      "latency_ms_per_message": 11.25,
       "by_lang": {
         "fr": {
           "precision": 0.6759,
@@ -389,7 +389,7 @@
         "false_positive_rate": 0.0784,
         "high_risk_recall": 0.7474
       },
-      "latency_ms_per_message": 10.08,
+      "latency_ms_per_message": 9.74,
       "by_lang": {
         "fr": {
           "precision": 0.9899,
@@ -755,5 +755,5 @@
     "n_false_negatives": 2,
     "n_false_positives": 32
   },
-  "total_seconds": 33.2
+  "total_seconds": 31.4
 }
