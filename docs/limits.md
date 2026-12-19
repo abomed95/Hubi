@@ -15,8 +15,9 @@ Ces limites sont écrites **noir sur blanc** pour le jury et pour tout futur uti
 - Les gabarits, lexiques, explications et messages en somali ont été écrits par un **non-natif** : ils sont marqués
   `needs_native_review` (voir `docs/native_review.md` et `data/synthetic/so_templates_needs_native_review_SYNTHETIQUE.csv`).
 - Variantes orthographiques nombreuses (« guuleysatay / guuleystay ») : le lexique ne les couvre pas toutes.
-- C'est la langue où Hubi fait le plus de **faux positifs** (21,9 % sur les messages légitimes du jeu de test,
-  essentiellement des notifications de paiement).
+- C'est la langue où Hubi fait le plus de **faux positifs** : 5,2 % sur les messages légitimes du jeu de test
+  (21,9 % avant la correction du 20/12 sur les notifications de paiement). Les cas restants sont des notifications
+  avec **fautes de frappe** dans les formules clés (« waxad heshay », « Haragaa ») ou précédées de « Urgent: ».
 - L'**afar** n'est pas pris en charge.
 
 ## 3. Reconnaissance vocale faible
@@ -32,15 +33,19 @@ Ces limites sont écrites **noir sur blanc** pour le jury et pour tout futur uti
 ## 4. Faux négatifs possibles
 
 - Une arnaque **paraphrasée** loin des modèles connus peut passer : exemples manqués dans le jeu adversarial
-  (« dictez-moi les 6 chiffres que vous allez recevoir », « read me the one-time code »).
+  (« dictez-moi les 6 chiffres que vous allez recevoir », « read me the one-time code », et en arabizi
+  « ab3atli el code elli wsolek », dont le verbe « ab3atli » n'est pas dans le lexique — score 0,39 pour un seuil de 0,40).
+- Une **fausse notification de paiement qui ne demande rien** (ni lien, ni code, ni appel, ni renvoi) est classée
+  « risque faible » : elle n'a pas d'action dangereuse à empêcher, mais l'utilisateur doit vérifier son solde dans
+  l'application. Si le fraudeur ajoute une demande dans un **second message**, c'est ce second message qui sera signalé.
 - Arnaques sans signal textuel (appel vocal, relation de confiance construite sur des semaines).
 - Hubi n'ouvre pas les liens : un site d'hameçonnage hébergé sur un domaine d'apparence banale n'est jugé que sur son adresse.
 - « Risque faible » ne veut **jamais** dire « sûr ».
 
 ## 5. Faux positifs
 
-- Notifications de paiement légitimes en somali, rappels d'opérateur avec bonus, messages familiaux qui demandent
-  de l'argent : cas difficiles, documentés dans `docs/results.md`.
+- Notifications de paiement somali avec fautes de frappe, rappels d'opérateur avec bonus, messages familiaux qui
+  demandent de l'argent : cas difficiles, documentés dans `docs/results.md`.
 
 ## 6. Technique
 

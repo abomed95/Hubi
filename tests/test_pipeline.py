@@ -127,3 +127,15 @@ def test_real_ocr_when_available():
     r = analyze_image(buf.getvalue())
     assert r.ok and r.input_type == "image" and r.level == "high"
     assert "Texte compris" in r.reply
+
+
+def test_somali_payment_notification_is_low_risk():
+    r = analyze_text("SahalPay: waxaad heshay 25 000 FDJ +253 99 41 60 86. Haraaga cusub: 25 000 FDJ. Tix TX21719.")
+    assert r.lang == "so" and r.level == "low"
+    assert explain.REASONS["transaction_notice"]["so"] in r.reply
+    assert not explain.contains_safe_claim(r.reply, "so")
+
+
+def test_forged_notification_still_flagged():
+    r = analyze_text("D-Cash: Waxaad heshay 50 000 FDJ. Waxaa si qalad ah laguugu soo diray, fadlan dib ugu celi +253 99 18 27 36 hadda.")
+    assert r.level in {"high", "medium"} and r.category == "mobile_money_fraud"

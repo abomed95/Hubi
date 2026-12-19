@@ -23,6 +23,7 @@ from pathlib import Path
 from hubi.core import explain
 from hubi.core.classifier import SCAM_CATEGORIES, Engine, HubiClassifier
 from synthetic.build_corpus import SEED, load_adversarial, load_corpus
+from synthetic.payment_holdout import PAYMENT_HOLDOUT
 
 ROOT = Path(__file__).resolve().parents[1]
 LABELS = SCAM_CATEGORIES + ["legit"]
@@ -154,6 +155,20 @@ def evaluate() -> dict:
             "false_alarms": [{"id": x["id"], "trick": x["trick"], "lang": x["lang"], "risk": x["risk"]}
                              for x in adv_legit if x["pred_scam"]],
         }
+        pay = predict_all(engine, [dict(x, id=f"pay_{i:02d}", label="legit" if not x["is_scam"] else "scam",
+                                        variant="", template_id="") for i, x in enumerate(PAYMENT_HOLDOUT)], mode)
+        pay_legit = [x for x in pay if not x["y"]]
+        pay_scam = [x for x in pay if x["y"]]
+        m["payment_holdout"] = {
+            "n_legit": len(pay_legit), "n_scam": len(pay_scam),
+            "legit_false_positive_rate": round(sum(x["pred_scam"] for x in pay_legit) / max(1, len(pay_legit)), 4),
+            "somali_legit_false_positive_rate": round(
+                sum(x["pred_scam"] for x in pay_legit if x["lang"] == "so")
+                / max(1, sum(1 for x in pay_legit if x["lang"] == "so")), 4),
+            "scam_detection_rate": round(sum(x["pred_scam"] for x in pay_scam) / max(1, len(pay_scam)), 4),
+            "false_alarms": [{"id": x["id"], "lang": x["lang"], "risk": x["risk"]} for x in pay_legit if x["pred_scam"]],
+            "missed": [{"id": x["id"], "lang": x["lang"], "risk": x["risk"]} for x in pay_scam if not x["pred_scam"]],
+        }
         results["modes"][mode] = m
 
     hyb = per_mode_items["hybrid"]
@@ -247,15 +262,32 @@ def write_report(res: dict, path: Path) -> None:
     a("\n".join(f"- `{x['id']}` ({x['lang']}, astuce : {x['trick']}, risque {x['risk']})" for x in adv["missed"]) or "- aucune")
     a("\n**Jeu adversarial – fausses alertes (hybride)**\n")
     a("\n".join(f"- `{x['id']}` ({x['lang']}, cas : {x['trick']}, risque {x['risk']})" for x in adv["false_alarms"]) or "- aucune")
+    a("\n## Jeu de contrôle « notifications de paiement » (SYNTHÉTIQUE, jamais vu à l'entraînement)\n")
+    a("23 messages écrits **avant** la correction des faux positifs somali (`synthetic/payment_holdout.py`) : 14 "
+      "notifications légitimes aux formulations absentes des gabarits (envoi, dépôt, retrait, facture, solde) et 9 "
+      "arnaques déguisées en notification (renvoi « par erreur », lien, code PIN, frais).\n")
+    a("| Mode | Faux positifs (14 légitimes) | dont somali (8) | Arnaques détectées (9) |")
+    a("|---|---|---|---|")
+    for mode in MODES:
+        ph = res["modes"][mode].get("payment_holdout")
+        if ph:
+            a(f"| {mode} | {_pct(ph['legit_false_positive_rate'])} | {_pct(ph['somali_legit_false_positive_rate'])} | "
+              f"{_pct(ph['scam_detection_rate'])} |")
+    a("\nAvant la correction (version du 19/12, mode hybride) : 3 faux positifs sur 14 (dont 1 somali, 2 autres "
+      "somali à 0,38-0,42), 9 arnaques sur 9 détectées.\n")
     a("\n## Lecture critique\n")
     a("- Les scores élevés viennent en grande partie du caractère **régulier** du corpus synthétique : mêmes marques "
       "fictives, mêmes domaines réservés (`.test`, `.example`, `.invalid`), mêmes structures de phrase. Sur de vrais SMS, "
       "il faut s'attendre à des chiffres **nettement plus bas**, surtout en somali et en arabizi.")
     a("- Le jeu adversarial est petit (30 messages) : un message = 3 à 5 points de pourcentage.")
-    a("- **Faiblesse principale : le somali.** Les notifications de paiement légitimes en somali (« waxaad heshay … "
-      "Haraaga cusub ») sortent en « risque moyen » (score ≈ 0,40-0,43, juste au-dessus du seuil). Le seul gabarit de ce "
-      "type est tombé dans le jeu de test : le modèle n'en a jamais vu en somali. Le seuil n'a **pas** été ajusté pour "
-      "masquer ce défaut ; la correction passe par plus de données somali réelles et validées.")
+    a("- **Correction des faux positifs somali (20/12)** : les notifications de paiement légitimes en somali sortaient en "
+      "« risque moyen » (score 0,40-0,43) car le modèle associe « numéro + montant » aux arnaques, et le seul gabarit de ce "
+      "type est dans le jeu de test. Correction **par règle explicable**, sans ajout de données calquées sur l'échec ni "
+      "changement de seuil : un message qui a la forme d'une notification de transaction (montant + « waxaad heshay / "
+      "haraaga cusub / vous avez reçu / الرصيد »…) et **aucun** signal d'arnaque (lien, demande de code, d'appel ou de "
+      "renvoi, frais, urgence, menace, gain, contournement…) est plafonné à 0,30. Le gain est vérifié sur un jeu de "
+      "contrôle écrit avant la correction (section ci-dessus). Risque : une fausse notification **sans aucune demande** "
+      "reste en risque faible — elle ne demande rien, mais l'utilisateur doit toujours vérifier son solde dans l'application.")
     a("- Transparence : deux corrections ont été faites après une première évaluation — un bug de distance d'édition "
       "(inversion de lettres « dcahs », trouvé par un test unitaire) et une variante orthographique somali (« ku "
       "guuleystay », vue en démonstration). Aucun seuil ni poids n'a été réglé sur le jeu de test.")

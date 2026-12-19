@@ -25,7 +25,7 @@ log = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parents[2]
 MODEL_PATH = Path(os.environ.get("HUBI_MODEL_PATH", ROOT / "models" / "hubi_model.joblib"))
-MODEL_VERSION = 5  # bump whenever features change: forces a retrain
+MODEL_VERSION = 6  # bump whenever features change: forces a retrain
 
 SCAM_CATEGORIES = ["mobile_money_fraud", "fake_prize", "fake_job", "impersonation", "pin_otp_theft",
                    "fake_delivery", "fake_charity"]
@@ -34,6 +34,7 @@ LEGIT = "legit"
 THRESH_HIGH = 0.70
 THRESH_MEDIUM = 0.40
 ML_WEIGHT = 0.6
+TRANSACTION_CAP = 0.30
 
 try:  # optional heavy deps
     import joblib
@@ -179,6 +180,10 @@ def combine(p_scam: float | None, rscore: float, f: Features, mode: str = "hybri
         floors.append(0.72)
     if floors:
         risk = max(risk, max(floors))
+    # A plain transaction notice (amount + receipt/balance wording, no link, no request, no threat...)
+    # is capped below the "medium" threshold: the ML part over-reacts to "phone number + amount".
+    if fl["transaction_notice"] and not floors:
+        risk = min(risk, TRANSACTION_CAP)
     return float(max(0.0, min(1.0, risk)))
 
 

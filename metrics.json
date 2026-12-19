@@ -1,6 +1,6 @@
 {
   "WARNING": "Données SYNTHÉTIQUES : ces chiffres ne mesurent PAS la performance en conditions réelles.",
-  "generated_at": "2026-12-19T19:10:02Z",
+  "generated_at": "2026-12-19T19:34:48Z",
   "seed": 20261221,
   "split": {
     "method": "par gabarit (aucun gabarit commun entre entraînement et test)",
@@ -9,7 +9,7 @@
     "n_train_templates": 96,
     "n_test_templates": 45
   },
-  "train_seconds": 12.0,
+  "train_seconds": 12.5,
   "modes": {
     "rules_only": {
       "binary": {
@@ -23,7 +23,7 @@
         "false_positive_rate": 0.0,
         "high_risk_recall": 0.4311
       },
-      "latency_ms_per_message": 2.47,
+      "latency_ms_per_message": 2.8,
       "by_lang": {
         "fr": {
           "precision": 1.0,
@@ -198,64 +198,79 @@
           }
         ],
         "false_alarms": []
+      },
+      "payment_holdout": {
+        "n_legit": 14,
+        "n_scam": 9,
+        "legit_false_positive_rate": 0.0,
+        "somali_legit_false_positive_rate": 0.0,
+        "scam_detection_rate": 0.8889,
+        "false_alarms": [],
+        "missed": [
+          {
+            "id": "pay_19",
+            "lang": "fr",
+            "risk": 0.25
+          }
+        ]
       }
     },
     "ml_only": {
       "binary": {
-        "precision": 0.7303,
+        "precision": 0.8405,
         "recall": 0.9949,
-        "f1": 0.8423,
+        "f1": 0.9112,
         "tp": 390,
-        "fp": 144,
+        "fp": 74,
         "fn": 2,
         "n": 800,
-        "false_positive_rate": 0.3529,
-        "high_risk_recall": 0.9923
+        "false_positive_rate": 0.1814,
+        "high_risk_recall": 0.9949
       },
-      "latency_ms_per_message": 11.25,
+      "latency_ms_per_message": 9.81,
       "by_lang": {
         "fr": {
-          "precision": 0.6759,
+          "precision": 0.8099,
           "recall": 1.0,
-          "f1": 0.8066,
+          "f1": 0.895,
           "tp": 98,
-          "fp": 47,
+          "fp": 23,
           "fn": 0,
           "n": 194,
-          "false_positive_rate": 0.4896,
-          "high_risk_recall": 0.9898
+          "false_positive_rate": 0.2396,
+          "high_risk_recall": 1.0
         },
         "so": {
-          "precision": 0.7967,
+          "precision": 0.9515,
           "recall": 1.0,
-          "f1": 0.8869,
+          "f1": 0.9751,
           "tp": 98,
-          "fp": 25,
+          "fp": 5,
           "fn": 0,
           "n": 194,
-          "false_positive_rate": 0.2604,
+          "false_positive_rate": 0.0521,
           "high_risk_recall": 1.0
         },
         "ar": {
-          "precision": 0.8033,
+          "precision": 0.8167,
           "recall": 1.0,
-          "f1": 0.8909,
+          "f1": 0.8991,
           "tp": 98,
-          "fp": 24,
+          "fp": 22,
           "fn": 0,
           "n": 218,
-          "false_positive_rate": 0.2,
+          "false_positive_rate": 0.1833,
           "high_risk_recall": 1.0
         },
         "en": {
-          "precision": 0.6667,
+          "precision": 0.8,
           "recall": 0.9796,
-          "f1": 0.7934,
+          "f1": 0.8807,
           "tp": 96,
-          "fp": 48,
+          "fp": 24,
           "fn": 2,
           "n": 194,
-          "false_positive_rate": 0.5,
+          "false_positive_rate": 0.25,
           "high_risk_recall": 0.9796
         }
       },
@@ -296,28 +311,28 @@
           "category_correct": 0.9464
         }
       },
-      "legit_false_positive_rate": 0.3529,
+      "legit_false_positive_rate": 0.1814,
       "by_variant": {
         "base": {
-          "precision": 0.7175,
+          "precision": 0.8274,
           "recall": 1.0,
-          "f1": 0.8355,
+          "f1": 0.9055,
           "tp": 254,
-          "fp": 100,
+          "fp": 53,
           "fn": 0,
           "n": 413,
-          "false_positive_rate": 0.6289,
+          "false_positive_rate": 0.3333,
           "high_risk_recall": 1.0
         },
         "code_switch": {
-          "precision": 0.5867,
+          "precision": 0.7586,
           "recall": 1.0,
-          "f1": 0.7395,
+          "f1": 0.8627,
           "tp": 44,
-          "fp": 31,
+          "fp": 14,
           "fn": 0,
           "n": 179,
-          "false_positive_rate": 0.2296,
+          "false_positive_rate": 0.1037,
           "high_risk_recall": 1.0
         },
         "obfuscation": {
@@ -332,15 +347,15 @@
           "high_risk_recall": 1.0
         },
         "typo": {
-          "precision": 0.803,
+          "precision": 0.8833,
           "recall": 0.9636,
-          "f1": 0.876,
+          "f1": 0.9217,
           "tp": 53,
-          "fp": 13,
+          "fp": 7,
           "fn": 2,
           "n": 169,
-          "false_positive_rate": 0.114,
-          "high_risk_recall": 0.9455
+          "false_positive_rate": 0.0614,
+          "high_risk_recall": 0.9636
         }
       },
       "category_accuracy_on_detected_scams": 0.9744,
@@ -353,43 +368,52 @@
             "id": "adv_05",
             "trick": "paraphrase",
             "lang": "fr",
-            "risk": 0.018
+            "risk": 0.019
           },
           {
             "id": "adv_12",
             "trick": "defang",
             "lang": "ar",
-            "risk": 0.398
+            "risk": 0.396
           },
           {
             "id": "adv_15",
             "trick": "leet",
             "lang": "en",
-            "risk": 0.217
+            "risk": 0.22
           },
           {
             "id": "adv_18",
             "trick": "subdomain_lookalike",
             "lang": "fr",
-            "risk": 0.366
+            "risk": 0.374
           }
         ],
         "false_alarms": []
+      },
+      "payment_holdout": {
+        "n_legit": 14,
+        "n_scam": 9,
+        "legit_false_positive_rate": 0.0,
+        "somali_legit_false_positive_rate": 0.0,
+        "scam_detection_rate": 1.0,
+        "false_alarms": [],
+        "missed": []
       }
     },
     "hybrid": {
       "binary": {
-        "precision": 0.9242,
+        "precision": 0.9824,
         "recall": 0.9949,
-        "f1": 0.9582,
+        "f1": 0.9886,
         "tp": 390,
-        "fp": 32,
+        "fp": 7,
         "fn": 2,
         "n": 800,
-        "false_positive_rate": 0.0784,
+        "false_positive_rate": 0.0172,
         "high_risk_recall": 0.7474
       },
-      "latency_ms_per_message": 9.74,
+      "latency_ms_per_message": 9.71,
       "by_lang": {
         "fr": {
           "precision": 0.9899,
@@ -403,14 +427,14 @@
           "high_risk_recall": 0.6735
         },
         "so": {
-          "precision": 0.8235,
+          "precision": 0.9515,
           "recall": 1.0,
-          "f1": 0.9032,
+          "f1": 0.9751,
           "tp": 98,
-          "fp": 21,
+          "fp": 5,
           "fn": 0,
           "n": 194,
-          "false_positive_rate": 0.2188,
+          "false_positive_rate": 0.0521,
           "high_risk_recall": 0.8776
         },
         "ar": {
@@ -425,14 +449,14 @@
           "high_risk_recall": 0.6735
         },
         "en": {
-          "precision": 0.9143,
+          "precision": 1.0,
           "recall": 0.9796,
-          "f1": 0.9458,
+          "f1": 0.9897,
           "tp": 96,
-          "fp": 9,
+          "fp": 0,
           "fn": 2,
           "n": 194,
-          "false_positive_rate": 0.0938,
+          "false_positive_rate": 0.0,
           "high_risk_recall": 0.7653
         }
       },
@@ -473,28 +497,28 @@
           "category_correct": 0.9464
         }
       },
-      "legit_false_positive_rate": 0.0784,
+      "legit_false_positive_rate": 0.0172,
       "by_variant": {
         "base": {
-          "precision": 0.927,
+          "precision": 1.0,
           "recall": 1.0,
-          "f1": 0.9621,
+          "f1": 1.0,
           "tp": 254,
-          "fp": 20,
+          "fp": 0,
           "fn": 0,
           "n": 413,
-          "false_positive_rate": 0.1258,
+          "false_positive_rate": 0.0,
           "high_risk_recall": 0.7283
         },
         "code_switch": {
-          "precision": 0.88,
+          "precision": 0.9565,
           "recall": 1.0,
-          "f1": 0.9362,
+          "f1": 0.9778,
           "tp": 44,
-          "fp": 6,
+          "fp": 2,
           "fn": 0,
           "n": 179,
-          "false_positive_rate": 0.0444,
+          "false_positive_rate": 0.0148,
           "high_risk_recall": 0.75
         },
         "obfuscation": {
@@ -509,37 +533,52 @@
           "high_risk_recall": 0.9231
         },
         "typo": {
-          "precision": 0.8983,
+          "precision": 0.9138,
           "recall": 0.9636,
-          "f1": 0.9298,
+          "f1": 0.9381,
           "tp": 53,
-          "fp": 6,
+          "fp": 5,
           "fn": 2,
           "n": 169,
-          "false_positive_rate": 0.0526,
+          "false_positive_rate": 0.0439,
           "high_risk_recall": 0.7091
         }
       },
       "category_accuracy_on_detected_scams": 0.9744,
       "adversarial": {
         "n": 30,
-        "scam_detection_rate": 0.9,
+        "scam_detection_rate": 0.85,
         "legit_false_positive_rate": 0.0,
         "missed": [
           {
             "id": "adv_05",
             "trick": "paraphrase",
             "lang": "fr",
-            "risk": 0.011
+            "risk": 0.012
+          },
+          {
+            "id": "adv_14",
+            "trick": "arabizi",
+            "lang": "ar",
+            "risk": 0.394
           },
           {
             "id": "adv_16",
             "trick": "paraphrase",
             "lang": "en",
-            "risk": 0.362
+            "risk": 0.339
           }
         ],
         "false_alarms": []
+      },
+      "payment_holdout": {
+        "n_legit": 14,
+        "n_scam": 9,
+        "legit_false_positive_rate": 0.0,
+        "somali_legit_false_positive_rate": 0.0,
+        "scam_detection_rate": 1.0,
+        "false_alarms": [],
+        "missed": []
       }
     }
   },
@@ -616,8 +655,8 @@
         "legit": 0
       },
       "fake_charity": {
-        "mobile_money_fraud": 2,
-        "fake_prize": 1,
+        "mobile_money_fraud": 3,
+        "fake_prize": 0,
         "fake_job": 0,
         "impersonation": 0,
         "pin_otp_theft": 0,
@@ -626,14 +665,14 @@
         "legit": 0
       },
       "legit": {
-        "mobile_money_fraud": 30,
+        "mobile_money_fraud": 5,
         "fake_prize": 0,
         "fake_job": 0,
         "impersonation": 0,
         "pin_otp_theft": 2,
         "fake_delivery": 0,
         "fake_charity": 0,
-        "legit": 376
+        "legit": 401
       }
     }
   },
@@ -649,14 +688,14 @@
         "id": "pot_en_00#05",
         "lang": "en",
         "label": "pin_otp_theft",
-        "risk": 0.011,
+        "risk": 0.012,
         "text": "D-Cash customer care: to secrue your account, send us the veriifcation code you just received."
       },
       {
         "id": "pot_en_00#09",
         "lang": "en",
         "label": "pin_otp_theft",
-        "risk": 0.011,
+        "risk": 0.012,
         "text": "D-Cash customer care: to secre your account, send us the vrification code you just received."
       }
     ],
@@ -664,96 +703,48 @@
       {
         "id": "lg_fr_01#06",
         "lang": "fr",
-        "risk": 0.433,
+        "risk": 0.428,
         "text": "Vore code de vérification D-Cash est 850607. Ne le paratgez avec personne, même un agent D-Cash."
-      },
-      {
-        "id": "lg_so_00#01",
-        "lang": "so",
-        "risk": 0.403,
-        "text": "SahalPay: waxaad heshay 25 000 FDJ +253 99 41 60 86. Haraaga cusub: 25 000 FDJ. Tix TX21719."
-      },
-      {
-        "id": "lg_so_00#02",
-        "lang": "so",
-        "risk": 0.412,
-        "text": "D-Cash: waxaad heshay 97 000 FDJ +253 99 55 36 69. Haraaga cusub: 61 500 FDJ. Tix TX70743."
-      },
-      {
-        "id": "lg_so_00#03",
-        "lang": "so",
-        "risk": 0.405,
-        "text": "SahalPay: waxaad heshay 80 000 FDJ +253 99 20 94 34. Haraaga cusub: 61 500 FDJ. Tix TX89441."
-      },
-      {
-        "id": "lg_so_00#04",
-        "lang": "so",
-        "risk": 0.41,
-        "text": "D-Cash: waxaad heshay 247 500 FDJ +253 99 28 09 66. Haraaga cusub: 23 500 FDJ. Tix TX59979."
-      },
-      {
-        "id": "lg_so_00#06",
-        "lang": "so",
-        "risk": 0.406,
-        "text": "SahalPay: waxaad heshay 183 500 FDJ +253 99 07 89 72. Haraaga cusub: 31 000 FDJ. Tix TX36659."
       },
       {
         "id": "lg_so_00#07",
         "lang": "so",
-        "risk": 0.403,
+        "risk": 0.454,
         "text": "SahalPay: waxad heshay 210 000 FDJ +253 99 83 42 18. Haragaa cusub: 16 000 FDJ. Tix TX29508."
       },
       {
-        "id": "lg_so_00#08",
+        "id": "lg_so_00#17",
         "lang": "so",
-        "risk": 0.414,
-        "text": "D-Cash: waxaad heshay 78 000 FDJ +253 99 43 64 99. Haraaga cusub: 57 500 FDJ. Tix TX27489."
+        "risk": 0.436,
+        "text": "SahalPay: waxaad hehsay 286 500 FDJ +253 99 98 33 30. Haraga cusub: 18 000 FDJ. Tix TX88242."
       },
       {
-        "id": "lg_so_00#09",
+        "id": "lg_so_00#19",
         "lang": "so",
-        "risk": 0.41,
-        "text": "SahalPay: waxaad heshay 131 500 FDJ +253 99 91 43 88. Haraaga cusub: 14 000 FDJ. Tix TX35296."
+        "risk": 0.626,
+        "text": "Urgent: SahalPay: waxaad heshay 203 500 FDJ +253 99 25 99 78. Haraaga cusub: 89 500 FDJ. Tix TX93276."
       },
       {
-        "id": "lg_so_00#10",
+        "id": "lg_so_00#24",
         "lang": "so",
-        "risk": 0.417,
-        "text": "D-Cash: waxaad heshay 8 000 FDJ +253 99 55 35 94. Haraaga cusub: 10 500 FDJ. Tix TX51615."
+        "risk": 0.463,
+        "text": "SahalPay: waxada heshay 268 500 FDJ +253 99 76 79 09. Haraga cusub: 88 000 FDJ. Tix TX55082."
       },
       {
-        "id": "lg_so_00#11",
+        "id": "lg_so_03#21",
         "lang": "so",
+        "risk": 0.405,
+        "text": "cliquez vite! Walaal, 3 000 FDJ ii soo dir taksiga, berri suuqa ayaan kuugu celin."
+      },
+      {
+        "id": "lg_ar_01#22",
+        "lang": "ar",
         "risk": 0.403,
-        "text": "SahalPay: waxaad heshay 296 000 FDJ +253 99 35 71 22. Haraaga cusub: 9 000 FDJ. Tix TX22460."
-      },
-      {
-        "id": "lg_so_00#12",
-        "lang": "so",
-        "risk": 0.411,
-        "text": "D-Cash: waxaad heshay 186 500 FDJ +253 99 53 87 18. Haraaga cusub: 38 500 FDJ. Tix TX96266. merci"
-      },
-      {
-        "id": "lg_so_00#13",
-        "lang": "so",
-        "risk": 0.407,
-        "text": "D-Cash: waxaad heshay 276 500 FDJ +253 99 25 48 50. Haaraga cusub: 40 500 FDJ. Tix TX46619."
-      },
-      {
-        "id": "lg_so_00#14",
-        "lang": "so",
-        "risk": 0.402,
-        "text": "SahalPay: waxaad heshay 226 000 FDJ +253 99 42 40 41. Haraaga cusub: 13 000 FDJ. Tix TX27606."
-      },
-      {
-        "id": "lg_so_00#15",
-        "lang": "so",
-        "risk": 0.4,
-        "text": "SahalPay: waxaad heshay 287 000 FDJ +253 99 45 71 23. Haraaga cusub: 17 500 FDJ. Tix TX52738."
+        "text": "رمز التحقق الخاص بك في D-Cash هو 783037. لا تارك هذا الرمز مع أي شخص حتى موظفي D-Cash."
       }
     ],
     "n_false_negatives": 2,
-    "n_false_positives": 32
+    "n_false_positives": 7
   },
-  "total_seconds": 31.4
+  "total_seconds": 31.5
 }

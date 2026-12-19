@@ -54,7 +54,13 @@ FEATURE_NAMES = [
     "insecure_http", "phone_number", "foreign_phone", "urgency", "credential_mention",
     "credential_request", "protective_notice", "prize", "advance_fee", "money_amount",
     "job_offer", "institution_mention", "institution_threat", "account_threat", "delivery",
-    "charity", "mobile_money_error", "click_request", "obfuscation", "ussd_code", "email_address",
+    "charity", "mobile_money_error", "click_request", "obfuscation", "ussd_code", "email_address", "transaction_notice",
+]
+
+# Any of these signals means the message is NOT a plain transaction notice.
+TRANSACTION_BLOCKERS = [
+    "has_url", "credential_request", "mobile_money_error", "advance_fee", "prize", "urgency", "click_request",
+    "account_threat", "institution_threat", "obfuscation", "job_offer", "charity", "delivery", "email_address",
 ]
 
 RULE_WEIGHTS = {
@@ -78,6 +84,7 @@ RULE_WEIGHTS = {
     "delivery": 0.05,
     "charity": 0.05,
     "protective_notice": -0.45,
+    "transaction_notice": -0.30,
     "ussd_code": -0.10,
 }
 
@@ -235,6 +242,13 @@ def extract(norm: Normalized) -> Features:
     setf("mobile_money_error", err)
     setf("click_request", _match(sk, L.CLICK))
     setf("obfuscation", norm.obfuscation)
+
+    # Genuine-looking transaction notice: amount + receipt/balance phrase and NO scam signal at all.
+    tx = _match(sk, L.TRANSACTION)
+    asks = (verbs and not protective) or _match(sk, L.CALL_REQUEST)
+    scam_signal = any(flags[k] for k in TRANSACTION_BLOCKERS)
+    if tx and flags["money_amount"] and not asks and not scam_signal:
+        setf("transaction_notice", tx)
 
     suspicious = [u for u in urls if set(u.flags) - {"insecure_http"}]
     suspicious_domain = suspicious[0].registered if suspicious else (urls[0].registered if urls and (

@@ -10,7 +10,7 @@
 
 | Critère | État | Preuve |
 |---|---|---|
-| `pytest` passe | ✅ 45 tests verts (1 test OCR réel ignoré automatiquement si tesseract absent) | `python -m pytest -q` |
+| `pytest` passe | ✅ 49 tests verts (1 test OCR réel ignoré automatiquement si tesseract absent) | `python -m pytest -q` |
 | `make demo` tourne hors ligne | ✅ vérifié sur un clone neuf (Streamlit répond sur le port 8501, aucun téléchargement) | `make demo` |
 | Tableau de bord radar avec données de démo SYNTHÉTIQUES | ✅ vérifié dans Chromium (1 041 arnaques agrégées, 15 domaines, tendances, export CSV) | `make dashboard` |
 | `metrics.json` existe | ✅ | `metrics.json`, `docs/results.md` |
@@ -49,13 +49,18 @@
 | Mode | Précision | Rappel | F1 | Faux positifs (légitimes) | Adversarial : détection | Adversarial : fausses alertes |
 |---|---|---|---|---|---|---|
 | Règles seules | 100,0 % | 72,2 % | 83,9 % | 0,0 % | 70 % | 0 % |
-| ML seul | 73,0 % | 99,5 % | 84,2 % | 35,3 % | 80 % | 0 % |
-| **Hybride (Hubi)** | **92,4 %** | **99,5 %** | **95,8 %** | **7,8 %** | **90 %** | **0 %** |
+| ML seul | 84,1 % | 99,5 % | 91,1 % | 18,1 % | 80 % | 0 % |
+| **Hybride (Hubi)** | **98,2 %** | **99,5 %** | **98,9 %** | **1,7 %** | **85 %** | **0 %** |
 
-Par langue (hybride) : F1 fr 99,5 % · ar 99,5 % · en 94,6 % · **so 90,3 % (faux positifs 21,9 %)**.
+Par langue (hybride) : F1 fr 99,5 % · ar 99,5 % · en 99,0 % · **so 97,5 % (faux positifs 5,2 %)**.
 Bonne catégorie sur les arnaques détectées : 97,4 %. Latence : ~10 ms par message sur CPU.
-Échecs : 2 faux négatifs et 32 faux positifs sur 800 messages de test ; 2 paraphrases adversariales manquées
-(« dictez-moi les 6 chiffres », « read me the one-time code »). Détails : `docs/results.md`.
+Échecs : 2 faux négatifs et 7 faux positifs sur 800 messages de test ; 3 messages adversariaux manqués
+(« dictez-moi les 6 chiffres », « read me the one-time code », arabizi « ab3atli el code »). Détails : `docs/results.md`.
+
+**Correctif du 20/12 (faux positifs somali sur les notifications de paiement)** : faux positifs somali 21,9 % → 5,2 %,
+hybride 7,8 % → 1,7 %, F1 95,8 % → 98,9 %, rappel inchangé. Jeu de contrôle « notifications » écrit avant la
+correction (23 messages) : faux positifs 3/14 → 0/14, arnaques déguisées détectées 9/9 → 9/9. Contrepartie mesurée :
+adversarial 90 % → 85 % (un message arabizi déjà limite, 0,406 → 0,394, traits identiques ; voir `DECISIONS.md` n° 21).
 
 ## 5. Commandes exactes
 

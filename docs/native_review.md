@@ -7,6 +7,7 @@ Les textes suivants ont été rédigés par un auteur **non natif**. Ils doivent
 | 22 gabarits d'arnaques + 12 gabarits légitimes | `synthetic/templates.py` (export : `data/synthetic/so_templates_needs_native_review_SYNTHETIQUE.csv`) | somali |
 | 5 gabarits arabizi (3 arnaques, 2 légitimes) | `synthetic/templates.py` (`script="latin"`) | arabe en lettres latines |
 | Messages adversariaux somali et arabizi | `synthetic/adversarial.py` | so, arabizi |
+| Notifications de paiement somali (jeu de contrôle) et formules de reçu/solde (`TRANSACTION`) | `synthetic/payment_holdout.py`, `hubi/core/lexicon.py` | so |
 | Lexiques (urgence, code, gain, menace…) | `hubi/core/lexicon.py` | so, ar |
 | Texte d'amorçage de l'identification de langue | `hubi/core/language_id.py` (`SEED`) | so, arabizi |
 | Réponses de Hubi (niveaux, raisons, actions, messages système) | `hubi/core/explain.py` | so, ar |

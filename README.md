@@ -49,7 +49,7 @@ Aucun téléchargement n'est nécessaire au lancement.
 | `make chat` / `python -m hubi chat` | Même chose dans le terminal (si Streamlit absent) |
 | `python -m hubi check "texte"` (`--json`) | Analyse d'un message en ligne de commande |
 | `make dashboard` / `python -m hubi dashboard` | Radar national pour l'ANC (port 8502) — données de démo SYNTHÉTIQUES si la base est vide |
-| `make test` / `pytest` | 45 tests |
+| `make test` / `pytest` | 49 tests |
 | `make eval` / `python -m hubi eval` | Évaluation → `metrics.json` + `docs/results.md` |
 | `make corpus` | Régénère le corpus synthétique (graine fixe) |
 | `python -m hubi seed-radar --reset` | Recharge les données de démo du radar |
@@ -109,10 +109,12 @@ Détails : [`docs/architecture.md`](docs/architecture.md).
 | Mode | Précision | Rappel | F1 | Faux positifs | Adversarial (30 messages) |
 |---|---|---|---|---|---|
 | Règles seules | 100 % | 72,2 % | 83,9 % | 0,0 % | 70 % |
-| ML seul | 73,0 % | 99,5 % | 84,2 % | 35,3 % | 80 % |
-| **Hybride (Hubi)** | **92,4 %** | **99,5 %** | **95,8 %** | **7,8 %** | **90 %** |
+| ML seul | 84,1 % | 99,5 % | 91,1 % | 18,1 % | 80 % |
+| **Hybride (Hubi)** | **98,2 %** | **99,5 %** | **98,9 %** | **1,7 %** | **85 %** |
 
-Règle « jamais sûr » : 0 violation sur 3 200 réponses rendues. Point faible : faux positifs en somali (21,9 %).
+Règle « jamais sûr » : 0 violation sur 3 200 réponses rendues. Les faux positifs en somali sont passés de 21,9 % à
+5,2 % (correction des notifications de paiement, 20/12) ; jeu de contrôle dédié aux notifications : 0 faux positif
+sur 14, 9 arnaques déguisées sur 9 détectées.
 Analyse complète et échecs : [`docs/results.md`](docs/results.md) · [`metrics.json`](metrics.json).
 
 ## Documentation

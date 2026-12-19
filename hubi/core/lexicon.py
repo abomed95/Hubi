@@ -109,7 +109,7 @@ FEE = {
            "caution", "frais de dossier", "frais de livraison", "frais de dedouanement", "taxe"],
     "so": ["khidmad", "lacag bixi", "bixi", "kharash", "canshuur", "dir lacag", "soo dir lacag",
            "lacagta diiwaangelinta", "ku shub"],
-    "ar": ["رسوم", "ادفع", "دفع", "حول", "تحويل", "ضريبه", "تامين", "مبلغ"],
+    "ar": ["رسوم", "ادفع", "دفع", "حول", "ضريبه", "تامين", "مبلغ"],
     "en": ["fee", "pay", "deposit", "processing charge", "customs charge", "send money",
            "transfer", "registration fee"],
 }
@@ -185,6 +185,28 @@ ACCOUNT = {
     "so": ["akoonkaaga", "koontadaada", "sim-kaaga", "khadkaaga", "lambarkaaga"],
     "ar": ["حسابك", "شريحتك", "خطك", "رقمك"],
     "en": ["your account", "your sim", "your line", "your number"],
+}
+
+# Phrases of a genuine transaction notice (receipt, transfer, deposit, balance).
+# Used with money_amount and the ABSENCE of any scam signal (see features.extract).
+TRANSACTION = {
+    "fr": ["vous avez recu", "vous avez envoye", "nouveau solde", "solde disponible", "votre solde est",
+           "depot de", "retrait de", "a ete credite", "paiement effectue", "transaction reussie", "transfert effectue"],
+    "so": ["waxaad heshay", "waxaad ka heshay", "waxaad u dirtay", "haraaga cusub", "haraagaagu", "haraagaaga",
+           "haraaga hadda", "lagu soo shubay", "laguu soo diray", "waxaad la baxday", "waa la bixiyay",
+           "ku shubatay"],
+    "ar": ["استلمت", "تم تحويل", "تم ايداع", "الرصيد الجديد", "رصيدك الحالي", "الرصيد المتاح", "تم سحب",
+           "تم شحن رصيدك", "تم الدفع"],
+    "en": ["you received", "you sent", "new balance", "available balance", "your balance is", "cash withdrawal",
+           "deposit of", "payment of", "has been credited", "bill paid"],
+}
+
+# Verbs asking the reader to call or contact someone (excluded from transaction notices).
+CALL_REQUEST = {
+    "fr": ["appelez", "rappelez", "contactez", "appelle"],
+    "so": ["wac", "soo wac", "nala soo xiriir"],
+    "ar": ["اتصل", "اتصلي", "كلمنا"],
+    "en": ["call", "contact us", "ring"],
 }
 
 # --- URL lexicons ---------------------------------------------------------------

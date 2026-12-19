@@ -188,6 +188,12 @@ REASONS = {
         "ar": "الرسالة تذكرك بعدم مشاركة الرمز: هذا سلوك جهة حقيقية.",
         "en": "The message reminds you never to share your code: that is how a genuine service behaves.",
     },
+    "transaction_notice": {
+        "fr": "Le message a la forme d'une notification de transaction, sans lien ni demande. Vérifiez quand même le montant dans votre application.",
+        "so": "Fariintu waxay u egtahay ogeysiis lacageed oo caadi ah, link iyo codsi la'aan. Hase yeeshee lacagta ku hubi app-kaaga.",
+        "ar": "الرسالة تشبه إشعار معاملة عاديا، دون رابط أو طلب. تحقق مع ذلك من المبلغ في تطبيقك.",
+        "en": "The message looks like a normal transaction notice, with no link or request. Still check the amount in your app.",
+    },
     "no_link": {
         "fr": "Aucun lien suspect détecté.",
         "so": "Lama helin link shaki leh.",
@@ -367,6 +373,8 @@ def choose_reasons(level: str, category: str, active: list[str], evidence: dict,
     else:
         if "protective_notice" in active:
             keys.append("protective_notice")
+        if "transaction_notice" in active:
+            keys.append("transaction_notice")
         if not any(k in active for k in ("url_shortener", "suspicious_tld", "brand_lookalike", "ip_or_punycode_url")):
             keys.append("no_link")
         if "credential_request" not in active and "advance_fee" not in active:

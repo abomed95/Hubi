@@ -50,3 +50,22 @@ def test_normalize_domain():
     assert normalize_domain("HTTP://Login.DCash-Verif.TEST/path?x=1") == "dcash-verif.test"
     assert normalize_domain(None) is None
     assert normalize_domain("pas un domaine") is None
+
+
+def test_transaction_notice_somali_and_others():
+    for t in ["D-Cash: Waxaad ka heshay 3 000 FDJ +253 99 72 18 04. Haraaga cusub 9 400 FDJ.",
+              "D-Cash : vous avez envoyé 7 000 FDJ au +253 99 44 10 20. Solde disponible : 11 250 FDJ.",
+              "D-Cash: تم تحويل 4 000 FDJ إلى +253 99 52 63 11. رصيدك الحالي 9 800 FDJ.",
+              "D-Cash: You sent 9 000 DJF to +253 99 60 12 77. Available balance: 4 100 DJF."]:
+        f = feats(t)
+        assert f.flags["transaction_notice"] and not f.flags["advance_fee"], t
+
+
+def test_forged_notice_with_any_request_is_not_a_transaction_notice():
+    for t in ["Waxaad heshay 50 000 FDJ si qalad ah, dib ugu celi +253 99 18 27 36",
+              "Vous avez reçu 45 000 FDJ par erreur. Renvoyez-les au +253 99 63 01 72",
+              "You received 80 000 DJF. Click dcash-release.example to unlock",
+              "Waxaad heshay 18 000 FDJ. Noo soo dir koodhka",
+              "Vous avez reçu 20 000 FDJ. Appelez le +253 99 10 20 30 pour confirmer",
+              "Waxaad heshay 20 000 FDJ, haraaga cusub 25 000 FDJ. Soo wac +253 99 10 20 30"]:
+        assert not feats(t).flags["transaction_notice"], t
