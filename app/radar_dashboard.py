@@ -57,7 +57,7 @@ st.subheader("Arnaques par jour et par catégorie")
 if not daily.empty:
     daily["catégorie"] = daily["catégorie"].map(cat_fr)
     pivot = daily.pivot_table(index="jour", columns="catégorie", values="signalements", fill_value=0)
-    st.area_chart(pivot)
+    st.bar_chart(pivot)
 else:
     st.info("Pas encore assez de signalements.")
 
