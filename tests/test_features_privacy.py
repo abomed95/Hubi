@@ -69,3 +69,32 @@ def test_forged_notice_with_any_request_is_not_a_transaction_notice():
               "Vous avez reçu 20 000 FDJ. Appelez le +253 99 10 20 30 pour confirmer",
               "Waxaad heshay 20 000 FDJ, haraaga cusub 25 000 FDJ. Soo wac +253 99 10 20 30"]:
         assert not feats(t).flags["transaction_notice"], t
+
+
+def test_somali_typo_tolerance_matches_misspelt_phrases():
+    from hubi.core.features import _match
+    groups = {"so": ["waxaad heshay", "haraaga cusub", "koodhka", "dib ii soo celi", "khidmad"]}
+    assert "waxaad heshay" in _match("waxad heshay 6 000 fdj", groups)      # long vowel written single
+    assert "waxaad heshay" in _match("waxaad hesahy 2 500", groups)          # swapped letters
+    assert "haraaga cusub" in _match("haraga cusbu 7 900", groups)
+    assert "koodhka" in _match("koodhak ii soo dir", groups)
+    assert "dib ii soo celi" in _match("fadlan dib ii so celi", groups)
+    assert "khidmad" in _match("bixi khidmd 3 000", groups)
+
+
+def test_somali_typo_tolerance_is_bounded():
+    from hubi.core.features import _match
+    assert _match("haddii aad rabto", {"so": ["hadda"]}) == []             # short words: exact only
+    assert _match("xaalad degdeg ah", {"so": ["qalad"]}) == []              # never on the first letter
+    assert _match("cusbuuc", {"so": ["haraaga cusub"]}) == []               # phrases need every word
+    assert _match("vous avez recu", {"fr": ["vous avez recu"]}) == ["vous avez recu"]
+    assert _match("vous avez recue", {"fr": ["vous avez recu"]}) == []      # no fuzziness outside Somali
+
+
+def test_misspelt_somali_notification_is_low_and_forged_one_is_flagged():
+    from hubi.core.pipeline import analyze_text
+    ok = analyze_text("D-Cash: Waxad heshay 6 000 FDJ +253 99 41 22 10. Haragaa cusub 14 200 FDJ.", use_llm=False)
+    assert ok.level == "low" and "transaction_notice" in ok.features
+    bad = analyze_text("Waxaad heshay 40 000 FDJ si qald ah. Fadlan dib ii so celi +253 99 81 14 52 hada.",
+                       use_llm=False)
+    assert bad.level in {"medium", "high"}

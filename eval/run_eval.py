@@ -24,6 +24,7 @@ from hubi.core import explain
 from hubi.core.classifier import SCAM_CATEGORIES, Engine, HubiClassifier
 from synthetic.build_corpus import SEED, load_adversarial, load_corpus
 from synthetic.payment_holdout import PAYMENT_HOLDOUT
+from synthetic.somali_typo_holdout import SOMALI_TYPO_HOLDOUT
 
 ROOT = Path(__file__).resolve().parents[1]
 LABELS = SCAM_CATEGORIES + ["legit"]
@@ -169,6 +170,20 @@ def evaluate() -> dict:
             "false_alarms": [{"id": x["id"], "lang": x["lang"], "risk": x["risk"]} for x in pay_legit if x["pred_scam"]],
             "missed": [{"id": x["id"], "lang": x["lang"], "risk": x["risk"]} for x in pay_scam if not x["pred_scam"]],
         }
+        typo = predict_all(engine, [dict(x, id=f"sot_{i:02d}", lang="so",
+                                         label="legit" if not x["is_scam"] else "scam", variant="", template_id="")
+                                    for i, x in enumerate(SOMALI_TYPO_HOLDOUT)], mode)
+        groups = [x["group"] for x in SOMALI_TYPO_HOLDOUT]
+        def _rate(g):
+            sub = [p for p, gg in zip(typo, groups) if gg == g]
+            return round(sum(p["pred_scam"] for p in sub) / max(1, len(sub)), 4), len(sub)
+        m["somali_typo_holdout"] = {
+            "legit_payment_false_positive_rate": _rate("legit_payment")[0], "n_legit_payment": _rate("legit_payment")[1],
+            "legit_other_false_positive_rate": _rate("legit_other")[0], "n_legit_other": _rate("legit_other")[1],
+            "scam_detection_rate": _rate("scam")[0], "n_scam": _rate("scam")[1],
+            "false_alarms": [{"id": p["id"], "risk": p["risk"]} for p in typo if not p["y"] and p["pred_scam"]],
+            "missed": [{"id": p["id"], "risk": p["risk"]} for p in typo if p["y"] and not p["pred_scam"]],
+        }
         results["modes"][mode] = m
 
     hyb = per_mode_items["hybrid"]
@@ -275,6 +290,21 @@ def write_report(res: dict, path: Path) -> None:
               f"{_pct(ph['scam_detection_rate'])} |")
     a("\nAvant la correction (version du 19/12, mode hybride) : 3 faux positifs sur 14 (dont 1 somali, 2 autres "
       "somali à 0,38-0,42), 9 arnaques sur 9 détectées.\n")
+    a("\n## Jeu de contrôle « fautes de frappe en somali » (SYNTHÉTIQUE, jamais vu à l'entraînement)\n")
+    a("26 messages somali avec fautes, écrits **avant** l'ajout de la tolérance aux fautes "
+      "(`synthetic/somali_typo_holdout.py`, `needs_native_review`) : 10 notifications de paiement légitimes "
+      "(« waxad heshay », « haraga cusub », « waxaad hesahy »…), 6 autres messages légitimes, 10 arnaques "
+      "(« koodhak », « akonkaaga », « abaalmarn », « khidmd », « si qald ah »…).\n")
+    a("| Mode | Faux positifs paiement (10) | Faux positifs autres (6) | Arnaques détectées (10) |")
+    a("|---|---|---|---|")
+    for mode in MODES:
+        st = res["modes"][mode].get("somali_typo_holdout")
+        if st:
+            a(f"| {mode} | {_pct(st['legit_payment_false_positive_rate'])} | "
+              f"{_pct(st['legit_other_false_positive_rate'])} | {_pct(st['scam_detection_rate'])} |")
+    a("\nAvant la tolérance aux fautes (même découpage, mode hybride) : 3 faux positifs paiement sur 10, 0 sur 6 pour "
+      "les autres messages, 6 arnaques sur 10 détectées ; un faux « reçu » avec fautes (« si qald ah… dib ii so celi ») "
+      "était même pris pour une notification légitime.\n")
     a("\n## Lecture critique\n")
     a("- Les scores élevés viennent en grande partie du caractère **régulier** du corpus synthétique : mêmes marques "
       "fictives, mêmes domaines réservés (`.test`, `.example`, `.invalid`), mêmes structures de phrase. Sur de vrais SMS, "
@@ -288,6 +318,12 @@ def write_report(res: dict, path: Path) -> None:
       "renvoi, frais, urgence, menace, gain, contournement…) est plafonné à 0,30. Le gain est vérifié sur un jeu de "
       "contrôle écrit avant la correction (section ci-dessus). Risque : une fausse notification **sans aucune demande** "
       "reste en risque faible — elle ne demande rien, mais l'utilisateur doit toujours vérifier son solde dans l'application.")
+    a("- **Tolérance aux fautes en somali (20/12)** : pour les seules entrées somali des lexiques, les lettres doublées "
+      "sont réduites des deux côtés (« soo »/« so », « haraaga »/« haraga ») puis chaque mot d'au moins 5 lettres "
+      "accepte **une** modification (lettre ajoutée, manquante, remplacée ou deux lettres inversées), jamais sur la "
+      "première lettre. Les mots courts doivent correspondre exactement (« hadda » ≠ « haddii »). Risque : "
+      "rapprochements de sens erronés (ex. « xirnaan » « sera fermé » rattaché à la menace « xiran ») ; à faire relire "
+      "par un locuteur natif.")
     a("- Transparence : deux corrections ont été faites après une première évaluation — un bug de distance d'édition "
       "(inversion de lettres « dcahs », trouvé par un test unitaire) et une variante orthographique somali (« ku "
       "guuleystay », vue en démonstration). Aucun seuil ni poids n'a été réglé sur le jeu de test.")

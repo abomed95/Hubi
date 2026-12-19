@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from functools import lru_cache
 from urllib.parse import urlsplit
 
 from . import lexicon as L
@@ -89,9 +90,57 @@ RULE_WEIGHTS = {
 }
 
 
+FUZZY_LANGS = {"so"}      # typo tolerance is only applied to Somali lexicon entries
+FUZZY_MIN_LEN = 5         # shorter (compressed) words must match exactly
+_TOKEN_RE = re.compile(r"[a-z0-9]+")
+_REPEAT_RE = re.compile(r"(.)\1+")
+
+
+def squeeze(word: str) -> str:
+    """Collapse repeated letters (aa->a, dd->d): Somali long vowels and geminates
+    are very often written single ("soo"/"so", "akoonkaaga"/"akonkaga")."""
+    return _REPEAT_RE.sub(r"\1", word)
+
+
+@lru_cache(maxsize=200_000)
+def _fuzzy_word(token: str, word: str) -> bool:
+    """``word`` is an already squeezed lexicon word."""
+    t = squeeze(token)
+    if t == word:
+        return True
+    if len(word) < FUZZY_MIN_LEN or abs(len(t) - len(word)) > 1 or t[:1] != word[:1]:
+        return False  # typos rarely hit the first letter ("xaalad" is not "qalad")
+    return _levenshtein(t, word) <= 1
+
+
+@lru_cache(maxsize=20_000)
+def _squeezed_phrase(phrase: str) -> tuple[str, ...]:
+    return tuple(squeeze(w) for w in _TOKEN_RE.findall(phrase))
+
+
+def _fuzzy_phrase(tokens: list[str], phrase: str) -> bool:
+    words = _squeezed_phrase(phrase)
+    n = len(words)
+    if not n:
+        return False
+    for i in range(len(tokens) - n + 1):
+        if all(_fuzzy_word(tokens[i + k], words[k]) for k in range(n)):
+            return True
+    return False
+
+
 def _match(skeleton: str, groups: dict[str, list[str]] | dict[str, set[str]]) -> list[str]:
+    """Return the lexicon entries found in ``skeleton``.
+
+    Latin entries match on word boundaries, Arabic entries as substrings. Somali
+    entries are typo tolerant: letters are squeezed on both sides, then each word
+    of at least ``FUZZY_MIN_LEN`` letters may differ by one edit (insertion,
+    deletion, substitution or swap of two adjacent letters), never on the
+    first letter.
+    """
     hits = []
-    for words in groups.values():
+    tokens = None
+    for lang, words in groups.items():
         for w in words:
             if not w:
                 continue
@@ -99,6 +148,11 @@ def _match(skeleton: str, groups: dict[str, list[str]] | dict[str, set[str]]) ->
             if re.search(r"[a-z]", w):
                 if re.search(r"(?<![a-z0-9])" + re.escape(w) + r"(?![a-z0-9])", skeleton):
                     hits.append(w)
+                elif lang in FUZZY_LANGS:
+                    if tokens is None:
+                        tokens = _TOKEN_RE.findall(skeleton)
+                    if _fuzzy_phrase(tokens, w):
+                        hits.append(w)
             elif w in skeleton:
                 hits.append(w)
     return sorted(set(hits))
