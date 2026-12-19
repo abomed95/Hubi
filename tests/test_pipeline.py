@@ -108,3 +108,22 @@ def test_voice_transcript_flow(monkeypatch):
 def test_llm_layer_off_by_default():
     r = analyze_text("Envoyez votre code PIN")
     assert r.llm_used is False
+
+
+def test_real_ocr_when_available():
+    import io
+
+    import hubi.adapters.ocr as ocr
+    if not ocr.available():
+        pytest.skip("tesseract/pytesseract non installés (module optionnel)")
+    from PIL import Image, ImageDraw, ImageFont
+    img = Image.new("RGB", (900, 160), "white")
+    d = ImageDraw.Draw(img)
+    font = ImageFont.load_default(size=30)
+    d.text((20, 20), "URGENT: envoyez votre code PIN", fill="black", font=font)
+    d.text((20, 80), "au +253 99 12 34 56 avant minuit", fill="black", font=font)
+    buf = io.BytesIO()
+    img.save(buf, "PNG")
+    r = analyze_image(buf.getvalue())
+    assert r.ok and r.input_type == "image" and r.level == "high"
+    assert "Texte compris" in r.reply
