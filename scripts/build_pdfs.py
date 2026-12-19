@@ -27,7 +27,7 @@ DOCS = {
     "03_Hubi_evaluation_et_limites.pdf": ("Hubi — Évaluation (données SYNTHÉTIQUES) et limites",
                                           ["docs/results.md", "docs/limits.md", "docs/native_review.md"]),
     "04_Hubi_demonstration_et_decisions.pdf": ("Hubi — Démonstration, installation et décisions",
-                                               ["docs/demo_script.md", "DECISIONS.md", "STATUS.md"]),
+                                               ["docs/demo_script.md", "RAPPORT_FINAL.md", "DECISIONS.md", "STATUS.md"]),
 }
 
 CSS = """
