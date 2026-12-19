@@ -1,0 +1,30 @@
+{
+  "WARNING": "SYNTHÉTIQUE - données fictives générées par gabarits, pas des messages réels",
+  "seed": 20261221,
+  "n_messages": 2474,
+  "n_templates": 141,
+  "by_label": {
+    "mobile_money_fraud": 238,
+    "fake_prize": 182,
+    "fake_job": 168,
+    "impersonation": 168,
+    "pin_otp_theft": 182,
+    "fake_delivery": 168,
+    "fake_charity": 168,
+    "legit": 1200
+  },
+  "by_lang": {
+    "fr": 596,
+    "so": 596,
+    "ar": 686,
+    "en": 596
+  },
+  "by_variant": {
+    "base": 1087,
+    "obfuscation": 153,
+    "code_switch": 580,
+    "typo": 654
+  },
+  "n_adversarial": 30,
+  "needs_native_review": 686
+}

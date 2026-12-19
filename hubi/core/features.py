@@ -1,0 +1,248 @@
+"""Hand-crafted scam features with evidence.
+
+Every feature is binary (0/1) so it can be both explained to the user and
+appended to the classifier input. ``RULE_WEIGHTS`` turn them into an
+interpretable rule score in [0, 1].
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from urllib.parse import urlsplit
+
+from . import lexicon as L
+from .normalize import ARABIC_UNIFY, Normalized
+
+URL_RE = re.compile(
+    r"(?:(?:https?://|www\.)[^\s<>\"']+)|(?:\b[a-z0-9][a-z0-9\-]*(?:\.[a-z0-9\-]+)*\.[a-z]{2,10}(?:/[^\s<>\"']*)?)",
+    re.I,
+)
+EMAIL_RE = re.compile(r"\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+\b")
+PHONE_DJ_RE = re.compile(r"(?:\+|00)\s?253[\s.-]?(?:\d[\s.-]?){8}|\b77[\s.-]?\d{2}[\s.-]?\d{2}[\s.-]?\d{2}\b")
+PHONE_INTL_RE = re.compile(r"(?:\+|00)\s?(?!253)\d{1,3}[\s.-]?(?:\d[\s.-]?){6,11}\d")
+AMOUNT_RE = re.compile(
+    r"\b\d[\d\s.,]{0,12}\s?(?:fdj|djf|francs?|\$|usd|dollars?|euros?|€|shilin|fdj\.)|"
+    r"(?:\$|usd|€)\s?\d[\d\s.,]*|\d[\d\s.,]*\s?(?:فرنك|دولار|ريال)",
+    re.I,
+)
+USSD_RE = re.compile(r"\*\d{2,4}(?:\*\d+)*#")
+NOT_A_DOMAIN_TLDS = {"jpg", "png", "pdf", "doc", "docx", "txt", "mp3", "mp4", "ogg", "html", "php"}
+COMMON_FALSE_DOMAINS = re.compile(r"^(?:\d+\.)+\d+$")  # decimals like 12.500
+
+
+@dataclass
+class UrlInfo:
+    raw: str
+    domain: str
+    registered: str
+    flags: list[str] = field(default_factory=list)
+
+
+@dataclass
+class Features:
+    flags: dict[str, int]
+    evidence: dict[str, list[str]]
+    urls: list[UrlInfo]
+    suspicious_domain: str | None
+
+    def active(self) -> list[str]:
+        return [k for k, v in self.flags.items() if v]
+
+
+FEATURE_NAMES = [
+    "has_url", "url_shortener", "suspicious_tld", "brand_lookalike", "ip_or_punycode_url",
+    "insecure_http", "phone_number", "foreign_phone", "urgency", "credential_mention",
+    "credential_request", "protective_notice", "prize", "advance_fee", "money_amount",
+    "job_offer", "institution_mention", "institution_threat", "account_threat", "delivery",
+    "charity", "mobile_money_error", "click_request", "obfuscation", "ussd_code", "email_address",
+]
+
+RULE_WEIGHTS = {
+    "credential_request": 0.55,
+    "brand_lookalike": 0.45,
+    "url_shortener": 0.30,
+    "suspicious_tld": 0.25,
+    "ip_or_punycode_url": 0.35,
+    "insecure_http": 0.10,
+    "foreign_phone": 0.20,
+    "urgency": 0.15,
+    "prize": 0.25,
+    "advance_fee": 0.20,
+    "institution_threat": 0.30,
+    "account_threat": 0.20,
+    "mobile_money_error": 0.25,
+    "click_request": 0.15,
+    "obfuscation": 0.30,
+    "has_url": 0.10,
+    "job_offer": 0.05,
+    "delivery": 0.05,
+    "charity": 0.05,
+    "protective_notice": -0.45,
+    "ussd_code": -0.10,
+}
+
+
+def _match(skeleton: str, groups: dict[str, list[str]] | dict[str, set[str]]) -> list[str]:
+    hits = []
+    for words in groups.values():
+        for w in words:
+            if not w:
+                continue
+            w = w.translate(ARABIC_UNIFY)
+            if re.search(r"[a-z]", w):
+                if re.search(r"(?<![a-z0-9])" + re.escape(w) + r"(?![a-z0-9])", skeleton):
+                    hits.append(w)
+            elif w in skeleton:
+                hits.append(w)
+    return sorted(set(hits))
+
+
+def _levenshtein(a: str, b: str) -> int:
+    if a == b:
+        return 0
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i]
+        for j, cb in enumerate(b, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
+        prev = cur
+    return prev[-1]
+
+
+def registered_domain(domain: str) -> str:
+    parts = [p for p in domain.lower().strip(".").split(".") if p]
+    if len(parts) <= 2:
+        return ".".join(parts)
+    if parts[-2] in {"co", "com", "gov", "org", "net", "ac", "edu"} and len(parts[-1]) == 2:
+        return ".".join(parts[-3:])
+    # fictitious multi-label shortener used in the corpus
+    if ".".join(parts[-3:]) in L.SHORTENERS:
+        return ".".join(parts[-3:])
+    return ".".join(parts[-2:])
+
+
+def brand_check(domain: str) -> str | None:
+    """Return the protected brand imitated by ``domain`` or None."""
+    reg = registered_domain(domain)
+    tokens = re.split(r"[.\-_]", domain.lower())
+    joined = domain.lower().replace("-", "").replace(".", "")
+    for brand, info in L.BRANDS.items():
+        if reg in info["official"]:
+            return None
+        hit = False
+        if len(brand) <= 4:
+            hit = brand in tokens
+        else:
+            hit = brand in joined or any(
+                len(t) >= len(brand) - 1 and _levenshtein(t, brand) <= (1 if len(brand) < 8 else 2)
+                for t in tokens
+            )
+        if hit:
+            return brand
+    return None
+
+
+def parse_urls(clean: str) -> list[UrlInfo]:
+    out: list[UrlInfo] = []
+    for m in URL_RE.finditer(clean):
+        raw = m.group(0).rstrip(".,;:!?)»\"'")
+        if EMAIL_RE.search(clean[max(0, m.start() - 40) : m.end() + 1]) and "@" in clean[max(0, m.start() - 1) : m.start() + 1]:
+            continue
+        candidate = raw if re.match(r"https?://", raw, re.I) else "http://" + raw
+        try:
+            host = (urlsplit(candidate).hostname or "").lower()
+        except ValueError:
+            continue
+        if not host or COMMON_FALSE_DOMAINS.match(host) and not re.fullmatch(r"\d+\.\d+\.\d+\.\d+", host):
+            continue
+        tld = host.rsplit(".", 1)[-1]
+        if tld in NOT_A_DOMAIN_TLDS or "." not in host:
+            continue
+        info = UrlInfo(raw=raw, domain=host, registered=registered_domain(host))
+        if info.registered in L.SHORTENERS or host in L.SHORTENERS:
+            info.flags.append("url_shortener")
+        if tld in L.SUSPICIOUS_TLDS:
+            info.flags.append("suspicious_tld")
+        if re.fullmatch(r"\d+\.\d+\.\d+\.\d+", host) or "xn--" in host:
+            info.flags.append("ip_or_punycode_url")
+        if raw.lower().startswith("http://"):
+            info.flags.append("insecure_http")
+        if brand_check(host):
+            info.flags.append("brand_lookalike")
+        if host.count("-") >= 2 or "@" in raw:
+            info.flags.append("suspicious_tld")
+        out.append(info)
+    return out
+
+
+def extract(norm: Normalized) -> Features:
+    sk = norm.skeleton
+    flags = {name: 0 for name in FEATURE_NAMES}
+    ev: dict[str, list[str]] = {}
+
+    def setf(name: str, hits) -> None:
+        if hits:
+            flags[name] = 1
+            ev[name] = list(hits)[:4]
+
+    urls = parse_urls(norm.clean)
+    setf("has_url", [u.domain for u in urls])
+    for flag in ("url_shortener", "suspicious_tld", "ip_or_punycode_url", "insecure_http", "brand_lookalike"):
+        setf(flag, [u.domain for u in urls if flag in u.flags])
+
+    dj = PHONE_DJ_RE.findall(norm.clean)
+    intl = PHONE_INTL_RE.findall(norm.clean)
+    setf("phone_number", dj + intl)
+    setf("foreign_phone", intl)
+    setf("email_address", EMAIL_RE.findall(norm.clean))
+    setf("money_amount", AMOUNT_RE.findall(sk))
+    setf("ussd_code", USSD_RE.findall(norm.clean))
+
+    setf("urgency", _match(sk, L.URGENCY))
+    cred = _match(sk, L.CREDENTIAL)
+    setf("credential_mention", cred)
+    protective = _match(sk, L.PROTECTIVE)
+    setf("protective_notice", protective)
+    verbs = _match(sk, L.REQUEST_VERB)
+    if cred and verbs and not protective:
+        setf("credential_request", cred + verbs)
+    setf("prize", _match(sk, L.PRIZE))
+    fee = _match(sk, L.FEE)
+    if fee and (flags["prize"] or flags["money_amount"] or _match(sk, L.JOB) or _match(sk, L.DELIVERY)
+                or _match(sk, L.CHARITY)):
+        setf("advance_fee", fee)
+    setf("job_offer", _match(sk, L.JOB))
+    inst = _match(sk, L.INSTITUTION)
+    setf("institution_mention", inst)
+    threat = _match(sk, L.THREAT)
+    if inst and threat:
+        setf("institution_threat", inst + threat)
+    acct = _match(sk, L.ACCOUNT)
+    if acct and threat:
+        setf("account_threat", acct + threat)
+    setf("delivery", _match(sk, L.DELIVERY))
+    setf("charity", _match(sk, L.CHARITY))
+    mm = _match(sk, L.MOBILE_MONEY)
+    err = [w for w in mm if any(k in w for k in ("erreur", "mistake", "qalad", "خطا", "ghalat", "8alat",
+                                                  "celi", "renvoy", "send it back", "wrong", "rembours",
+                                                  "ارجع", "rja3"))]
+    setf("mobile_money_error", err)
+    setf("click_request", _match(sk, L.CLICK))
+    setf("obfuscation", norm.obfuscation)
+
+    suspicious = [u for u in urls if set(u.flags) - {"insecure_http"}]
+    suspicious_domain = suspicious[0].registered if suspicious else (urls[0].registered if urls and (
+        flags["credential_request"] or flags["prize"] or flags["urgency"]) else None)
+    return Features(flags=flags, evidence=ev, urls=urls, suspicious_domain=suspicious_domain)
+
+
+def rule_score(f: Features) -> float:
+    s = sum(RULE_WEIGHTS.get(k, 0.0) for k, v in f.flags.items() if v)
+    # combinations that are very typical of scams
+    if f.flags["credential_request"] and (f.flags["has_url"] or f.flags["phone_number"] or f.flags["urgency"]):
+        s += 0.2
+    if f.flags["prize"] and f.flags["advance_fee"]:
+        s += 0.25
+    if f.flags["has_url"] and (f.flags["account_threat"] or f.flags["institution_threat"]):
+        s += 0.2
+    return max(0.0, min(1.0, s))

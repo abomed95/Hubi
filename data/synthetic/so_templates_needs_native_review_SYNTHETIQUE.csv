@@ -1,0 +1,35 @@
+template_id,category,text_so,status
+mmf_so_00,mobile_money_fraud,"Salaan, waxaan si qalad ah kuugu soo diray {amount} {brand}. Fadlan dib ii soo celi lambarkan {phone} degdeg.",needs_native_review
+mmf_so_01,mobile_money_fraud,{brand}: lacag dhan {amount} ayaa si qalad ah akoonkaaga loogu shubay. Dib u soo celi {phone} 24 saac gudahood haddii kale akoonkaaga waa la xirayaa.,needs_native_review
+mmf_so_02,mobile_money_fraud,"Walaal waa aniga, lambar cusub ayaan qaatay. {small} ii soo dir {brand} {phone}, hadhow ayaan kuu sharxi.",needs_native_review
+mmf_so_03,mobile_money_fraud,Haraaga {brand} ee akoonkaaga si qalad ah ayaa loo kordhiyay {amount}. Si aan loo xirin riix {url},needs_native_review
+fp_so_00,fake_prize,"Hambalyo! Lambarkaaga ayaa ku guuleystay {amount} bakhtiyaanasiibka {op}. Si aad u hesho abaalmarinta, bixi {small} khidmad {phone}.",needs_native_review
+fp_so_01,fake_prize,{op}: waxaa lagu doortay guuleyste! Hadiyadaada ka qaado {short} maanta kaliya.,needs_native_review
+fp_so_02,fake_prize,Waxaad ku guuleysatay taleefan iyo {amount}. Soo dir magacaaga iyo {small} kharashka gaarsiinta {phone}.,needs_native_review
+fj_so_00,fake_job,"Shaqo Dubai: darawal, mushahar {big} bishii, fiisaha shaqada bilaash. Lacagta diiwaangelinta {small} u dir {phone}.",needs_native_review
+fj_so_01,fake_job,"Shaqaalaysiin degdeg ah! Shaqo guriga laga qabto, hel {amount} maalintii. Iska diiwaangeli {url}",needs_native_review
+fj_so_02,fake_job,"Waxaa laguu doortay shaqo {bank}. Si qandaraaska loo dhammeeyo, {small} ku shub {brand} {phone}.",needs_native_review
+i_so_00,impersonation,{inst}: sim-kaaga waa la joojin doonaa maxaa yeelay lama diiwaangelin. Xogtaada ku cusboonaysii {url} 24 saac gudahood.,needs_native_review
+i_so_01,impersonation,Ogeysiis {inst}: ganaax dhan {amount} ayaa lagu qoray magacaaga. Isla markaaba bixi {phone} si aad uga badbaado maxkamadda.,needs_native_review
+i_so_02,impersonation,{inst}: akoonkaaga {bank} waa la xiray sababo amni. Riix {url} si aad dib ugu furto.,needs_native_review
+pot_so_00,pin_otp_theft,"Adeegga macaamiisha {brand}: si akoonkaaga loo ilaaliyo, noo soo dir koodhka aad hadda heshay.",needs_native_review
+pot_so_01,pin_otp_theft,{op}: khadkaaga waa la joojin doonaa. Noo soo dir pin-ka si uu u shaqeeyo.,needs_native_review
+pot_so_02,pin_otp_theft,"Salaan, waxaan ahay shaqaale {brand}. Koodh lix lambar ah ayaa si qalad ah laguugu soo diray, fadlan ii soo dir {phone}.",needs_native_review
+fd_so_00,fake_delivery,{post}: xirmadaada waxaa lagu hayaa kastamka. Bixi {small} canshuur halkan {url} 48 saac gudahood.,needs_native_review
+fd_so_01,fake_delivery,Baqshadaada lama gaarsiin karin. Riix {short} oo bixi {small}.,needs_native_review
+fd_so_02,fake_delivery,Xirmo magacaaga ah ayaa sugaysa. U dir {small} {phone} si maanta laguugu keeno.,needs_native_review
+fc_so_00,fake_charity,Barnaamijka kaalmada: waxaad xaq u leedahay {amount}. Iska diiwaangeli lambarka {brand} iyo pin-ka {url},needs_native_review
+fc_so_01,fake_charity,Gargaar bini'aadannimo qoysaska: hel {amount}. Khidmadda diiwaangelinta {small} u dir {phone}.,needs_native_review
+fc_so_02,fake_charity,"Deeq u dir dadka daadadku saameeyeen {phone}. {small} kasta waa muhiim, degdeg u wadaag!",needs_native_review
+lg_so_00,legit,{brand}: waxaad heshay {amount} {phone}. Haraaga cusub: {amount2}. Tix {ref}.,needs_native_review
+lg_so_01,legit,"Koodhkaaga xaqiijinta {brand} waa {code}. Qofna ha la wadaagin, xitaa shaqaalaha {brand}.",needs_native_review
+lg_so_02,legit,"Hooyo, caawa saacad {time} ayaan imanayaa, bariis ii dhig fadlan.",needs_native_review
+lg_so_03,legit,"Walaal, {small} ii soo dir taksiga, berri suuqa ayaan kuugu celin.",needs_native_review
+lg_so_04,legit,{op}: xirmada internetkaagu waxay dhacaysaa 2 maalmood kadib. Garaac *123# si aad u cusboonaysiiso.,needs_native_review
+lg_so_05,legit,Xusuusin: dukumentiyada deeqda waxbarashada waxaa la keenaa xafiiska wasaaradda ilaa 30ka. Lacag lagama qaado.,needs_native_review
+lg_so_06,legit,{post}: xirmadaadu waxay timid xafiiska dhexe. Kaarka aqoonsiga la imow. Lacag SMS laguma bixiyo.,needs_native_review
+lg_so_07,legit,Hambalyo shahaadadaada! Qoyska oo dhan waa ku faanayaan.,needs_native_review
+lg_so_08,legit,Shirka ururka waa sabtida saacad {time} xarunta dhallinyarada. Fadlan xaqiiji imaatinkaaga.,needs_native_review
+lg_so_09,legit,{bank}: warbixintaada bishan waxaad ka heli kartaa laantaada iyo https://{bank_l}.example,needs_native_review
+lg_so_10,legit,{op} wuxuu ku siinayaa 20% dheeraad ah kaararka toddobaadkan. Dukaamada {op} ka hel.,needs_native_review
+lg_so_11,legit,Walaalkaa wuxuu yiri wareysiga shaqada waa isniinta saacad {time} xafiiskooda.,needs_native_review
