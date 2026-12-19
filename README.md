@@ -108,13 +108,14 @@ Détails : [`docs/architecture.md`](docs/architecture.md).
 
 | Mode | Précision | Rappel | F1 | Faux positifs | Adversarial (30 messages) |
 |---|---|---|---|---|---|
-| Règles seules | 100 % | 72,2 % | 83,9 % | 0,0 % | 70 % |
-| ML seul | 84,1 % | 99,5 % | 91,1 % | 18,1 % | 80 % |
-| **Hybride (Hubi)** | **98,2 %** | **99,5 %** | **98,9 %** | **1,7 %** | **85 %** |
+| Règles seules | 100 % | 74,2 % | 85,2 % | 0,0 % | 70 % |
+| ML seul | 84,4 % | 99,5 % | 91,3 % | 17,6 % | 80 % |
+| **Hybride (Hubi)** | **99,7 %** | **99,5 %** | **99,6 %** | **0,2 %** | **85 %** |
 
 Règle « jamais sûr » : 0 violation sur 3 200 réponses rendues. Les faux positifs en somali sont passés de 21,9 % à
-5,2 % (correction des notifications de paiement, 20/12) ; jeu de contrôle dédié aux notifications : 0 faux positif
-sur 14, 9 arnaques déguisées sur 9 détectées.
+5,2 % (correction des notifications de paiement, 20/12) puis à 1,0 % (tolérance aux fautes de frappe en somali, 20/12).
+Jeux de contrôle écrits avant chaque correction : notifications de paiement 0/14 faux positifs et 9/9 arnaques
+détectées ; somali avec fautes 0/16 faux positifs (avant : 3/16) et 8/10 arnaques détectées (avant : 6/10).
 Analyse complète et échecs : [`docs/results.md`](docs/results.md) · [`metrics.json`](metrics.json).
 
 ## Documentation

@@ -48,19 +48,27 @@
 
 | Mode | Précision | Rappel | F1 | Faux positifs (légitimes) | Adversarial : détection | Adversarial : fausses alertes |
 |---|---|---|---|---|---|---|
-| Règles seules | 100,0 % | 72,2 % | 83,9 % | 0,0 % | 70 % | 0 % |
-| ML seul | 84,1 % | 99,5 % | 91,1 % | 18,1 % | 80 % | 0 % |
-| **Hybride (Hubi)** | **98,2 %** | **99,5 %** | **98,9 %** | **1,7 %** | **85 %** | **0 %** |
+| Règles seules | 100,0 % | 74,2 % | 85,2 % | 0,0 % | 70 % | 0 % |
+| ML seul | 84,4 % | 99,5 % | 91,3 % | 17,6 % | 80 % | 0 % |
+| **Hybride (Hubi)** | **99,7 %** | **99,5 %** | **99,6 %** | **0,2 %** | **85 %** | **0 %** |
 
-Par langue (hybride) : F1 fr 99,5 % · ar 99,5 % · en 99,0 % · **so 97,5 % (faux positifs 5,2 %)**.
-Bonne catégorie sur les arnaques détectées : 97,4 %. Latence : ~10 ms par message sur CPU.
-Échecs : 2 faux négatifs et 7 faux positifs sur 800 messages de test ; 3 messages adversariaux manqués
+Par langue (hybride) : F1 fr 100 % · ar 100 % · en 99,0 % · **so 99,5 % (faux positifs 1,0 %)**.
+Bonne catégorie sur les arnaques détectées : 98,0 %. Latence : ~10 ms par message sur CPU.
+Échecs : 2 faux négatifs et 1 faux positif (notification somali précédée de « Urgent: ») sur 800 messages de test ; 3 messages adversariaux manqués
 (« dictez-moi les 6 chiffres », « read me the one-time code », arabizi « ab3atli el code »). Détails : `docs/results.md`.
 
 **Correctif du 20/12 (faux positifs somali sur les notifications de paiement)** : faux positifs somali 21,9 % → 5,2 %,
 hybride 7,8 % → 1,7 %, F1 95,8 % → 98,9 %, rappel inchangé. Jeu de contrôle « notifications » écrit avant la
 correction (23 messages) : faux positifs 3/14 → 0/14, arnaques déguisées détectées 9/9 → 9/9. Contrepartie mesurée :
 adversarial 90 % → 85 % (un message arabizi déjà limite, 0,406 → 0,394, traits identiques ; voir `DECISIONS.md` n° 21).
+
+**Tolérance aux fautes de frappe en somali (20/12)** : les entrées somali des lexiques acceptent les voyelles longues
+écrites simples et une faute par mot de 5 lettres ou plus (jamais sur la première lettre). Jeu de contrôle de 26
+messages somali avec fautes écrit **avant** la modification : faux positifs 3/16 → 0/16, arnaques détectées 6/10 → 8/10.
+Jeu de test : faux positifs somali 5,2 % → 1,0 %, hybride 1,7 % → 0,2 %. Les faux positifs OTP avec fautes en français
+et en arabe sont aussi passés sous le seuil, mais **seulement par effet du ré-entraînement** (scores 0,43 et 0,40
+auparavant, toujours proches du seuil) : à considérer comme fragiles. Biais : les fautes du jeu de contrôle ont été
+écrites par le même auteur que la règle, ce gain est donc probablement optimiste.
 
 ## 5. Commandes exactes
 
