@@ -1,0 +1,91 @@
+# Rapport final — Hubi (prototype, 19 décembre 2026)
+
+Échéance du concours : lundi 21 décembre 2026, 23h59 (heure de Djibouti). Branche : `anc-contest`
+(même historique sur `claude/ecstatic-keller-3zfv04`).
+
+> ⚠️ Tous les chiffres sont obtenus sur des **données SYNTHÉTIQUES** : ce ne sont pas des performances réelles.
+> Le somali doit être **validé par un locuteur natif**.
+
+## 1. Définition de « terminé » — vérification
+
+| Critère | État | Preuve |
+|---|---|---|
+| `pytest` passe | ✅ 45 tests verts (1 test OCR réel ignoré automatiquement si tesseract absent) | `python -m pytest -q` |
+| `make demo` tourne hors ligne | ✅ vérifié sur un clone neuf (Streamlit répond sur le port 8501, aucun téléchargement) | `make demo` |
+| Tableau de bord radar avec données de démo SYNTHÉTIQUES | ✅ vérifié dans Chromium (1 041 arnaques agrégées, 15 domaines, tendances, export CSV) | `make dashboard` |
+| `metrics.json` existe | ✅ | `metrics.json`, `docs/results.md` |
+| PDF générés | ✅ 4 PDF de 128 à 221 Ko (< 10 Mo) | `docs/pdf/`, `bash scripts/build_pdfs.sh` |
+
+## 2. Ce qui marche
+
+- **Pipeline texte complet** : normalisation (lettres espacées, caractères invisibles, homoglyphes, leetspeak, liens
+  désamorcés) → identification de langue fr/so/ar/en + arabizi → 26 traits explicables → classifieur hybride calibré
+  → réponse en 4 langues (niveau, 2 à 4 raisons, action) → radar anonymisé.
+- **Règle « jamais sûr »** : 0 violation sur 3 200 réponses rendues (800 messages de test × 4 langues).
+- **Simulateur de chat** Streamlit hors ligne avec exemples, choix de langue, téléversement de capture / note vocale.
+- **Radar ANC** : SQLite anonymisé, agrégats ≥ 3, par jour/catégorie/langue/canal, domaines, tendances, alerte de
+  hausse, export CSV ; données de démo synthétiques (graine 253).
+- **Bot Telegram** : complet (texte, photo, vocal, `/langue`, `/aide`, `/confidentialite`), testé hors ligne.
+- **OCR** : chemin réel vérifié avec tesseract 5 (fra/ara/eng) sur des captures fictives (`docs/demo_assets/`).
+- **Dégradation propre** : pas de scikit-learn → règles seules ; pas d'OCR/ASR → message clair dans la langue de
+  l'utilisateur (ou en somali/arabe/français) ; pas de clé LLM → gabarits.
+- **Corpus SYNTHÉTIQUE** : 2 474 messages, 141 gabarits, 4 langues + arabizi, 50 gabarits légitimes difficiles,
+  fautes, alternance de langues, contournements ; 30 messages adversariaux écrits à la main.
+
+## 3. Ce qui est partiel
+
+| Élément | État |
+|---|---|
+| Reconnaissance vocale | Code faster-whisper prêt ; **non testé avec un vrai modèle** (aucun téléchargement au lancement). Somali faible par nature. |
+| WhatsApp | Squelette FastAPI (vérification Meta, signature HMAC, réponse texte) testé localement ; **non testé avec Meta** ; médias non téléchargés. |
+| Telegram en conditions réelles | Nécessite un jeton ; non lancé contre les serveurs Telegram dans ce prototype. |
+| OCR somali | Pas de paquet tesseract `som` installé ; le somali passe par les modèles latins. |
+| Couche LLM | Implémentée et protégée (désactivée par défaut) ; non appelée pendant les tests (pas de clé). |
+| Contenus somali/arabizi | Rédigés par un non-natif : `needs_native_review`. |
+| Afar | Non pris en charge. |
+
+## 4. Chiffres obtenus (corpus SYNTHÉTIQUE, découpage par gabarit : 96 gabarits / 1 674 messages en entraînement, 45 / 800 en test)
+
+| Mode | Précision | Rappel | F1 | Faux positifs (légitimes) | Adversarial : détection | Adversarial : fausses alertes |
+|---|---|---|---|---|---|---|
+| Règles seules | 100,0 % | 72,2 % | 83,9 % | 0,0 % | 70 % | 0 % |
+| ML seul | 73,0 % | 99,5 % | 84,2 % | 35,3 % | 80 % | 0 % |
+| **Hybride (Hubi)** | **92,4 %** | **99,5 %** | **95,8 %** | **7,8 %** | **90 %** | **0 %** |
+
+Par langue (hybride) : F1 fr 99,5 % · ar 99,5 % · en 94,6 % · **so 90,3 % (faux positifs 21,9 %)**.
+Bonne catégorie sur les arnaques détectées : 97,4 %. Latence : ~10 ms par message sur CPU.
+Échecs : 2 faux négatifs et 32 faux positifs sur 800 messages de test ; 2 paraphrases adversariales manquées
+(« dictez-moi les 6 chiffres », « read me the one-time code »). Détails : `docs/results.md`.
+
+## 5. Commandes exactes
+
+```bash
+python3 -m pip install -r requirements.txt     # dépendances (Python 3.11+)
+python -m pytest -q                            # tests
+make demo                                      # simulateur hors ligne  -> http://localhost:8501
+make dashboard                                 # radar ANC              -> http://localhost:8502
+python -m hubi check "texte suspect" --json    # analyse en ligne de commande
+python -m hubi corpus                          # régénère le corpus SYNTHÉTIQUE (graine 20261221)
+python -m hubi eval                            # metrics.json + docs/results.md (~30 s)
+python -m hubi seed-radar --reset              # données de démo du radar
+python -m hubi export-radar --out radar.csv    # export agrégé
+TELEGRAM_BOT_TOKEN=xxx make telegram           # bot Telegram
+bash scripts/build_pdfs.sh                     # PDF dans docs/pdf/
+python scripts/make_demo_assets.py             # captures fictives pour la vidéo
+```
+
+## 6. Livrables pour le jury
+
+- Dépôt avec instructions : `README.md`.
+- Script vidéo ≤ 5 min : `docs/demo_script.md` (4 min 45 s).
+- Documents PDF (4) : `docs/pdf/01_Hubi_dossier_technique.pdf`, `02_Hubi_menaces_radar_confidentialite.pdf`,
+  `03_Hubi_evaluation_et_limites.pdf`, `04_Hubi_demonstration_et_decisions.pdf`.
+
+## 7. Prochaines étapes recommandées
+
+1. Faire relire tous les textes somali et arabizi par des locuteurs natifs (`docs/native_review.md`).
+2. Collecter avec l'ANC et les opérateurs un jeu de **vrais signalements anonymisés**, l'annoter, ré-évaluer.
+3. Valider la base légale et la durée de conservation du radar (`docs/privacy.md`).
+4. Compléter la liste des marques et domaines officiels djiboutiens.
+5. Lancer le bot Telegram avec un compte officiel, puis WhatsApp (compte Meta Business).
+6. Tester un modèle de reconnaissance vocale adapté au somali.
