@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+venv/
+models/*.joblib
+data/*.sqlite
+data/*.sqlite-journal
+.pytest_cache/
+.streamlit/secrets.toml
+build/
