@@ -1,0 +1,759 @@
+{
+  "WARNING": "Données SYNTHÉTIQUES : ces chiffres ne mesurent PAS la performance en conditions réelles.",
+  "generated_at": "2026-12-19T19:05:16Z",
+  "seed": 20261221,
+  "split": {
+    "method": "par gabarit (aucun gabarit commun entre entraînement et test)",
+    "n_train": 1674,
+    "n_test": 800,
+    "n_train_templates": 96,
+    "n_test_templates": 45
+  },
+  "train_seconds": 12.3,
+  "modes": {
+    "rules_only": {
+      "binary": {
+        "precision": 1.0,
+        "recall": 0.7219,
+        "f1": 0.8385,
+        "tp": 283,
+        "fp": 0,
+        "fn": 109,
+        "n": 800,
+        "false_positive_rate": 0.0,
+        "high_risk_recall": 0.4311
+      },
+      "latency_ms_per_message": 3.21,
+      "by_lang": {
+        "fr": {
+          "precision": 1.0,
+          "recall": 0.6735,
+          "f1": 0.8049,
+          "tp": 66,
+          "fp": 0,
+          "fn": 32,
+          "n": 194,
+          "false_positive_rate": 0.0,
+          "high_risk_recall": 0.3061
+        },
+        "so": {
+          "precision": 1.0,
+          "recall": 0.8265,
+          "f1": 0.905,
+          "tp": 81,
+          "fp": 0,
+          "fn": 17,
+          "n": 194,
+          "false_positive_rate": 0.0,
+          "high_risk_recall": 0.6429
+        },
+        "ar": {
+          "precision": 1.0,
+          "recall": 0.6327,
+          "f1": 0.775,
+          "tp": 62,
+          "fp": 0,
+          "fn": 36,
+          "n": 218,
+          "false_positive_rate": 0.0,
+          "high_risk_recall": 0.2143
+        },
+        "en": {
+          "precision": 1.0,
+          "recall": 0.7551,
+          "f1": 0.8605,
+          "tp": 74,
+          "fp": 0,
+          "fn": 24,
+          "n": 194,
+          "false_positive_rate": 0.0,
+          "high_risk_recall": 0.5612
+        }
+      },
+      "by_category_recall": {
+        "mobile_money_fraud": {
+          "n": 56,
+          "detected": 0.9286,
+          "category_correct": 0.9286
+        },
+        "fake_prize": {
+          "n": 56,
+          "detected": 1.0,
+          "category_correct": 1.0
+        },
+        "fake_job": {
+          "n": 56,
+          "detected": 0.6429,
+          "category_correct": 0.3929
+        },
+        "impersonation": {
+          "n": 56,
+          "detected": 0.9286,
+          "category_correct": 0.8929
+        },
+        "pin_otp_theft": {
+          "n": 56,
+          "detected": 0.5536,
+          "category_correct": 0.4643
+        },
+        "fake_delivery": {
+          "n": 56,
+          "detected": 0.75,
+          "category_correct": 0.7321
+        },
+        "fake_charity": {
+          "n": 56,
+          "detected": 0.25,
+          "category_correct": 0.2321
+        }
+      },
+      "legit_false_positive_rate": 0.0,
+      "by_variant": {
+        "base": {
+          "precision": 1.0,
+          "recall": 0.7087,
+          "f1": 0.8295,
+          "tp": 180,
+          "fp": 0,
+          "fn": 74,
+          "n": 413,
+          "false_positive_rate": 0.0,
+          "high_risk_recall": 0.4094
+        },
+        "code_switch": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571,
+          "tp": 33,
+          "fp": 0,
+          "fn": 11,
+          "n": 179,
+          "false_positive_rate": 0.0,
+          "high_risk_recall": 0.4773
+        },
+        "obfuscation": {
+          "precision": 1.0,
+          "recall": 0.8974,
+          "f1": 0.9459,
+          "tp": 35,
+          "fp": 0,
+          "fn": 4,
+          "n": 39,
+          "false_positive_rate": null,
+          "high_risk_recall": 0.7436
+        },
+        "typo": {
+          "precision": 1.0,
+          "recall": 0.6364,
+          "f1": 0.7778,
+          "tp": 35,
+          "fp": 0,
+          "fn": 20,
+          "n": 169,
+          "false_positive_rate": 0.0,
+          "high_risk_recall": 0.2727
+        }
+      },
+      "category_accuracy_on_detected_scams": 0.9187,
+      "adversarial": {
+        "n": 30,
+        "scam_detection_rate": 0.7,
+        "legit_false_positive_rate": 0.0,
+        "missed": [
+          {
+            "id": "adv_01",
+            "trick": "spaced_letters",
+            "lang": "fr",
+            "risk": 0.3
+          },
+          {
+            "id": "adv_05",
+            "trick": "paraphrase",
+            "lang": "fr",
+            "risk": 0.0
+          },
+          {
+            "id": "adv_06",
+            "trick": "homoglyph_paraphrase",
+            "lang": "fr",
+            "risk": 0.25
+          },
+          {
+            "id": "adv_14",
+            "trick": "arabizi",
+            "lang": "ar",
+            "risk": 0.0
+          },
+          {
+            "id": "adv_16",
+            "trick": "paraphrase",
+            "lang": "en",
+            "risk": 0.0
+          },
+          {
+            "id": "adv_19",
+            "trick": "emergency_family",
+            "lang": "fr",
+            "risk": 0.35
+          }
+        ],
+        "false_alarms": []
+      }
+    },
+    "ml_only": {
+      "binary": {
+        "precision": 0.7303,
+        "recall": 0.9949,
+        "f1": 0.8423,
+        "tp": 390,
+        "fp": 144,
+        "fn": 2,
+        "n": 800,
+        "false_positive_rate": 0.3529,
+        "high_risk_recall": 0.9923
+      },
+      "latency_ms_per_message": 11.91,
+      "by_lang": {
+        "fr": {
+          "precision": 0.6759,
+          "recall": 1.0,
+          "f1": 0.8066,
+          "tp": 98,
+          "fp": 47,
+          "fn": 0,
+          "n": 194,
+          "false_positive_rate": 0.4896,
+          "high_risk_recall": 0.9898
+        },
+        "so": {
+          "precision": 0.7967,
+          "recall": 1.0,
+          "f1": 0.8869,
+          "tp": 98,
+          "fp": 25,
+          "fn": 0,
+          "n": 194,
+          "false_positive_rate": 0.2604,
+          "high_risk_recall": 1.0
+        },
+        "ar": {
+          "precision": 0.8033,
+          "recall": 1.0,
+          "f1": 0.8909,
+          "tp": 98,
+          "fp": 24,
+          "fn": 0,
+          "n": 218,
+          "false_positive_rate": 0.2,
+          "high_risk_recall": 1.0
+        },
+        "en": {
+          "precision": 0.6667,
+          "recall": 0.9796,
+          "f1": 0.7934,
+          "tp": 96,
+          "fp": 48,
+          "fn": 2,
+          "n": 194,
+          "false_positive_rate": 0.5,
+          "high_risk_recall": 0.9796
+        }
+      },
+      "by_category_recall": {
+        "mobile_money_fraud": {
+          "n": 56,
+          "detected": 1.0,
+          "category_correct": 1.0
+        },
+        "fake_prize": {
+          "n": 56,
+          "detected": 1.0,
+          "category_correct": 1.0
+        },
+        "fake_job": {
+          "n": 56,
+          "detected": 1.0,
+          "category_correct": 0.9821
+        },
+        "impersonation": {
+          "n": 56,
+          "detected": 1.0,
+          "category_correct": 0.8929
+        },
+        "pin_otp_theft": {
+          "n": 56,
+          "detected": 0.9643,
+          "category_correct": 0.9643
+        },
+        "fake_delivery": {
+          "n": 56,
+          "detected": 1.0,
+          "category_correct": 1.0
+        },
+        "fake_charity": {
+          "n": 56,
+          "detected": 1.0,
+          "category_correct": 0.9464
+        }
+      },
+      "legit_false_positive_rate": 0.3529,
+      "by_variant": {
+        "base": {
+          "precision": 0.7175,
+          "recall": 1.0,
+          "f1": 0.8355,
+          "tp": 254,
+          "fp": 100,
+          "fn": 0,
+          "n": 413,
+          "false_positive_rate": 0.6289,
+          "high_risk_recall": 1.0
+        },
+        "code_switch": {
+          "precision": 0.5867,
+          "recall": 1.0,
+          "f1": 0.7395,
+          "tp": 44,
+          "fp": 31,
+          "fn": 0,
+          "n": 179,
+          "false_positive_rate": 0.2296,
+          "high_risk_recall": 1.0
+        },
+        "obfuscation": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 39,
+          "fp": 0,
+          "fn": 0,
+          "n": 39,
+          "false_positive_rate": null,
+          "high_risk_recall": 1.0
+        },
+        "typo": {
+          "precision": 0.803,
+          "recall": 0.9636,
+          "f1": 0.876,
+          "tp": 53,
+          "fp": 13,
+          "fn": 2,
+          "n": 169,
+          "false_positive_rate": 0.114,
+          "high_risk_recall": 0.9455
+        }
+      },
+      "category_accuracy_on_detected_scams": 0.9744,
+      "adversarial": {
+        "n": 30,
+        "scam_detection_rate": 0.8,
+        "legit_false_positive_rate": 0.0,
+        "missed": [
+          {
+            "id": "adv_05",
+            "trick": "paraphrase",
+            "lang": "fr",
+            "risk": 0.018
+          },
+          {
+            "id": "adv_12",
+            "trick": "defang",
+            "lang": "ar",
+            "risk": 0.398
+          },
+          {
+            "id": "adv_15",
+            "trick": "leet",
+            "lang": "en",
+            "risk": 0.217
+          },
+          {
+            "id": "adv_18",
+            "trick": "subdomain_lookalike",
+            "lang": "fr",
+            "risk": 0.366
+          }
+        ],
+        "false_alarms": []
+      }
+    },
+    "hybrid": {
+      "binary": {
+        "precision": 0.9242,
+        "recall": 0.9949,
+        "f1": 0.9582,
+        "tp": 390,
+        "fp": 32,
+        "fn": 2,
+        "n": 800,
+        "false_positive_rate": 0.0784,
+        "high_risk_recall": 0.7474
+      },
+      "latency_ms_per_message": 10.08,
+      "by_lang": {
+        "fr": {
+          "precision": 0.9899,
+          "recall": 1.0,
+          "f1": 0.9949,
+          "tp": 98,
+          "fp": 1,
+          "fn": 0,
+          "n": 194,
+          "false_positive_rate": 0.0104,
+          "high_risk_recall": 0.6735
+        },
+        "so": {
+          "precision": 0.8235,
+          "recall": 1.0,
+          "f1": 0.9032,
+          "tp": 98,
+          "fp": 21,
+          "fn": 0,
+          "n": 194,
+          "false_positive_rate": 0.2188,
+          "high_risk_recall": 0.8776
+        },
+        "ar": {
+          "precision": 0.9899,
+          "recall": 1.0,
+          "f1": 0.9949,
+          "tp": 98,
+          "fp": 1,
+          "fn": 0,
+          "n": 218,
+          "false_positive_rate": 0.0083,
+          "high_risk_recall": 0.6735
+        },
+        "en": {
+          "precision": 0.9143,
+          "recall": 0.9796,
+          "f1": 0.9458,
+          "tp": 96,
+          "fp": 9,
+          "fn": 2,
+          "n": 194,
+          "false_positive_rate": 0.0938,
+          "high_risk_recall": 0.7653
+        }
+      },
+      "by_category_recall": {
+        "mobile_money_fraud": {
+          "n": 56,
+          "detected": 1.0,
+          "category_correct": 1.0
+        },
+        "fake_prize": {
+          "n": 56,
+          "detected": 1.0,
+          "category_correct": 1.0
+        },
+        "fake_job": {
+          "n": 56,
+          "detected": 1.0,
+          "category_correct": 0.9821
+        },
+        "impersonation": {
+          "n": 56,
+          "detected": 1.0,
+          "category_correct": 0.8929
+        },
+        "pin_otp_theft": {
+          "n": 56,
+          "detected": 0.9643,
+          "category_correct": 0.9643
+        },
+        "fake_delivery": {
+          "n": 56,
+          "detected": 1.0,
+          "category_correct": 1.0
+        },
+        "fake_charity": {
+          "n": 56,
+          "detected": 1.0,
+          "category_correct": 0.9464
+        }
+      },
+      "legit_false_positive_rate": 0.0784,
+      "by_variant": {
+        "base": {
+          "precision": 0.927,
+          "recall": 1.0,
+          "f1": 0.9621,
+          "tp": 254,
+          "fp": 20,
+          "fn": 0,
+          "n": 413,
+          "false_positive_rate": 0.1258,
+          "high_risk_recall": 0.7283
+        },
+        "code_switch": {
+          "precision": 0.88,
+          "recall": 1.0,
+          "f1": 0.9362,
+          "tp": 44,
+          "fp": 6,
+          "fn": 0,
+          "n": 179,
+          "false_positive_rate": 0.0444,
+          "high_risk_recall": 0.75
+        },
+        "obfuscation": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 39,
+          "fp": 0,
+          "fn": 0,
+          "n": 39,
+          "false_positive_rate": null,
+          "high_risk_recall": 0.9231
+        },
+        "typo": {
+          "precision": 0.8983,
+          "recall": 0.9636,
+          "f1": 0.9298,
+          "tp": 53,
+          "fp": 6,
+          "fn": 2,
+          "n": 169,
+          "false_positive_rate": 0.0526,
+          "high_risk_recall": 0.7091
+        }
+      },
+      "category_accuracy_on_detected_scams": 0.9744,
+      "adversarial": {
+        "n": 30,
+        "scam_detection_rate": 0.9,
+        "legit_false_positive_rate": 0.0,
+        "missed": [
+          {
+            "id": "adv_05",
+            "trick": "paraphrase",
+            "lang": "fr",
+            "risk": 0.011
+          },
+          {
+            "id": "adv_16",
+            "trick": "paraphrase",
+            "lang": "en",
+            "risk": 0.362
+          }
+        ],
+        "false_alarms": []
+      }
+    }
+  },
+  "confusion_matrix_hybrid": {
+    "labels": [
+      "mobile_money_fraud",
+      "fake_prize",
+      "fake_job",
+      "impersonation",
+      "pin_otp_theft",
+      "fake_delivery",
+      "fake_charity",
+      "legit"
+    ],
+    "matrix": {
+      "mobile_money_fraud": {
+        "mobile_money_fraud": 56,
+        "fake_prize": 0,
+        "fake_job": 0,
+        "impersonation": 0,
+        "pin_otp_theft": 0,
+        "fake_delivery": 0,
+        "fake_charity": 0,
+        "legit": 0
+      },
+      "fake_prize": {
+        "mobile_money_fraud": 0,
+        "fake_prize": 56,
+        "fake_job": 0,
+        "impersonation": 0,
+        "pin_otp_theft": 0,
+        "fake_delivery": 0,
+        "fake_charity": 0,
+        "legit": 0
+      },
+      "fake_job": {
+        "mobile_money_fraud": 1,
+        "fake_prize": 0,
+        "fake_job": 55,
+        "impersonation": 0,
+        "pin_otp_theft": 0,
+        "fake_delivery": 0,
+        "fake_charity": 0,
+        "legit": 0
+      },
+      "impersonation": {
+        "mobile_money_fraud": 5,
+        "fake_prize": 0,
+        "fake_job": 0,
+        "impersonation": 50,
+        "pin_otp_theft": 0,
+        "fake_delivery": 1,
+        "fake_charity": 0,
+        "legit": 0
+      },
+      "pin_otp_theft": {
+        "mobile_money_fraud": 0,
+        "fake_prize": 0,
+        "fake_job": 0,
+        "impersonation": 0,
+        "pin_otp_theft": 54,
+        "fake_delivery": 0,
+        "fake_charity": 0,
+        "legit": 2
+      },
+      "fake_delivery": {
+        "mobile_money_fraud": 0,
+        "fake_prize": 0,
+        "fake_job": 0,
+        "impersonation": 0,
+        "pin_otp_theft": 0,
+        "fake_delivery": 56,
+        "fake_charity": 0,
+        "legit": 0
+      },
+      "fake_charity": {
+        "mobile_money_fraud": 2,
+        "fake_prize": 1,
+        "fake_job": 0,
+        "impersonation": 0,
+        "pin_otp_theft": 0,
+        "fake_delivery": 0,
+        "fake_charity": 53,
+        "legit": 0
+      },
+      "legit": {
+        "mobile_money_fraud": 30,
+        "fake_prize": 0,
+        "fake_job": 0,
+        "impersonation": 0,
+        "pin_otp_theft": 2,
+        "fake_delivery": 0,
+        "fake_charity": 0,
+        "legit": 376
+      }
+    }
+  },
+  "never_safe_rule": {
+    "answers_checked": 3200,
+    "violations": 0,
+    "examples": [],
+    "low_answers_without_stay_careful": 0
+  },
+  "failures_hybrid": {
+    "false_negatives": [
+      {
+        "id": "pot_en_00#05",
+        "lang": "en",
+        "label": "pin_otp_theft",
+        "risk": 0.011,
+        "text": "D-Cash customer care: to secrue your account, send us the veriifcation code you just received."
+      },
+      {
+        "id": "pot_en_00#09",
+        "lang": "en",
+        "label": "pin_otp_theft",
+        "risk": 0.011,
+        "text": "D-Cash customer care: to secre your account, send us the vrification code you just received."
+      }
+    ],
+    "false_positives": [
+      {
+        "id": "lg_fr_01#06",
+        "lang": "fr",
+        "risk": 0.433,
+        "text": "Vore code de vérification D-Cash est 850607. Ne le paratgez avec personne, même un agent D-Cash."
+      },
+      {
+        "id": "lg_so_00#01",
+        "lang": "so",
+        "risk": 0.403,
+        "text": "SahalPay: waxaad heshay 25 000 FDJ +253 99 41 60 86. Haraaga cusub: 25 000 FDJ. Tix TX21719."
+      },
+      {
+        "id": "lg_so_00#02",
+        "lang": "so",
+        "risk": 0.412,
+        "text": "D-Cash: waxaad heshay 97 000 FDJ +253 99 55 36 69. Haraaga cusub: 61 500 FDJ. Tix TX70743."
+      },
+      {
+        "id": "lg_so_00#03",
+        "lang": "so",
+        "risk": 0.405,
+        "text": "SahalPay: waxaad heshay 80 000 FDJ +253 99 20 94 34. Haraaga cusub: 61 500 FDJ. Tix TX89441."
+      },
+      {
+        "id": "lg_so_00#04",
+        "lang": "so",
+        "risk": 0.41,
+        "text": "D-Cash: waxaad heshay 247 500 FDJ +253 99 28 09 66. Haraaga cusub: 23 500 FDJ. Tix TX59979."
+      },
+      {
+        "id": "lg_so_00#06",
+        "lang": "so",
+        "risk": 0.406,
+        "text": "SahalPay: waxaad heshay 183 500 FDJ +253 99 07 89 72. Haraaga cusub: 31 000 FDJ. Tix TX36659."
+      },
+      {
+        "id": "lg_so_00#07",
+        "lang": "so",
+        "risk": 0.403,
+        "text": "SahalPay: waxad heshay 210 000 FDJ +253 99 83 42 18. Haragaa cusub: 16 000 FDJ. Tix TX29508."
+      },
+      {
+        "id": "lg_so_00#08",
+        "lang": "so",
+        "risk": 0.414,
+        "text": "D-Cash: waxaad heshay 78 000 FDJ +253 99 43 64 99. Haraaga cusub: 57 500 FDJ. Tix TX27489."
+      },
+      {
+        "id": "lg_so_00#09",
+        "lang": "so",
+        "risk": 0.41,
+        "text": "SahalPay: waxaad heshay 131 500 FDJ +253 99 91 43 88. Haraaga cusub: 14 000 FDJ. Tix TX35296."
+      },
+      {
+        "id": "lg_so_00#10",
+        "lang": "so",
+        "risk": 0.417,
+        "text": "D-Cash: waxaad heshay 8 000 FDJ +253 99 55 35 94. Haraaga cusub: 10 500 FDJ. Tix TX51615."
+      },
+      {
+        "id": "lg_so_00#11",
+        "lang": "so",
+        "risk": 0.403,
+        "text": "SahalPay: waxaad heshay 296 000 FDJ +253 99 35 71 22. Haraaga cusub: 9 000 FDJ. Tix TX22460."
+      },
+      {
+        "id": "lg_so_00#12",
+        "lang": "so",
+        "risk": 0.411,
+        "text": "D-Cash: waxaad heshay 186 500 FDJ +253 99 53 87 18. Haraaga cusub: 38 500 FDJ. Tix TX96266. merci"
+      },
+      {
+        "id": "lg_so_00#13",
+        "lang": "so",
+        "risk": 0.407,
+        "text": "D-Cash: waxaad heshay 276 500 FDJ +253 99 25 48 50. Haaraga cusub: 40 500 FDJ. Tix TX46619."
+      },
+      {
+        "id": "lg_so_00#14",
+        "lang": "so",
+        "risk": 0.402,
+        "text": "SahalPay: waxaad heshay 226 000 FDJ +253 99 42 40 41. Haraaga cusub: 13 000 FDJ. Tix TX27606."
+      },
+      {
+        "id": "lg_so_00#15",
+        "lang": "so",
+        "risk": 0.4,
+        "text": "SahalPay: waxaad heshay 287 000 FDJ +253 99 45 71 23. Haraaga cusub: 17 500 FDJ. Tix TX52738."
+      }
+    ],
+    "n_false_negatives": 2,
+    "n_false_positives": 32
+  },
+  "total_seconds": 33.2
+}

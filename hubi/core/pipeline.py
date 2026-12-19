@@ -27,6 +27,7 @@ class HubiResult:
     category: str | None = None
     reasons: list[str] = field(default_factory=list)
     features: list[str] = field(default_factory=list)
+    evidence: dict = field(default_factory=dict)
     suspicious_domain: str | None = None
     rule_score: float | None = None
     p_scam_ml: float | None = None
@@ -75,7 +76,7 @@ def analyze_text(text: str, channel: str = "cli", lang_hint: str | None = None, 
             reply = (explain.system_message("transcript", lang, text=transcript[:300]) + "\n\n" + new_body
                      if transcript else new_body)
     res = HubiResult(ok=True, lang=lang, reply=reply, level=pred.level, risk=pred.risk,
-                     category=pred.category, reasons=reasons, features=active,
+                     category=pred.category, reasons=reasons, features=active, evidence=feats.evidence,
                      suspicious_domain=feats.suspicious_domain, rule_score=pred.rule_score,
                      p_scam_ml=pred.p_scam_ml, mode=pred.mode, input_type=input_type,
                      transcript=transcript, llm_used=used)

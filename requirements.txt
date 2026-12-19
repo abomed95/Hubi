@@ -1,0 +1,13 @@
+# Hubi - dépendances principales (Python 3.11+, CPU, hors ligne)
+numpy==2.5.3
+scipy==1.18.1
+scikit-learn==1.10.0
+joblib==1.6.0
+pandas==3.0.5
+streamlit==1.68.0
+python-telegram-bot==22.8
+fastapi==0.168.3
+uvicorn==0.54.0
+httpx==0.28.1
+pillow==13.0.0.post1
+pytest==9.1.1

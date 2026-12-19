@@ -1,0 +1,7 @@
+# Modules OPTIONNELS - Hubi fonctionne sans eux (dégradation propre)
+# OCR des captures d'écran (nécessite aussi le binaire tesseract + paquets som/ara/fra)
+pytesseract==0.3.13
+# Reconnaissance vocale (nécessite ffmpeg et un modèle déjà téléchargé, voir HUBI_WHISPER_MODEL)
+faster-whisper==1.2.1
+# Reformulation des explications par LLM (HUBI_LLM=1 + ANTHROPIC_API_KEY)
+anthropic==2.23.0

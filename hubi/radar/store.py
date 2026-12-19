@@ -63,22 +63,34 @@ def connect(path: Path | None = None):
         con.close()
 
 
-def record_event(category: str, lang: str, channel: str, level: str, score: float,
-                 domain: str | None = None, text: str | None = None, synthetic: bool = False,
-                 when: datetime | None = None, path: Path | None = None) -> None:
-    """Store one anonymised event. ``text`` is ignored unless the redacted-text option is on."""
+def _row(category: str, lang: str, channel: str, level: str, score: float, domain: str | None = None,
+         text: str | None = None, synthetic: bool = False, when: datetime | None = None) -> tuple:
     when = when or datetime.now(timezone.utc)
     ts_hour = round_timestamp_to_hour(when.strftime("%Y-%m-%dT%H:%M:%S"))
     channel = channel if channel in ALLOWED_CHANNELS else "api"
     keep_text = os.environ.get("HUBI_STORE_REDACTED_TEXT", "0") == "1"
     redacted = redact(text)[:500] if (keep_text and text) else None
+    return (ts_hour, ts_hour[:10], category, lang, channel, level, round(float(score), 2),
+            normalize_domain(domain), int(synthetic), redacted)
+
+
+INSERT = ("INSERT INTO events(ts_hour, day, category, lang, channel, level, score, domain, synthetic, redacted_text)"
+          " VALUES (?,?,?,?,?,?,?,?,?,?)")
+
+
+def record_event(category: str, lang: str, channel: str, level: str, score: float,
+                 domain: str | None = None, text: str | None = None, synthetic: bool = False,
+                 when: datetime | None = None, path: Path | None = None) -> None:
+    """Store one anonymised event. ``text`` is ignored unless the redacted-text option is on."""
     with connect(path) as con:
-        con.execute(
-            "INSERT INTO events(ts_hour, day, category, lang, channel, level, score, domain, synthetic, redacted_text)"
-            " VALUES (?,?,?,?,?,?,?,?,?,?)",
-            (ts_hour, ts_hour[:10], category, lang, channel, level, round(float(score), 2),
-             normalize_domain(domain), int(synthetic), redacted),
-        )
+        con.execute(INSERT, _row(category, lang, channel, level, score, domain, text, synthetic, when))
+
+
+def record_many(events: list[dict], path: Path | None = None) -> int:
+    """Batch insert (same fields as :func:`record_event`)."""
+    with connect(path) as con:
+        con.executemany(INSERT, [_row(**e) for e in events])
+    return len(events)
 
 
 def _query(sql: str, params=(), path: Path | None = None) -> list[tuple]:

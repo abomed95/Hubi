@@ -96,7 +96,7 @@ PROTECTIVE = {
 PRIZE = {
     "fr": ["vous avez gagne", "tu as gagne", "gagnant", "loterie", "tirage au sort", "jackpot",
            "lot de", "recompense", "cadeau", "bonus exceptionnel", "selectionne", "heureux elu"],
-    "so": ["ku guuleysatay", "guuleyste", "abaalmarin", "bakhtiyaanasiib", "hadiyad",
+    "so": ["ku guuleysatay", "ku guuleystay", "ku guulaysatay", "guuleyste", "guuleystay", "abaalmarin", "bakhtiyaanasiib", "hadiyad",
            "lagu doortay", "lottery", "jaa'isad"],
     "ar": ["ربحت", "فزت", "جائزه", "الفائز", "يانصيب", "سحب", "هديه", "مكافاه", "تم اختيارك"],
     "en": ["you have won", "you won", "winner", "lottery", "prize", "jackpot", "reward",
