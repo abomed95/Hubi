@@ -1,6 +1,6 @@
 {
   "WARNING": "Données SYNTHÉTIQUES : ces chiffres ne mesurent PAS la performance en conditions réelles.",
-  "generated_at": "2026-12-19T19:48:40Z",
+  "generated_at": "2026-12-20T10:34:44Z",
   "seed": 20261221,
   "split": {
     "method": "par gabarit (aucun gabarit commun entre entraînement et test)",
@@ -9,7 +9,7 @@
     "n_train_templates": 96,
     "n_test_templates": 45
   },
-  "train_seconds": 11.2,
+  "train_seconds": 10.6,
   "modes": {
     "rules_only": {
       "binary": {
@@ -23,7 +23,7 @@
         "false_positive_rate": 0.0,
         "high_risk_recall": 0.4515
       },
-      "latency_ms_per_message": 3.8,
+      "latency_ms_per_message": 2.94,
       "by_lang": {
         "fr": {
           "precision": 1.0,
@@ -236,21 +236,40 @@
             "risk": 0.15
           }
         ]
+      },
+      "urgent_notice_holdout": {
+        "n_legit": 8,
+        "n_scam": 6,
+        "legit_false_positive_rate": 0.0,
+        "scam_detection_rate": 0.6667,
+        "false_alarms": [],
+        "missed": [
+          {
+            "id": "urg_11",
+            "lang": "fr",
+            "risk": 0.35
+          },
+          {
+            "id": "urg_12",
+            "lang": "ar",
+            "risk": 0.35
+          }
+        ]
       }
     },
     "ml_only": {
       "binary": {
-        "precision": 0.8442,
+        "precision": 0.8423,
         "recall": 0.9949,
-        "f1": 0.9133,
+        "f1": 0.9123,
         "tp": 390,
-        "fp": 72,
+        "fp": 73,
         "fn": 2,
         "n": 800,
-        "false_positive_rate": 0.1765,
+        "false_positive_rate": 0.1789,
         "high_risk_recall": 0.9923
       },
-      "latency_ms_per_message": 12.0,
+      "latency_ms_per_message": 8.53,
       "by_lang": {
         "fr": {
           "precision": 0.8099,
@@ -264,14 +283,14 @@
           "high_risk_recall": 0.9898
         },
         "so": {
-          "precision": 0.9899,
+          "precision": 0.98,
           "recall": 1.0,
-          "f1": 0.9949,
+          "f1": 0.9899,
           "tp": 98,
-          "fp": 1,
+          "fp": 2,
           "fn": 0,
           "n": 194,
-          "false_positive_rate": 0.0104,
+          "false_positive_rate": 0.0208,
           "high_risk_recall": 1.0
         },
         "ar": {
@@ -334,7 +353,7 @@
           "category_correct": 0.9464
         }
       },
-      "legit_false_positive_rate": 0.1765,
+      "legit_false_positive_rate": 0.1789,
       "by_variant": {
         "base": {
           "precision": 0.8274,
@@ -348,14 +367,14 @@
           "high_risk_recall": 1.0
         },
         "code_switch": {
-          "precision": 0.7458,
+          "precision": 0.7333,
           "recall": 1.0,
-          "f1": 0.8544,
+          "f1": 0.8462,
           "tp": 44,
-          "fp": 15,
+          "fp": 16,
           "fn": 0,
           "n": 179,
-          "false_positive_rate": 0.1111,
+          "false_positive_rate": 0.1185,
           "high_risk_recall": 1.0
         },
         "obfuscation": {
@@ -391,25 +410,25 @@
             "id": "adv_05",
             "trick": "paraphrase",
             "lang": "fr",
-            "risk": 0.015
+            "risk": 0.013
           },
           {
             "id": "adv_12",
             "trick": "defang",
             "lang": "ar",
-            "risk": 0.323
+            "risk": 0.321
           },
           {
             "id": "adv_15",
             "trick": "leet",
             "lang": "en",
-            "risk": 0.245
+            "risk": 0.223
           },
           {
             "id": "adv_18",
             "trick": "subdomain_lookalike",
             "lang": "fr",
-            "risk": 0.272
+            "risk": 0.273
           }
         ],
         "false_alarms": []
@@ -434,28 +453,68 @@
         "missed": [
           {
             "id": "sot_22",
-            "risk": 0.221
+            "risk": 0.242
           },
           {
             "id": "sot_25",
             "risk": 0.028
           }
         ]
+      },
+      "urgent_notice_holdout": {
+        "n_legit": 8,
+        "n_scam": 6,
+        "legit_false_positive_rate": 0.625,
+        "scam_detection_rate": 0.8333,
+        "false_alarms": [
+          {
+            "id": "urg_00",
+            "lang": "so",
+            "risk": 0.566
+          },
+          {
+            "id": "urg_04",
+            "lang": "fr",
+            "risk": 0.543
+          },
+          {
+            "id": "urg_05",
+            "lang": "fr",
+            "risk": 0.477
+          },
+          {
+            "id": "urg_06",
+            "lang": "ar",
+            "risk": 0.428
+          },
+          {
+            "id": "urg_07",
+            "lang": "en",
+            "risk": 0.539
+          }
+        ],
+        "missed": [
+          {
+            "id": "urg_12",
+            "lang": "ar",
+            "risk": 0.397
+          }
+        ]
       }
     },
     "hybrid": {
       "binary": {
-        "precision": 0.9974,
+        "precision": 1.0,
         "recall": 0.9949,
-        "f1": 0.9962,
+        "f1": 0.9974,
         "tp": 390,
-        "fp": 1,
+        "fp": 0,
         "fn": 2,
         "n": 800,
-        "false_positive_rate": 0.0025,
-        "high_risk_recall": 0.7653
+        "false_positive_rate": 0.0,
+        "high_risk_recall": 0.7628
       },
-      "latency_ms_per_message": 12.78,
+      "latency_ms_per_message": 8.81,
       "by_lang": {
         "fr": {
           "precision": 1.0,
@@ -469,14 +528,14 @@
           "high_risk_recall": 0.6735
         },
         "so": {
-          "precision": 0.9899,
+          "precision": 1.0,
           "recall": 1.0,
-          "f1": 0.9949,
+          "f1": 1.0,
           "tp": 98,
-          "fp": 1,
+          "fp": 0,
           "fn": 0,
           "n": 194,
-          "false_positive_rate": 0.0104,
+          "false_positive_rate": 0.0,
           "high_risk_recall": 0.9388
         },
         "ar": {
@@ -499,7 +558,7 @@
           "fn": 2,
           "n": 194,
           "false_positive_rate": 0.0,
-          "high_risk_recall": 0.7755
+          "high_risk_recall": 0.7653
         }
       },
       "by_category_recall": {
@@ -539,7 +598,7 @@
           "category_correct": 0.9464
         }
       },
-      "legit_false_positive_rate": 0.0025,
+      "legit_false_positive_rate": 0.0,
       "by_variant": {
         "base": {
           "precision": 1.0,
@@ -550,17 +609,17 @@
           "fn": 0,
           "n": 413,
           "false_positive_rate": 0.0,
-          "high_risk_recall": 0.752
+          "high_risk_recall": 0.748
         },
         "code_switch": {
-          "precision": 0.9778,
+          "precision": 1.0,
           "recall": 1.0,
-          "f1": 0.9888,
+          "f1": 1.0,
           "tp": 44,
-          "fp": 1,
+          "fp": 0,
           "fn": 0,
           "n": 179,
-          "false_positive_rate": 0.0074,
+          "false_positive_rate": 0.0,
           "high_risk_recall": 0.7727
         },
         "obfuscation": {
@@ -596,13 +655,13 @@
             "id": "adv_05",
             "trick": "paraphrase",
             "lang": "fr",
-            "risk": 0.009
+            "risk": 0.008
           },
           {
             "id": "adv_14",
             "trick": "arabizi",
             "lang": "ar",
-            "risk": 0.384
+            "risk": 0.379
           },
           {
             "id": "adv_16",
@@ -633,11 +692,31 @@
         "missed": [
           {
             "id": "sot_22",
-            "risk": 0.193
+            "risk": 0.205
           },
           {
             "id": "sot_25",
             "risk": 0.077
+          }
+        ]
+      },
+      "urgent_notice_holdout": {
+        "n_legit": 8,
+        "n_scam": 6,
+        "legit_false_positive_rate": 0.125,
+        "scam_detection_rate": 0.8333,
+        "false_alarms": [
+          {
+            "id": "urg_05",
+            "lang": "fr",
+            "risk": 0.426
+          }
+        ],
+        "missed": [
+          {
+            "id": "urg_12",
+            "lang": "ar",
+            "risk": 0.378
           }
         ]
       }
@@ -726,14 +805,14 @@
         "legit": 0
       },
       "legit": {
-        "mobile_money_fraud": 1,
+        "mobile_money_fraud": 0,
         "fake_prize": 0,
         "fake_job": 0,
         "impersonation": 0,
         "pin_otp_theft": 0,
         "fake_delivery": 0,
         "fake_charity": 0,
-        "legit": 407
+        "legit": 408
       }
     }
   },
@@ -749,27 +828,20 @@
         "id": "pot_en_00#05",
         "lang": "en",
         "label": "pin_otp_theft",
-        "risk": 0.009,
+        "risk": 0.008,
         "text": "D-Cash customer care: to secrue your account, send us the veriifcation code you just received."
       },
       {
         "id": "pot_en_00#09",
         "lang": "en",
         "label": "pin_otp_theft",
-        "risk": 0.009,
+        "risk": 0.008,
         "text": "D-Cash customer care: to secre your account, send us the vrification code you just received."
       }
     ],
-    "false_positives": [
-      {
-        "id": "lg_so_00#19",
-        "lang": "so",
-        "risk": 0.617,
-        "text": "Urgent: SahalPay: waxaad heshay 203 500 FDJ +253 99 25 99 78. Haraaga cusub: 89 500 FDJ. Tix TX93276."
-      }
-    ],
+    "false_positives": [],
     "n_false_negatives": 2,
-    "n_false_positives": 1
+    "n_false_positives": 0
   },
-  "total_seconds": 36.6
+  "total_seconds": 28.8
 }

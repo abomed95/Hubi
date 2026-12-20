@@ -98,3 +98,12 @@ def test_misspelt_somali_notification_is_low_and_forged_one_is_flagged():
     bad = analyze_text("Waxaad heshay 40 000 FDJ si qald ah. Fadlan dib ii so celi +253 99 81 14 52 hada.",
                        use_llm=False)
     assert bad.level in {"medium", "high"}
+
+
+def test_urgency_alone_does_not_block_a_transaction_notice():
+    f = feats("Urgent: SahalPay: waxaad heshay 7 500 FDJ +253 99 14 22 63. Haraaga cusub 19 000 FDJ.")
+    assert f.flags["urgency"] and f.flags["transaction_notice"]
+    g = feats("URGENT: You received 55 000 DJF by mistake. Send it back now to +253 99 93 12 08.")
+    assert not g.flags["transaction_notice"]
+    h = feats("Urgent : vous avez reçu 40 000 FDJ. Appelez vite le +999 41 300 2211 pour confirmer.")
+    assert not h.flags["transaction_notice"]

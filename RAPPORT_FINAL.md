@@ -49,12 +49,12 @@
 | Mode | Précision | Rappel | F1 | Faux positifs (légitimes) | Adversarial : détection | Adversarial : fausses alertes |
 |---|---|---|---|---|---|---|
 | Règles seules | 100,0 % | 74,2 % | 85,2 % | 0,0 % | 70 % | 0 % |
-| ML seul | 84,4 % | 99,5 % | 91,3 % | 17,6 % | 80 % | 0 % |
-| **Hybride (Hubi)** | **99,7 %** | **99,5 %** | **99,6 %** | **0,2 %** | **85 %** | **0 %** |
+| ML seul | 84,2 % | 99,5 % | 91,2 % | 17,9 % | 80 % | 0 % |
+| **Hybride (Hubi)** | **100 %** | **99,5 %** | **99,7 %** | **0,0 %** | **85 %** | **0 %** |
 
-Par langue (hybride) : F1 fr 100 % · ar 100 % · en 99,0 % · **so 99,5 % (faux positifs 1,0 %)**.
+Par langue (hybride) : F1 fr 100 % · ar 100 % · en 99,0 % · **so 100 % (faux positifs 0 %)**.
 Bonne catégorie sur les arnaques détectées : 98,0 %. Latence : ~10 ms par message sur CPU.
-Échecs : 2 faux négatifs et 1 faux positif (notification somali précédée de « Urgent: ») sur 800 messages de test ; 3 messages adversariaux manqués
+Échecs : 2 faux négatifs et 0 faux positif sur 800 messages de test ; 3 messages adversariaux manqués
 (« dictez-moi les 6 chiffres », « read me the one-time code », arabizi « ab3atli el code »). Détails : `docs/results.md`.
 
 **Correctif du 20/12 (faux positifs somali sur les notifications de paiement)** : faux positifs somali 21,9 % → 5,2 %,
@@ -69,6 +69,13 @@ Jeu de test : faux positifs somali 5,2 % → 1,0 %, hybride 1,7 % → 0,2 %. Les
 et en arabe sont aussi passés sous le seuil, mais **seulement par effet du ré-entraînement** (scores 0,43 et 0,40
 auparavant, toujours proches du seuil) : à considérer comme fragiles. Biais : les fautes du jeu de contrôle ont été
 écrites par le même auteur que la règle, ce gain est donc probablement optimiste.
+
+**Urgence et notifications (20/12)** : un mot d'urgence seul (« Urgent: », « Degdeg: », « عاجل », « hadda ») ne
+bloque plus la reconnaissance d'une notification de transaction ; il compte toujours dès qu'une demande est présente.
+Jeu de contrôle de 14 messages écrit avant : faux positifs 5/8 → 1/8, arnaques détectées 5/6 → 5/6. Jeu de test :
+dernier faux positif supprimé (il était **connu** avant la correction ; le gain est mesuré sur le jeu de contrôle).
+Échecs restants du jeu de contrôle : « dépôt de … effectué » (« dépôt de » aussi compté comme frais) et une fausse
+notification arabe aux frais sans lien ni numéro (0,38).
 
 ## 5. Commandes exactes
 

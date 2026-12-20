@@ -59,8 +59,11 @@ FEATURE_NAMES = [
 ]
 
 # Any of these signals means the message is NOT a plain transaction notice.
+# Signals that stop a message from counting as a plain transaction notice. Urgency alone is NOT one:
+# operators and users prefix genuine notices with "Urgent:" / "Degdeg:", and "hadda" ("now") appears in
+# "current balance". Urgency only matters together with a request, which is checked separately.
 TRANSACTION_BLOCKERS = [
-    "has_url", "credential_request", "mobile_money_error", "advance_fee", "prize", "urgency", "click_request",
+    "has_url", "credential_request", "mobile_money_error", "advance_fee", "prize", "click_request",
     "account_threat", "institution_threat", "obfuscation", "job_offer", "charity", "delivery", "email_address",
 ]
 

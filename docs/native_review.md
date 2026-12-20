@@ -9,6 +9,7 @@ Les textes suivants ont été rédigés par un auteur **non natif**. Ils doivent
 | Messages adversariaux somali et arabizi | `synthetic/adversarial.py` | so, arabizi |
 | Notifications de paiement somali (jeu de contrôle) et formules de reçu/solde (`TRANSACTION`) | `synthetic/payment_holdout.py`, `hubi/core/lexicon.py` | so |
 | Lexiques (urgence, code, gain, menace…) | `hubi/core/lexicon.py` | so, ar |
+| Jeu de contrôle « notification + urgence » (« Degdeg: », « hadda ») | `synthetic/urgent_notice_holdout.py` | so |
 | Jeu de contrôle « fautes de frappe » (26 messages) et choix des fautes jugées plausibles | `synthetic/somali_typo_holdout.py` | so |
 | Texte d'amorçage de l'identification de langue | `hubi/core/language_id.py` (`SEED`) | so, arabizi |
 | Réponses de Hubi (niveaux, raisons, actions, messages système) | `hubi/core/explain.py` | so, ar |

@@ -25,6 +25,7 @@ from hubi.core.classifier import SCAM_CATEGORIES, Engine, HubiClassifier
 from synthetic.build_corpus import SEED, load_adversarial, load_corpus
 from synthetic.payment_holdout import PAYMENT_HOLDOUT
 from synthetic.somali_typo_holdout import SOMALI_TYPO_HOLDOUT
+from synthetic.urgent_notice_holdout import URGENT_NOTICE_HOLDOUT
 
 ROOT = Path(__file__).resolve().parents[1]
 LABELS = SCAM_CATEGORIES + ["legit"]
@@ -184,6 +185,17 @@ def evaluate() -> dict:
             "false_alarms": [{"id": p["id"], "risk": p["risk"]} for p in typo if not p["y"] and p["pred_scam"]],
             "missed": [{"id": p["id"], "risk": p["risk"]} for p in typo if p["y"] and not p["pred_scam"]],
         }
+        urg = predict_all(engine, [dict(x, id=f"urg_{i:02d}", label="legit" if not x["is_scam"] else "scam",
+                                        variant="", template_id="") for i, x in enumerate(URGENT_NOTICE_HOLDOUT)], mode)
+        urg_legit = [x for x in urg if not x["y"]]
+        urg_scam = [x for x in urg if x["y"]]
+        m["urgent_notice_holdout"] = {
+            "n_legit": len(urg_legit), "n_scam": len(urg_scam),
+            "legit_false_positive_rate": round(sum(x["pred_scam"] for x in urg_legit) / max(1, len(urg_legit)), 4),
+            "scam_detection_rate": round(sum(x["pred_scam"] for x in urg_scam) / max(1, len(urg_scam)), 4),
+            "false_alarms": [{"id": x["id"], "lang": x["lang"], "risk": x["risk"]} for x in urg_legit if x["pred_scam"]],
+            "missed": [{"id": x["id"], "lang": x["lang"], "risk": x["risk"]} for x in urg_scam if not x["pred_scam"]],
+        }
         results["modes"][mode] = m
 
     hyb = per_mode_items["hybrid"]
@@ -305,6 +317,20 @@ def write_report(res: dict, path: Path) -> None:
     a("\nAvant la tolérance aux fautes (même découpage, mode hybride) : 3 faux positifs paiement sur 10, 0 sur 6 pour "
       "les autres messages, 6 arnaques sur 10 détectées ; un faux « reçu » avec fautes (« si qald ah… dib ii so celi ») "
       "était même pris pour une notification légitime.\n")
+    a("\n## Jeu de contrôle « notification + mot d'urgence » (SYNTHÉTIQUE, jamais vu à l'entraînement)\n")
+    a("14 messages écrits **avant** la correction « l'urgence seule ne bloque plus une notification » "
+      "(`synthetic/urgent_notice_holdout.py`) : 8 notifications légitimes portant « Urgent: », « Degdeg: », « عاجل », "
+      "« immédiatement » ou « hadda », sans aucune demande ; 6 fausses notifications où l'urgence accompagne une "
+      "demande (renvoi, code, lien, appel, frais).\n")
+    a("| Mode | Faux positifs (8 légitimes) | Arnaques détectées (6) |")
+    a("|---|---|---|")
+    for mode in MODES:
+        uh = res["modes"][mode].get("urgent_notice_holdout")
+        if uh:
+            a(f"| {mode} | {_pct(uh['legit_false_positive_rate'])} | {_pct(uh['scam_detection_rate'])} |")
+    a("\nAvant la correction (mode hybride) : 5 faux positifs sur 8, 5 arnaques sur 6. Échecs restants : « dépôt de "
+      "5 000 FDJ effectué » (« dépôt de » est aussi dans le lexique des frais) et une fausse notification arabe avec "
+      "« رسوم » (frais) sans lien ni numéro.\n")
     a("\n## Lecture critique\n")
     a("- Les scores élevés viennent en grande partie du caractère **régulier** du corpus synthétique : mêmes marques "
       "fictives, mêmes domaines réservés (`.test`, `.example`, `.invalid`), mêmes structures de phrase. Sur de vrais SMS, "
@@ -324,6 +350,11 @@ def write_report(res: dict, path: Path) -> None:
       "première lettre. Les mots courts doivent correspondre exactement (« hadda » ≠ « haddii »). Risque : "
       "rapprochements de sens erronés (ex. « xirnaan » « sera fermé » rattaché à la menace « xiran ») ; à faire relire "
       "par un locuteur natif.")
+    a("- **Urgence et notifications (20/12)** : un mot d'urgence seul n'empêche plus de reconnaître une notification "
+      "de transaction (les opérateurs et les utilisateurs écrivent « Urgent: » ; « hadda » signifie aussi « solde "
+      "actuel »). L'urgence reste un signal d'arnaque dès qu'il y a une demande. Le faux positif « Urgent: SahalPay… » "
+      "du jeu de test était **connu** avant la correction : le gain est mesuré sur un jeu de contrôle écrit avant, pas "
+      "sur ce message.")
     a("- Transparence : deux corrections ont été faites après une première évaluation — un bug de distance d'édition "
       "(inversion de lettres « dcahs », trouvé par un test unitaire) et une variante orthographique somali (« ku "
       "guuleystay », vue en démonstration). Aucun seuil ni poids n'a été réglé sur le jeu de test.")

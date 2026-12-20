@@ -21,8 +21,8 @@ Ces limites sont écrites **noir sur blanc** pour le jury et pour tout futur uti
   « xiran ») ; formes possessives absentes du lexique (« pinkaaga ») toujours manquées. Gain mesuré sur un jeu de
   contrôle écrit par le même auteur que la règle : **probablement optimiste**.
 - C'est encore la langue où Hubi fait le plus de **faux positifs** : 1,0 % sur les messages légitimes du jeu de test
-  (21,9 % avant la correction des notifications de paiement, 5,2 % avant la tolérance aux fautes). Le cas restant est
-  une notification précédée de « Urgent: ».
+  (21,9 % avant la correction des notifications de paiement, 5,2 % avant la tolérance aux fautes, 1,0 % avant la
+  correction « Urgent: »). Aujourd'hui 0 % sur le jeu de test synthétique, ce qui ne garantit rien sur de vrais SMS.
 - L'**afar** n'est pas pris en charge.
 
 ## 3. Reconnaissance vocale faible
@@ -43,6 +43,11 @@ Ces limites sont écrites **noir sur blanc** pour le jury et pour tout futur uti
 - Une **fausse notification de paiement qui ne demande rien** (ni lien, ni code, ni appel, ni renvoi) est classée
   « risque faible » : elle n'a pas d'action dangereuse à empêcher, mais l'utilisateur doit vérifier son solde dans
   l'application. Si le fraudeur ajoute une demande dans un **second message**, c'est ce second message qui sera signalé.
+  Depuis le 20/12, cela vaut aussi pour une fausse notification qui porte seulement un mot d'urgence (« Urgent: »).
+- Fausse notification arabe annonçant des **frais** (« رسوم ») sans lien ni numéro : manquée dans le jeu de contrôle
+  (score 0,38).
+- Faux positif connu : « dépôt de 5 000 FDJ effectué » en français, car « dépôt de » sert aussi à repérer les frais à
+  avancer (« dépôt de garantie »).
 - Arnaques sans signal textuel (appel vocal, relation de confiance construite sur des semaines).
 - Hubi n'ouvre pas les liens : un site d'hameçonnage hébergé sur un domaine d'apparence banale n'est jugé que sur son adresse.
 - « Risque faible » ne veut **jamais** dire « sûr ».

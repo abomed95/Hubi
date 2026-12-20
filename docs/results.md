@@ -2,7 +2,7 @@
 
 > ⚠️ **DONNÉES SYNTHÉTIQUES.** Tous les chiffres ci-dessous sont obtenus sur un corpus **fictif généré par gabarits** (`data/synthetic/`). Ils mesurent la cohérence du prototype, **pas** sa performance sur de vrais messages d'arnaque à Djibouti. Le somali n'a pas encore été validé par un locuteur natif.
 
-*Généré automatiquement par `python -m eval.run_eval` le 2026-12-19T19:48:40Z (graine 20261221).*
+*Généré automatiquement par `python -m eval.run_eval` le 2026-12-20T10:34:44Z (graine 20261221).*
 
 ## Protocole
 
@@ -16,15 +16,15 @@
 | Mode | Précision | Rappel | F1 | Faux positifs (légitimes) | Rappel « risque élevé » | Adversarial : détection | Adversarial : fausses alertes |
 |---|---|---|---|---|---|---|---|
 | rules_only | 100.0 % | 74.2 % | 85.2 % | 0.0 % | 45.1 % | 70.0 % | 0.0 % |
-| ml_only | 84.4 % | 99.5 % | 91.3 % | 17.6 % | 99.2 % | 80.0 % | 0.0 % |
-| hybrid | 99.7 % | 99.5 % | 99.6 % | 0.2 % | 76.5 % | 85.0 % | 0.0 % |
+| ml_only | 84.2 % | 99.5 % | 91.2 % | 17.9 % | 99.2 % | 80.0 % | 0.0 % |
+| hybrid | 100.0 % | 99.5 % | 99.7 % | 0.0 % | 76.3 % | 85.0 % | 0.0 % |
 
 ## Par langue (mode hybride)
 
 | Langue | n | Précision | Rappel | F1 | Taux de faux positifs |
 |---|---|---|---|---|---|
 | fr | 194 | 100.0 % | 100.0 % | 100.0 % | 0.0 % |
-| so | 194 | 99.0 % | 100.0 % | 99.5 % | 1.0 % |
+| so | 194 | 100.0 % | 100.0 % | 100.0 % | 0.0 % |
 | ar | 218 | 100.0 % | 100.0 % | 100.0 % | 0.0 % |
 | en | 194 | 100.0 % | 98.0 % | 99.0 % | 0.0 % |
 
@@ -47,7 +47,7 @@ Exactitude de la catégorie sur les arnaques détectées : **98.0 %**.
 | Variation | n | Rappel | Taux de faux positifs |
 |---|---|---|---|
 | base | 413 | 100.0 % | 0.0 % |
-| code_switch | 179 | 100.0 % | 0.7 % |
+| code_switch | 179 | 100.0 % | 0.0 % |
 | obfuscation | 39 | 100.0 % | n/a |
 | typo | 169 | 96.4 % | 0.0 % |
 
@@ -62,7 +62,7 @@ Exactitude de la catégorie sur les arnaques détectées : **98.0 %**.
 | **pin otp theft** | 0 | 0 | 0 | 0 | 54 | 0 | 0 | 2 |
 | **fake delivery** | 0 | 0 | 0 | 0 | 0 | 56 | 0 | 0 |
 | **fake charity** | 3 | 0 | 0 | 0 | 0 | 0 | 53 | 0 |
-| **legit** | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 407 |
+| **legit** | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 408 |
 
 ## Règle « jamais sûr »
 
@@ -71,21 +71,17 @@ Exactitude de la catégorie sur les arnaques détectées : **98.0 %**.
 
 ## Échecs documentés (hybride)
 
-- Faux négatifs : **2** ; faux positifs : **1**.
+- Faux négatifs : **2** ; faux positifs : **0**.
 
 **Exemples de faux négatifs (arnaques manquées)**
 
-- `pot_en_00#05` (en, pin_otp_theft, risque 0.009) : D-Cash customer care: to secrue your account, send us the veriifcation code you just received.
-- `pot_en_00#09` (en, pin_otp_theft, risque 0.009) : D-Cash customer care: to secre your account, send us the vrification code you just received.
-
-**Exemples de faux positifs (messages légitimes signalés)**
-
-- `lg_so_00#19` (so, risque 0.617) : Urgent: SahalPay: waxaad heshay 203 500 FDJ +253 99 25 99 78. Haraaga cusub: 89 500 FDJ. Tix TX93276.
+- `pot_en_00#05` (en, pin_otp_theft, risque 0.008) : D-Cash customer care: to secrue your account, send us the veriifcation code you just received.
+- `pot_en_00#09` (en, pin_otp_theft, risque 0.008) : D-Cash customer care: to secre your account, send us the vrification code you just received.
 
 **Jeu adversarial – arnaques manquées (hybride)**
 
-- `adv_05` (fr, astuce : paraphrase, risque 0.009)
-- `adv_14` (ar, astuce : arabizi, risque 0.384)
+- `adv_05` (fr, astuce : paraphrase, risque 0.008)
+- `adv_14` (ar, astuce : arabizi, risque 0.379)
 - `adv_16` (en, astuce : paraphrase, risque 0.335)
 
 **Jeu adversarial – fausses alertes (hybride)**
@@ -118,14 +114,28 @@ Avant la correction (version du 19/12, mode hybride) : 3 faux positifs sur 14 (d
 Avant la tolérance aux fautes (même découpage, mode hybride) : 3 faux positifs paiement sur 10, 0 sur 6 pour les autres messages, 6 arnaques sur 10 détectées ; un faux « reçu » avec fautes (« si qald ah… dib ii so celi ») était même pris pour une notification légitime.
 
 
+## Jeu de contrôle « notification + mot d'urgence » (SYNTHÉTIQUE, jamais vu à l'entraînement)
+
+14 messages écrits **avant** la correction « l'urgence seule ne bloque plus une notification » (`synthetic/urgent_notice_holdout.py`) : 8 notifications légitimes portant « Urgent: », « Degdeg: », « عاجل », « immédiatement » ou « hadda », sans aucune demande ; 6 fausses notifications où l'urgence accompagne une demande (renvoi, code, lien, appel, frais).
+
+| Mode | Faux positifs (8 légitimes) | Arnaques détectées (6) |
+|---|---|---|
+| rules_only | 0.0 % | 66.7 % |
+| ml_only | 62.5 % | 83.3 % |
+| hybrid | 12.5 % | 83.3 % |
+
+Avant la correction (mode hybride) : 5 faux positifs sur 8, 5 arnaques sur 6. Échecs restants : « dépôt de 5 000 FDJ effectué » (« dépôt de » est aussi dans le lexique des frais) et une fausse notification arabe avec « رسوم » (frais) sans lien ni numéro.
+
+
 ## Lecture critique
 
 - Les scores élevés viennent en grande partie du caractère **régulier** du corpus synthétique : mêmes marques fictives, mêmes domaines réservés (`.test`, `.example`, `.invalid`), mêmes structures de phrase. Sur de vrais SMS, il faut s'attendre à des chiffres **nettement plus bas**, surtout en somali et en arabizi.
 - Le jeu adversarial est petit (30 messages) : un message = 3 à 5 points de pourcentage.
 - **Correction des faux positifs somali (20/12)** : les notifications de paiement légitimes en somali sortaient en « risque moyen » (score 0,40-0,43) car le modèle associe « numéro + montant » aux arnaques, et le seul gabarit de ce type est dans le jeu de test. Correction **par règle explicable**, sans ajout de données calquées sur l'échec ni changement de seuil : un message qui a la forme d'une notification de transaction (montant + « waxaad heshay / haraaga cusub / vous avez reçu / الرصيد »…) et **aucun** signal d'arnaque (lien, demande de code, d'appel ou de renvoi, frais, urgence, menace, gain, contournement…) est plafonné à 0,30. Le gain est vérifié sur un jeu de contrôle écrit avant la correction (section ci-dessus). Risque : une fausse notification **sans aucune demande** reste en risque faible — elle ne demande rien, mais l'utilisateur doit toujours vérifier son solde dans l'application.
 - **Tolérance aux fautes en somali (20/12)** : pour les seules entrées somali des lexiques, les lettres doublées sont réduites des deux côtés (« soo »/« so », « haraaga »/« haraga ») puis chaque mot d'au moins 5 lettres accepte **une** modification (lettre ajoutée, manquante, remplacée ou deux lettres inversées), jamais sur la première lettre. Les mots courts doivent correspondre exactement (« hadda » ≠ « haddii »). Risque : rapprochements de sens erronés (ex. « xirnaan » « sera fermé » rattaché à la menace « xiran ») ; à faire relire par un locuteur natif.
+- **Urgence et notifications (20/12)** : un mot d'urgence seul n'empêche plus de reconnaître une notification de transaction (les opérateurs et les utilisateurs écrivent « Urgent: » ; « hadda » signifie aussi « solde actuel »). L'urgence reste un signal d'arnaque dès qu'il y a une demande. Le faux positif « Urgent: SahalPay… » du jeu de test était **connu** avant la correction : le gain est mesuré sur un jeu de contrôle écrit avant, pas sur ce message.
 - Transparence : deux corrections ont été faites après une première évaluation — un bug de distance d'édition (inversion de lettres « dcahs », trouvé par un test unitaire) et une variante orthographique somali (« ku guuleystay », vue en démonstration). Aucun seuil ni poids n'a été réglé sur le jeu de test.
 - Prochaine étape indispensable : collecter, avec l'ANC et les opérateurs, un jeu de **vrais signalements anonymisés**, le faire annoter par des locuteurs natifs, et ré-évaluer.
 
-Latence moyenne (hybride, CPU) : 12.78 ms par message. Durée totale de l'évaluation : 36.6 s.
+Latence moyenne (hybride, CPU) : 8.81 ms par message. Durée totale de l'évaluation : 28.8 s.
 
