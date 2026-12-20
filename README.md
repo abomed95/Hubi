@@ -117,7 +117,8 @@ Règle « jamais sûr » : 0 violation sur 3 200 réponses rendues. Les faux pos
 20/12) — 0 % sur ce corpus synthétique ne veut **pas** dire 0 % en conditions réelles.
 Jeux de contrôle écrits avant chaque correction : notifications de paiement 0/14 faux positifs et 9/9 arnaques
 détectées ; somali avec fautes 0/16 faux positifs (avant : 3/16) et 8/10 arnaques détectées (avant : 6/10) ;
-notifications avec mot d'urgence 1/8 faux positif (avant : 5/8) et 5/6 arnaques détectées (inchangé).
+notifications avec mot d'urgence 0/8 faux positif (avant : 5/8) et 5/6 arnaques détectées (inchangé) ;
+« dépôt » en français 0/8 faux positif (avant : 1/8) et 6/6 arnaques au dépôt exigé détectées (inchangé).
 Analyse complète et échecs : [`docs/results.md`](docs/results.md) · [`metrics.json`](metrics.json).
 
 ## Documentation

@@ -26,6 +26,7 @@ from synthetic.build_corpus import SEED, load_adversarial, load_corpus
 from synthetic.payment_holdout import PAYMENT_HOLDOUT
 from synthetic.somali_typo_holdout import SOMALI_TYPO_HOLDOUT
 from synthetic.urgent_notice_holdout import URGENT_NOTICE_HOLDOUT
+from synthetic.depot_holdout import DEPOT_HOLDOUT
 
 ROOT = Path(__file__).resolve().parents[1]
 LABELS = SCAM_CATEGORIES + ["legit"]
@@ -196,6 +197,17 @@ def evaluate() -> dict:
             "false_alarms": [{"id": x["id"], "lang": x["lang"], "risk": x["risk"]} for x in urg_legit if x["pred_scam"]],
             "missed": [{"id": x["id"], "lang": x["lang"], "risk": x["risk"]} for x in urg_scam if not x["pred_scam"]],
         }
+        dep = predict_all(engine, [dict(x, id=f"dep_{i:02d}", lang="fr", label="legit" if not x["is_scam"] else "scam",
+                                        variant="", template_id="") for i, x in enumerate(DEPOT_HOLDOUT)], mode)
+        dep_legit = [x for x in dep if not x["y"]]
+        dep_scam = [x for x in dep if x["y"]]
+        m["depot_holdout"] = {
+            "n_legit": len(dep_legit), "n_scam": len(dep_scam),
+            "legit_false_positive_rate": round(sum(x["pred_scam"] for x in dep_legit) / max(1, len(dep_legit)), 4),
+            "scam_detection_rate": round(sum(x["pred_scam"] for x in dep_scam) / max(1, len(dep_scam)), 4),
+            "false_alarms": [{"id": x["id"], "risk": x["risk"]} for x in dep_legit if x["pred_scam"]],
+            "missed": [{"id": x["id"], "risk": x["risk"]} for x in dep_scam if not x["pred_scam"]],
+        }
         results["modes"][mode] = m
 
     hyb = per_mode_items["hybrid"]
@@ -328,9 +340,20 @@ def write_report(res: dict, path: Path) -> None:
         uh = res["modes"][mode].get("urgent_notice_holdout")
         if uh:
             a(f"| {mode} | {_pct(uh['legit_false_positive_rate'])} | {_pct(uh['scam_detection_rate'])} |")
-    a("\nAvant la correction (mode hybride) : 5 faux positifs sur 8, 5 arnaques sur 6. Échecs restants : « dépôt de "
-      "5 000 FDJ effectué » (« dépôt de » est aussi dans le lexique des frais) et une fausse notification arabe avec "
-      "« رسوم » (frais) sans lien ni numéro.\n")
+    a("\nAvant la correction (mode hybride) : 5 faux positifs sur 8, 5 arnaques sur 6. Échecs restants au moment "
+      "de cette correction : « dépôt de 5 000 FDJ effectué » (corrigé ensuite, voir la section « dépôt ») et une fausse "
+      "notification arabe avec « رسوم » (frais) sans lien ni numéro.\n")
+    a("\n## Jeu de contrôle « dépôt » en français (SYNTHÉTIQUE, jamais vu à l'entraînement)\n")
+    a("14 messages écrits **avant** la correction de « dépôt de » (`synthetic/depot_holdout.py`) : 8 usages légitimes "
+      "(reçu de dépôt, dossier, colis, plainte, tontine) et 6 arnaques au « dépôt » exigé (emploi, gain, prêt, colis, "
+      "visa, compte).\n")
+    a("| Mode | Faux positifs (8 légitimes) | Arnaques détectées (6) |")
+    a("|---|---|---|")
+    for mode in MODES:
+        dh = res["modes"][mode].get("depot_holdout")
+        if dh:
+            a(f"| {mode} | {_pct(dh['legit_false_positive_rate'])} | {_pct(dh['scam_detection_rate'])} |")
+    a("\nAvant la correction (mode hybride) : 1 faux positif sur 8, 6 arnaques sur 6.\n")
     a("\n## Lecture critique\n")
     a("- Les scores élevés viennent en grande partie du caractère **régulier** du corpus synthétique : mêmes marques "
       "fictives, mêmes domaines réservés (`.test`, `.example`, `.invalid`), mêmes structures de phrase. Sur de vrais SMS, "
@@ -355,6 +378,10 @@ def write_report(res: dict, path: Path) -> None:
       "actuel »). L'urgence reste un signal d'arnaque dès qu'il y a une demande. Le faux positif « Urgent: SahalPay… » "
       "du jeu de test était **connu** avant la correction : le gain est mesuré sur un jeu de contrôle écrit avant, pas "
       "sur ce message.")
+    a("- **« Dépôt de » en français (20/12)** : reste compté comme frais à avancer, **sauf** s'il se lit comme un reçu "
+      "(« effectué », « crédité », « enregistré », « reçu », « réussi », « confirmé » dans la même phrase, ou « j'ai "
+      "fait le dépôt »), et jamais pour « dépôt de garantie ». Le cas d'origine venait du jeu de contrôle précédent : "
+      "le gain est mesuré sur un nouveau jeu écrit avant la correction.")
     a("- Transparence : deux corrections ont été faites après une première évaluation — un bug de distance d'édition "
       "(inversion de lettres « dcahs », trouvé par un test unitaire) et une variante orthographique somali (« ku "
       "guuleystay », vue en démonstration). Aucun seuil ni poids n'a été réglé sur le jeu de test.")

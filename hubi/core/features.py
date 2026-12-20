@@ -132,6 +132,15 @@ def _fuzzy_phrase(tokens: list[str], phrase: str) -> bool:
     return False
 
 
+# French "dépôt de" is ambiguous: an advance-fee request ("faites un dépôt de garantie de 10 000 FDJ") or a
+# receipt ("dépôt de 5 000 FDJ effectué"). It counts as a fee unless it reads as a receipt: a confirmation
+# participle in the same sentence right after it, or "j'ai fait / nous avons effectué le dépôt" right before.
+DEPOSIT_RECEIPT_RE = re.compile(
+    r"\bdepot (?:de|d')[^.!?\n]{0,40}?\b(?:effectue|credite|enregistre|recu|reussi|confirme)e?s?\b"
+    r"|\b(?:j'?ai|j ai|nous avons|on a) (?:fait|effectue) (?:le|un|mon|notre) depot\b"
+)
+
+
 def _match(skeleton: str, groups: dict[str, list[str]] | dict[str, set[str]]) -> list[str]:
     """Return the lexicon entries found in ``skeleton``.
 
@@ -278,6 +287,8 @@ def extract(norm: Normalized) -> Features:
         setf("credential_request", cred + verbs)
     setf("prize", _match(sk, L.PRIZE))
     fee = _match(sk, L.FEE)
+    if "depot de" in fee and "garantie" not in sk and DEPOSIT_RECEIPT_RE.search(sk):
+        fee = [w for w in fee if w != "depot de"]
     if fee and (flags["prize"] or flags["money_amount"] or _match(sk, L.JOB) or _match(sk, L.DELIVERY)
                 or _match(sk, L.CHARITY)):
         setf("advance_fee", fee)

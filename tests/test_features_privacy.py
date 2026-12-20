@@ -107,3 +107,10 @@ def test_urgency_alone_does_not_block_a_transaction_notice():
     assert not g.flags["transaction_notice"]
     h = feats("Urgent : vous avez reçu 40 000 FDJ. Appelez vite le +999 41 300 2211 pour confirmer.")
     assert not h.flags["transaction_notice"]
+
+
+def test_french_deposit_receipt_is_not_an_advance_fee():
+    assert not feats("D-Cash : dépôt de 5 000 FDJ effectué. Solde disponible : 8 250 FDJ.").flags["advance_fee"]
+    assert not feats("Bonjour, j'ai fait le dépôt de 2 000 FDJ pour la tontine.").flags["advance_fee"]
+    assert feats("Effectuez un dépôt de 3 000 FDJ pour débloquer votre gain.").flags["advance_fee"]
+    assert feats("Dépôt de garantie de 10 000 FDJ effectué avant signature, envoyez au +999 41 220 3344.").flags["advance_fee"]

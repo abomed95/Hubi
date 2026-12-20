@@ -74,8 +74,12 @@ auparavant, toujours proches du seuil) : à considérer comme fragiles. Biais : 
 bloque plus la reconnaissance d'une notification de transaction ; il compte toujours dès qu'une demande est présente.
 Jeu de contrôle de 14 messages écrit avant : faux positifs 5/8 → 1/8, arnaques détectées 5/6 → 5/6. Jeu de test :
 dernier faux positif supprimé (il était **connu** avant la correction ; le gain est mesuré sur le jeu de contrôle).
-Échecs restants du jeu de contrôle : « dépôt de … effectué » (« dépôt de » aussi compté comme frais) et une fausse
-notification arabe aux frais sans lien ni numéro (0,38).
+Échec restant du jeu de contrôle : une fausse notification arabe aux frais sans lien ni numéro (0,38).
+
+**« Dépôt de » en français (20/12)** : reste un indice de frais à avancer (« faites un dépôt de garantie »), sauf s'il
+se lit comme un reçu (« effectué », « crédité », « enregistré », « reçu », « réussi », « confirmé » dans la même phrase,
+ou « j'ai fait le dépôt »). Jeu de contrôle de 14 messages écrit avant : faux positifs 1/8 → 0/8, arnaques au dépôt
+exigé 6/6 → 6/6 ; jeu de test inchangé.
 
 ## 5. Commandes exactes
 

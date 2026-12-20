@@ -46,8 +46,11 @@ Ces limites sont écrites **noir sur blanc** pour le jury et pour tout futur uti
   Depuis le 20/12, cela vaut aussi pour une fausse notification qui porte seulement un mot d'urgence (« Urgent: »).
 - Fausse notification arabe annonçant des **frais** (« رسوم ») sans lien ni numéro : manquée dans le jeu de contrôle
   (score 0,38).
-- Faux positif connu : « dépôt de 5 000 FDJ effectué » en français, car « dépôt de » sert aussi à repérer les frais à
-  avancer (« dépôt de garantie »).
+- « Dépôt de » en français : traité comme un reçu seulement si un mot de confirmation suit dans la même phrase
+  (« effectué », « crédité »…) ou si « j'ai fait le dépôt » précède. Risque : une arnaque qui écrit « dépôt de 3 000 FDJ
+  confirmé, envoyez le code » perd l'indice « frais », mais reste signalée par la demande de code. Inversement, un reçu
+  formulé autrement (« dépôt de 3 jours gratuit ») garde l'indice « frais » (sans effet sur le niveau dans le jeu de
+  contrôle).
 - Arnaques sans signal textuel (appel vocal, relation de confiance construite sur des semaines).
 - Hubi n'ouvre pas les liens : un site d'hameçonnage hébergé sur un domaine d'apparence banale n'est jugé que sur son adresse.
 - « Risque faible » ne veut **jamais** dire « sûr ».

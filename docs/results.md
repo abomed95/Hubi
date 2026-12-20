@@ -2,7 +2,7 @@
 
 > ⚠️ **DONNÉES SYNTHÉTIQUES.** Tous les chiffres ci-dessous sont obtenus sur un corpus **fictif généré par gabarits** (`data/synthetic/`). Ils mesurent la cohérence du prototype, **pas** sa performance sur de vrais messages d'arnaque à Djibouti. Le somali n'a pas encore été validé par un locuteur natif.
 
-*Généré automatiquement par `python -m eval.run_eval` le 2026-12-20T10:34:44Z (graine 20261221).*
+*Généré automatiquement par `python -m eval.run_eval` le 2026-12-20T10:44:31Z (graine 20261221).*
 
 ## Protocole
 
@@ -121,10 +121,23 @@ Avant la tolérance aux fautes (même découpage, mode hybride) : 3 faux positif
 | Mode | Faux positifs (8 légitimes) | Arnaques détectées (6) |
 |---|---|---|
 | rules_only | 0.0 % | 66.7 % |
-| ml_only | 62.5 % | 83.3 % |
-| hybrid | 12.5 % | 83.3 % |
+| ml_only | 50.0 % | 83.3 % |
+| hybrid | 0.0 % | 83.3 % |
 
-Avant la correction (mode hybride) : 5 faux positifs sur 8, 5 arnaques sur 6. Échecs restants : « dépôt de 5 000 FDJ effectué » (« dépôt de » est aussi dans le lexique des frais) et une fausse notification arabe avec « رسوم » (frais) sans lien ni numéro.
+Avant la correction (mode hybride) : 5 faux positifs sur 8, 5 arnaques sur 6. Échecs restants au moment de cette correction : « dépôt de 5 000 FDJ effectué » (corrigé ensuite, voir la section « dépôt ») et une fausse notification arabe avec « رسوم » (frais) sans lien ni numéro.
+
+
+## Jeu de contrôle « dépôt » en français (SYNTHÉTIQUE, jamais vu à l'entraînement)
+
+14 messages écrits **avant** la correction de « dépôt de » (`synthetic/depot_holdout.py`) : 8 usages légitimes (reçu de dépôt, dossier, colis, plainte, tontine) et 6 arnaques au « dépôt » exigé (emploi, gain, prêt, colis, visa, compte).
+
+| Mode | Faux positifs (8 légitimes) | Arnaques détectées (6) |
+|---|---|---|
+| rules_only | 0.0 % | 66.7 % |
+| ml_only | 0.0 % | 100.0 % |
+| hybrid | 0.0 % | 100.0 % |
+
+Avant la correction (mode hybride) : 1 faux positif sur 8, 6 arnaques sur 6.
 
 
 ## Lecture critique
@@ -134,8 +147,9 @@ Avant la correction (mode hybride) : 5 faux positifs sur 8, 5 arnaques sur 6. É
 - **Correction des faux positifs somali (20/12)** : les notifications de paiement légitimes en somali sortaient en « risque moyen » (score 0,40-0,43) car le modèle associe « numéro + montant » aux arnaques, et le seul gabarit de ce type est dans le jeu de test. Correction **par règle explicable**, sans ajout de données calquées sur l'échec ni changement de seuil : un message qui a la forme d'une notification de transaction (montant + « waxaad heshay / haraaga cusub / vous avez reçu / الرصيد »…) et **aucun** signal d'arnaque (lien, demande de code, d'appel ou de renvoi, frais, urgence, menace, gain, contournement…) est plafonné à 0,30. Le gain est vérifié sur un jeu de contrôle écrit avant la correction (section ci-dessus). Risque : une fausse notification **sans aucune demande** reste en risque faible — elle ne demande rien, mais l'utilisateur doit toujours vérifier son solde dans l'application.
 - **Tolérance aux fautes en somali (20/12)** : pour les seules entrées somali des lexiques, les lettres doublées sont réduites des deux côtés (« soo »/« so », « haraaga »/« haraga ») puis chaque mot d'au moins 5 lettres accepte **une** modification (lettre ajoutée, manquante, remplacée ou deux lettres inversées), jamais sur la première lettre. Les mots courts doivent correspondre exactement (« hadda » ≠ « haddii »). Risque : rapprochements de sens erronés (ex. « xirnaan » « sera fermé » rattaché à la menace « xiran ») ; à faire relire par un locuteur natif.
 - **Urgence et notifications (20/12)** : un mot d'urgence seul n'empêche plus de reconnaître une notification de transaction (les opérateurs et les utilisateurs écrivent « Urgent: » ; « hadda » signifie aussi « solde actuel »). L'urgence reste un signal d'arnaque dès qu'il y a une demande. Le faux positif « Urgent: SahalPay… » du jeu de test était **connu** avant la correction : le gain est mesuré sur un jeu de contrôle écrit avant, pas sur ce message.
+- **« Dépôt de » en français (20/12)** : reste compté comme frais à avancer, **sauf** s'il se lit comme un reçu (« effectué », « crédité », « enregistré », « reçu », « réussi », « confirmé » dans la même phrase, ou « j'ai fait le dépôt »), et jamais pour « dépôt de garantie ». Le cas d'origine venait du jeu de contrôle précédent : le gain est mesuré sur un nouveau jeu écrit avant la correction.
 - Transparence : deux corrections ont été faites après une première évaluation — un bug de distance d'édition (inversion de lettres « dcahs », trouvé par un test unitaire) et une variante orthographique somali (« ku guuleystay », vue en démonstration). Aucun seuil ni poids n'a été réglé sur le jeu de test.
 - Prochaine étape indispensable : collecter, avec l'ANC et les opérateurs, un jeu de **vrais signalements anonymisés**, le faire annoter par des locuteurs natifs, et ré-évaluer.
 
-Latence moyenne (hybride, CPU) : 8.81 ms par message. Durée totale de l'évaluation : 28.8 s.
+Latence moyenne (hybride, CPU) : 8.69 ms par message. Durée totale de l'évaluation : 27.3 s.
 
