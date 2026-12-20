@@ -50,11 +50,11 @@
 |---|---|---|---|---|---|---|
 | Règles seules | 100,0 % | 74,2 % | 85,2 % | 0,0 % | 70 % | 0 % |
 | ML seul | 84,2 % | 99,5 % | 91,2 % | 17,9 % | 80 % | 0 % |
-| **Hybride (Hubi)** | **100 %** | **99,5 %** | **99,7 %** | **0,0 %** | **85 %** | **0 %** |
+| **Hybride (Hubi)** | **99,7 %** | **99,5 %** | **99,6 %** | **0,2 %** | **85 %** | **0 %** |
 
-Par langue (hybride) : F1 fr 100 % · ar 100 % · en 99,0 % · **so 100 % (faux positifs 0 %)**.
-Bonne catégorie sur les arnaques détectées : 98,0 %. Latence : ~10 ms par message sur CPU.
-Échecs : 2 faux négatifs et 0 faux positif sur 800 messages de test ; 3 messages adversariaux manqués
+Par langue (hybride) : F1 fr 99,5 % · ar 100 % · en 99,0 % · **so 100 % (faux positifs 0 %)**.
+Bonne catégorie sur les arnaques détectées : 97,7 %. Latence : ~10 ms par message sur CPU.
+Échecs : 2 faux négatifs et 1 faux positif (OTP français avec fautes, 0,402) sur 800 messages de test ; 3 messages adversariaux manqués
 (« dictez-moi les 6 chiffres », « read me the one-time code », arabizi « ab3atli el code »). Détails : `docs/results.md`.
 
 **Correctif du 20/12 (faux positifs somali sur les notifications de paiement)** : faux positifs somali 21,9 % → 5,2 %,
@@ -74,12 +74,22 @@ auparavant, toujours proches du seuil) : à considérer comme fragiles. Biais : 
 bloque plus la reconnaissance d'une notification de transaction ; il compte toujours dès qu'une demande est présente.
 Jeu de contrôle de 14 messages écrit avant : faux positifs 5/8 → 1/8, arnaques détectées 5/6 → 5/6. Jeu de test :
 dernier faux positif supprimé (il était **connu** avant la correction ; le gain est mesuré sur le jeu de contrôle).
-Échec restant du jeu de contrôle : une fausse notification arabe aux frais sans lien ni numéro (0,38).
+Échec restant du jeu de contrôle à ce moment : une fausse notification arabe aux frais sans lien ni numéro (0,38),
+corrigée ensuite (voir ci-dessous).
 
 **« Dépôt de » en français (20/12)** : reste un indice de frais à avancer (« faites un dépôt de garantie »), sauf s'il
 se lit comme un reçu (« effectué », « crédité », « enregistré », « reçu », « réussi », « confirmé » dans la même phrase,
 ou « j'ai fait le dépôt »). Jeu de contrôle de 14 messages écrit avant : faux positifs 1/8 → 0/8, arnaques au dépôt
 exigé 6/6 → 6/6 ; jeu de test inchangé.
+
+**Frais pour « débloquer » de l'argent (20/12)** : nouveau trait `release_fee` (frais demandés + but « libérer,
+débloquer, activer, recevoir » — لتحرير، لفك، لاستلام، to unlock, si loo furo — + somme annoncée), plancher de risque
+0,72 et explication dédiée dans les 4 langues. Jeu de contrôle de 13 messages (surtout en arabe) écrit avant : arnaques
+détectées 1/7 → 6/7 ; faux positifs 2/6 → 2/6. Restent **non corrigés** : l'arnaque en arabizi (« idfa3 … rusum »),
+un retrait légitime « تم سحب » classé en risque élevé (« سحب » = « tirage au sort » dans le lexique des gains) et un
+reçu avec « رسوم التحويل » en risque moyen. **Régression** : le message OTP français avec fautes `lg_fr_01#06`, déjà
+signalé comme fragile, repasse à 0,402 après ré-entraînement (aucun nouveau trait actif) ; non corrigé pour ne pas
+régler Hubi sur le jeu de test.
 
 ## 5. Commandes exactes
 

@@ -171,6 +171,16 @@ MOBILE_MONEY = {
     "ar_latn": ["bil ghalat", "bel 8alat", "ghalat", "rja3 el flous"],
 }
 
+# "To release / unlock / activate" the money: with a fee and an announced sum, the classic
+# "pay to receive money you already got" scam. Kept to purpose phrases, not states ("on hold").
+RELEASE = {
+    "fr": ["pour debloquer", "pour liberer", "pour recevoir", "pour activer", "pour encaisser",
+           "frais de deblocage", "frais de liberation", "frais d'activation"],
+    "so": ["si lacagta loo furo", "loo furo", "sii daayo", "si aad u hesho", "si loo fasaxo", "si loo furo"],
+    "ar": ["لتحرير", "لفك", "لاستلام", "لاستلامه", "لاستلامها", "لتفعيل", "لتفعيله", "لتفعيلها", "للافراج", "رسوم الافراج"],
+    "en": ["to unlock", "to release", "release fee", "unlock fee", "to activate", "to receive your", "to claim"],
+}
+
 CLICK = {
     "fr": ["cliquez", "clique", "cliquer", "ouvrez le lien", "suivez le lien", "lien ci-dessous",
            "lien suivant", "connectez-vous"],

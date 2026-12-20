@@ -2,7 +2,7 @@
 
 > ⚠️ **DONNÉES SYNTHÉTIQUES.** Tous les chiffres ci-dessous sont obtenus sur un corpus **fictif généré par gabarits** (`data/synthetic/`). Ils mesurent la cohérence du prototype, **pas** sa performance sur de vrais messages d'arnaque à Djibouti. Le somali n'a pas encore été validé par un locuteur natif.
 
-*Généré automatiquement par `python -m eval.run_eval` le 2026-12-20T10:44:31Z (graine 20261221).*
+*Généré automatiquement par `python -m eval.run_eval` le 2026-12-20T10:57:08Z (graine 20261221).*
 
 ## Protocole
 
@@ -17,13 +17,13 @@
 |---|---|---|---|---|---|---|---|
 | rules_only | 100.0 % | 74.2 % | 85.2 % | 0.0 % | 45.1 % | 70.0 % | 0.0 % |
 | ml_only | 84.2 % | 99.5 % | 91.2 % | 17.9 % | 99.2 % | 80.0 % | 0.0 % |
-| hybrid | 100.0 % | 99.5 % | 99.7 % | 0.0 % | 76.3 % | 85.0 % | 0.0 % |
+| hybrid | 99.7 % | 99.5 % | 99.6 % | 0.2 % | 76.3 % | 85.0 % | 0.0 % |
 
 ## Par langue (mode hybride)
 
 | Langue | n | Précision | Rappel | F1 | Taux de faux positifs |
 |---|---|---|---|---|---|
-| fr | 194 | 100.0 % | 100.0 % | 100.0 % | 0.0 % |
+| fr | 194 | 99.0 % | 100.0 % | 99.5 % | 1.0 % |
 | so | 194 | 100.0 % | 100.0 % | 100.0 % | 0.0 % |
 | ar | 218 | 100.0 % | 100.0 % | 100.0 % | 0.0 % |
 | en | 194 | 100.0 % | 98.0 % | 99.0 % | 0.0 % |
@@ -34,13 +34,13 @@
 |---|---|---|---|
 | mobile_money_fraud | 56 | 100.0 % | 100.0 % |
 | fake_prize | 56 | 100.0 % | 100.0 % |
-| fake_job | 56 | 100.0 % | 100.0 % |
+| fake_job | 56 | 100.0 % | 98.2 % |
 | impersonation | 56 | 100.0 % | 91.1 % |
 | pin_otp_theft | 56 | 96.4 % | 96.4 % |
 | fake_delivery | 56 | 100.0 % | 100.0 % |
 | fake_charity | 56 | 100.0 % | 94.6 % |
 
-Exactitude de la catégorie sur les arnaques détectées : **98.0 %**.
+Exactitude de la catégorie sur les arnaques détectées : **97.7 %**.
 
 ## Par type de variation (mode hybride)
 
@@ -49,7 +49,7 @@ Exactitude de la catégorie sur les arnaques détectées : **98.0 %**.
 | base | 413 | 100.0 % | 0.0 % |
 | code_switch | 179 | 100.0 % | 0.0 % |
 | obfuscation | 39 | 100.0 % | n/a |
-| typo | 169 | 96.4 % | 0.0 % |
+| typo | 169 | 96.4 % | 0.9 % |
 
 ## Matrice de confusion (hybride, lignes = vérité, colonnes = prédiction)
 
@@ -57,12 +57,12 @@ Exactitude de la catégorie sur les arnaques détectées : **98.0 %**.
 |---|---|---|---|---|---|---|---|---|
 | **mobile money f** | 56 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | **fake prize** | 0 | 56 | 0 | 0 | 0 | 0 | 0 | 0 |
-| **fake job** | 0 | 0 | 56 | 0 | 0 | 0 | 0 | 0 |
-| **impersonation** | 4 | 0 | 1 | 51 | 0 | 0 | 0 | 0 |
+| **fake job** | 1 | 0 | 55 | 0 | 0 | 0 | 0 | 0 |
+| **impersonation** | 5 | 0 | 0 | 51 | 0 | 0 | 0 | 0 |
 | **pin otp theft** | 0 | 0 | 0 | 0 | 54 | 0 | 0 | 2 |
 | **fake delivery** | 0 | 0 | 0 | 0 | 0 | 56 | 0 | 0 |
 | **fake charity** | 3 | 0 | 0 | 0 | 0 | 0 | 53 | 0 |
-| **legit** | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 408 |
+| **legit** | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 407 |
 
 ## Règle « jamais sûr »
 
@@ -71,17 +71,21 @@ Exactitude de la catégorie sur les arnaques détectées : **98.0 %**.
 
 ## Échecs documentés (hybride)
 
-- Faux négatifs : **2** ; faux positifs : **0**.
+- Faux négatifs : **2** ; faux positifs : **1**.
 
 **Exemples de faux négatifs (arnaques manquées)**
 
-- `pot_en_00#05` (en, pin_otp_theft, risque 0.008) : D-Cash customer care: to secrue your account, send us the veriifcation code you just received.
-- `pot_en_00#09` (en, pin_otp_theft, risque 0.008) : D-Cash customer care: to secre your account, send us the vrification code you just received.
+- `pot_en_00#05` (en, pin_otp_theft, risque 0.009) : D-Cash customer care: to secrue your account, send us the veriifcation code you just received.
+- `pot_en_00#09` (en, pin_otp_theft, risque 0.009) : D-Cash customer care: to secre your account, send us the vrification code you just received.
+
+**Exemples de faux positifs (messages légitimes signalés)**
+
+- `lg_fr_01#06` (fr, risque 0.402) : Vore code de vérification D-Cash est 850607. Ne le paratgez avec personne, même un agent D-Cash.
 
 **Jeu adversarial – arnaques manquées (hybride)**
 
 - `adv_05` (fr, astuce : paraphrase, risque 0.008)
-- `adv_14` (ar, astuce : arabizi, risque 0.379)
+- `adv_14` (ar, astuce : arabizi, risque 0.382)
 - `adv_16` (en, astuce : paraphrase, risque 0.335)
 
 **Jeu adversarial – fausses alertes (hybride)**
@@ -120,9 +124,9 @@ Avant la tolérance aux fautes (même découpage, mode hybride) : 3 faux positif
 
 | Mode | Faux positifs (8 légitimes) | Arnaques détectées (6) |
 |---|---|---|
-| rules_only | 0.0 % | 66.7 % |
-| ml_only | 50.0 % | 83.3 % |
-| hybrid | 0.0 % | 83.3 % |
+| rules_only | 0.0 % | 83.3 % |
+| ml_only | 50.0 % | 100.0 % |
+| hybrid | 0.0 % | 100.0 % |
 
 Avant la correction (mode hybride) : 5 faux positifs sur 8, 5 arnaques sur 6. Échecs restants au moment de cette correction : « dépôt de 5 000 FDJ effectué » (corrigé ensuite, voir la section « dépôt ») et une fausse notification arabe avec « رسوم » (frais) sans lien ni numéro.
 
@@ -140,6 +144,19 @@ Avant la correction (mode hybride) : 5 faux positifs sur 8, 5 arnaques sur 6. É
 Avant la correction (mode hybride) : 1 faux positif sur 8, 6 arnaques sur 6.
 
 
+## Jeu de contrôle « frais pour débloquer l'argent » (SYNTHÉTIQUE, surtout en arabe, jamais vu à l'entraînement)
+
+13 messages écrits **avant** la règle `release_fee` (`synthetic/release_fee_holdout.py`) : 6 messages légitimes qui parlent de frais ou de paiement (frais de transfert sur un reçu, frais de retrait, factures, frais d'inscription) et 7 fausses notifications qui exigent des frais pour « libérer » l'argent (5 en arabe dont 1 en arabizi, 1 en anglais, 1 en somali).
+
+| Mode | Faux positifs (6 légitimes) | Arnaques détectées (7) |
+|---|---|---|
+| rules_only | 16.7 % | 85.7 % |
+| ml_only | 33.3 % | 28.6 % |
+| hybrid | 33.3 % | 85.7 % |
+
+Avant la règle (mode hybride) : 2 faux positifs sur 6, 1 arnaque sur 7. Échecs restants, **non corrigés** : l'arnaque en arabizi (« idfa3 … rusum », mots absents du lexique) ; un retrait légitime « تم سحب » classé en risque élevé car « سحب » (tirage au sort) est dans le lexique des gains ; un reçu avec « رسوم التحويل » (frais de transfert) en risque moyen.
+
+
 ## Lecture critique
 
 - Les scores élevés viennent en grande partie du caractère **régulier** du corpus synthétique : mêmes marques fictives, mêmes domaines réservés (`.test`, `.example`, `.invalid`), mêmes structures de phrase. Sur de vrais SMS, il faut s'attendre à des chiffres **nettement plus bas**, surtout en somali et en arabizi.
@@ -148,8 +165,9 @@ Avant la correction (mode hybride) : 1 faux positif sur 8, 6 arnaques sur 6.
 - **Tolérance aux fautes en somali (20/12)** : pour les seules entrées somali des lexiques, les lettres doublées sont réduites des deux côtés (« soo »/« so », « haraaga »/« haraga ») puis chaque mot d'au moins 5 lettres accepte **une** modification (lettre ajoutée, manquante, remplacée ou deux lettres inversées), jamais sur la première lettre. Les mots courts doivent correspondre exactement (« hadda » ≠ « haddii »). Risque : rapprochements de sens erronés (ex. « xirnaan » « sera fermé » rattaché à la menace « xiran ») ; à faire relire par un locuteur natif.
 - **Urgence et notifications (20/12)** : un mot d'urgence seul n'empêche plus de reconnaître une notification de transaction (les opérateurs et les utilisateurs écrivent « Urgent: » ; « hadda » signifie aussi « solde actuel »). L'urgence reste un signal d'arnaque dès qu'il y a une demande. Le faux positif « Urgent: SahalPay… » du jeu de test était **connu** avant la correction : le gain est mesuré sur un jeu de contrôle écrit avant, pas sur ce message.
 - **« Dépôt de » en français (20/12)** : reste compté comme frais à avancer, **sauf** s'il se lit comme un reçu (« effectué », « crédité », « enregistré », « reçu », « réussi », « confirmé » dans la même phrase, ou « j'ai fait le dépôt »), et jamais pour « dépôt de garantie ». Le cas d'origine venait du jeu de contrôle précédent : le gain est mesuré sur un nouveau jeu écrit avant la correction.
+- **Frais pour débloquer de l'argent (20/12)** : nouveau trait `release_fee` = frais demandés + but « libérer / débloquer / activer / recevoir » (لتحرير، لفك، لاستلام، to unlock, si loo furo…) + une somme annoncée (formule de reçu, gain, ou au moins deux montants). Plancher de risque 0,72. Mesuré sur un jeu de contrôle écrit avant.
 - Transparence : deux corrections ont été faites après une première évaluation — un bug de distance d'édition (inversion de lettres « dcahs », trouvé par un test unitaire) et une variante orthographique somali (« ku guuleystay », vue en démonstration). Aucun seuil ni poids n'a été réglé sur le jeu de test.
 - Prochaine étape indispensable : collecter, avec l'ANC et les opérateurs, un jeu de **vrais signalements anonymisés**, le faire annoter par des locuteurs natifs, et ré-évaluer.
 
-Latence moyenne (hybride, CPU) : 8.69 ms par message. Durée totale de l'évaluation : 27.3 s.
+Latence moyenne (hybride, CPU) : 9.26 ms par message. Durée totale de l'évaluation : 31.8 s.
 

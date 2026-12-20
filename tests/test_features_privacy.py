@@ -114,3 +114,13 @@ def test_french_deposit_receipt_is_not_an_advance_fee():
     assert not feats("Bonjour, j'ai fait le dépôt de 2 000 FDJ pour la tontine.").flags["advance_fee"]
     assert feats("Effectuez un dépôt de 3 000 FDJ pour débloquer votre gain.").flags["advance_fee"]
     assert feats("Dépôt de garantie de 10 000 FDJ effectué avant signature, envoyez au +999 41 220 3344.").flags["advance_fee"]
+
+
+def test_release_fee_scam_in_arabic_and_others():
+    for t in ["عاجل: استلمت 70 000 فرنك. ادفع 2 000 فرنك رسوم فورا لتحرير المبلغ.",
+              "You received 60 000 DJF but it is on hold. Pay a 1 500 DJF release fee to unlock it.",
+              "Waxaad heshay 50 000 FDJ oo xiran. Bixi 1 000 FDJ khidmad si lacagta laguu sii daayo."]:
+        assert feats(t).flags["release_fee"], t
+    # a fee mentioned without any "release" purpose, or a single amount, is not this pattern
+    assert not feats("تذكير: فاتورة الكهرباء 3 200 فرنك. يرجى الدفع قبل 30 ديسمبر.").flags["release_fee"]
+    assert not feats("يرجى الحضور لاستلام البطاقة ودفع رسوم 500 فرنك في الوكالة.").flags["release_fee"]

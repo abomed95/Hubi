@@ -25,7 +25,7 @@ log = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parents[2]
 MODEL_PATH = Path(os.environ.get("HUBI_MODEL_PATH", ROOT / "models" / "hubi_model.joblib"))
-MODEL_VERSION = 9  # bump whenever features change: forces a retrain
+MODEL_VERSION = 10  # bump whenever features change: forces a retrain
 
 SCAM_CATEGORIES = ["mobile_money_fraud", "fake_prize", "fake_job", "impersonation", "pin_otp_theft",
                    "fake_delivery", "fake_charity"]
@@ -73,7 +73,7 @@ def rule_category(f: Features) -> str:
     fl = f.flags
     scores = {
         "pin_otp_theft": 2.0 * fl["credential_request"],
-        "mobile_money_fraud": 1.5 * fl["mobile_money_error"],
+        "mobile_money_fraud": 1.5 * fl["mobile_money_error"] + 2.0 * fl["release_fee"],
         "fake_prize": 1.5 * fl["prize"] + 0.5 * fl["advance_fee"],
         "fake_job": 1.5 * fl["job_offer"],
         "impersonation": 1.5 * fl["institution_threat"] + 1.0 * fl["account_threat"] + 0.5 * fl["brand_lookalike"]
@@ -177,6 +177,8 @@ def combine(p_scam: float | None, rscore: float, f: Features, mode: str = "hybri
     if fl["obfuscation"] and (fl["has_url"] or fl["credential_mention"] or fl["prize"]):
         floors.append(0.70)
     if fl["prize"] and fl["advance_fee"]:
+        floors.append(0.72)
+    if fl["release_fee"]:
         floors.append(0.72)
     if floors:
         risk = max(risk, max(floors))

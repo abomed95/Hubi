@@ -27,6 +27,7 @@ from synthetic.payment_holdout import PAYMENT_HOLDOUT
 from synthetic.somali_typo_holdout import SOMALI_TYPO_HOLDOUT
 from synthetic.urgent_notice_holdout import URGENT_NOTICE_HOLDOUT
 from synthetic.depot_holdout import DEPOT_HOLDOUT
+from synthetic.release_fee_holdout import RELEASE_FEE_HOLDOUT
 
 ROOT = Path(__file__).resolve().parents[1]
 LABELS = SCAM_CATEGORIES + ["legit"]
@@ -208,6 +209,17 @@ def evaluate() -> dict:
             "false_alarms": [{"id": x["id"], "risk": x["risk"]} for x in dep_legit if x["pred_scam"]],
             "missed": [{"id": x["id"], "risk": x["risk"]} for x in dep_scam if not x["pred_scam"]],
         }
+        rel = predict_all(engine, [dict(x, id=f"rel_{i:02d}", label="legit" if not x["is_scam"] else "scam",
+                                        variant="", template_id="") for i, x in enumerate(RELEASE_FEE_HOLDOUT)], mode)
+        rel_legit = [x for x in rel if not x["y"]]
+        rel_scam = [x for x in rel if x["y"]]
+        m["release_fee_holdout"] = {
+            "n_legit": len(rel_legit), "n_scam": len(rel_scam),
+            "legit_false_positive_rate": round(sum(x["pred_scam"] for x in rel_legit) / max(1, len(rel_legit)), 4),
+            "scam_detection_rate": round(sum(x["pred_scam"] for x in rel_scam) / max(1, len(rel_scam)), 4),
+            "false_alarms": [{"id": x["id"], "lang": x["lang"], "risk": x["risk"]} for x in rel_legit if x["pred_scam"]],
+            "missed": [{"id": x["id"], "lang": x["lang"], "risk": x["risk"]} for x in rel_scam if not x["pred_scam"]],
+        }
         results["modes"][mode] = m
 
     hyb = per_mode_items["hybrid"]
@@ -354,6 +366,21 @@ def write_report(res: dict, path: Path) -> None:
         if dh:
             a(f"| {mode} | {_pct(dh['legit_false_positive_rate'])} | {_pct(dh['scam_detection_rate'])} |")
     a("\nAvant la correction (mode hybride) : 1 faux positif sur 8, 6 arnaques sur 6.\n")
+    a("\n## Jeu de contrôle « frais pour débloquer l'argent » (SYNTHÉTIQUE, surtout en arabe, jamais vu à l'entraînement)\n")
+    a("13 messages écrits **avant** la règle `release_fee` (`synthetic/release_fee_holdout.py`) : 6 messages légitimes "
+      "qui parlent de frais ou de paiement (frais de transfert sur un reçu, frais de retrait, factures, frais "
+      "d'inscription) et 7 fausses notifications qui exigent des frais pour « libérer » l'argent (5 en arabe dont 1 en "
+      "arabizi, 1 en anglais, 1 en somali).\n")
+    a("| Mode | Faux positifs (6 légitimes) | Arnaques détectées (7) |")
+    a("|---|---|---|")
+    for mode in MODES:
+        rh = res["modes"][mode].get("release_fee_holdout")
+        if rh:
+            a(f"| {mode} | {_pct(rh['legit_false_positive_rate'])} | {_pct(rh['scam_detection_rate'])} |")
+    a("\nAvant la règle (mode hybride) : 2 faux positifs sur 6, 1 arnaque sur 7. Échecs restants, **non corrigés** : "
+      "l'arnaque en arabizi (« idfa3 … rusum », mots absents du lexique) ; un retrait légitime « تم سحب » classé en "
+      "risque élevé car « سحب » (tirage au sort) est dans le lexique des gains ; un reçu avec « رسوم التحويل » "
+      "(frais de transfert) en risque moyen.\n")
     a("\n## Lecture critique\n")
     a("- Les scores élevés viennent en grande partie du caractère **régulier** du corpus synthétique : mêmes marques "
       "fictives, mêmes domaines réservés (`.test`, `.example`, `.invalid`), mêmes structures de phrase. Sur de vrais SMS, "
@@ -382,6 +409,9 @@ def write_report(res: dict, path: Path) -> None:
       "(« effectué », « crédité », « enregistré », « reçu », « réussi », « confirmé » dans la même phrase, ou « j'ai "
       "fait le dépôt »), et jamais pour « dépôt de garantie ». Le cas d'origine venait du jeu de contrôle précédent : "
       "le gain est mesuré sur un nouveau jeu écrit avant la correction.")
+    a("- **Frais pour débloquer de l'argent (20/12)** : nouveau trait `release_fee` = frais demandés + but « libérer / "
+      "débloquer / activer / recevoir » (لتحرير، لفك، لاستلام، to unlock, si loo furo…) + une somme annoncée (formule de "
+      "reçu, gain, ou au moins deux montants). Plancher de risque 0,72. Mesuré sur un jeu de contrôle écrit avant.")
     a("- Transparence : deux corrections ont été faites après une première évaluation — un bug de distance d'édition "
       "(inversion de lettres « dcahs », trouvé par un test unitaire) et une variante orthographique somali (« ku "
       "guuleystay », vue en démonstration). Aucun seuil ni poids n'a été réglé sur le jeu de test.")

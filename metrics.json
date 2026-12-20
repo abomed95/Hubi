@@ -1,6 +1,6 @@
 {
   "WARNING": "Données SYNTHÉTIQUES : ces chiffres ne mesurent PAS la performance en conditions réelles.",
-  "generated_at": "2026-12-20T10:44:31Z",
+  "generated_at": "2026-12-20T10:57:08Z",
   "seed": 20261221,
   "split": {
     "method": "par gabarit (aucun gabarit commun entre entraînement et test)",
@@ -9,7 +9,7 @@
     "n_train_templates": 96,
     "n_test_templates": 45
   },
-  "train_seconds": 8.8,
+  "train_seconds": 11.6,
   "modes": {
     "rules_only": {
       "binary": {
@@ -23,7 +23,7 @@
         "false_positive_rate": 0.0,
         "high_risk_recall": 0.4515
       },
-      "latency_ms_per_message": 2.87,
+      "latency_ms_per_message": 3.09,
       "by_lang": {
         "fr": {
           "precision": 1.0,
@@ -241,17 +241,12 @@
         "n_legit": 8,
         "n_scam": 6,
         "legit_false_positive_rate": 0.0,
-        "scam_detection_rate": 0.6667,
+        "scam_detection_rate": 0.8333,
         "false_alarms": [],
         "missed": [
           {
             "id": "urg_11",
             "lang": "fr",
-            "risk": 0.35
-          },
-          {
-            "id": "urg_12",
-            "lang": "ar",
             "risk": 0.35
           }
         ]
@@ -272,6 +267,26 @@
             "risk": 0.25
           }
         ]
+      },
+      "release_fee_holdout": {
+        "n_legit": 6,
+        "n_scam": 7,
+        "legit_false_positive_rate": 0.1667,
+        "scam_detection_rate": 0.8571,
+        "false_alarms": [
+          {
+            "id": "rel_01",
+            "lang": "ar",
+            "risk": 0.72
+          }
+        ],
+        "missed": [
+          {
+            "id": "rel_10",
+            "lang": "ar",
+            "risk": 0.0
+          }
+        ]
       }
     },
     "ml_only": {
@@ -286,7 +301,7 @@
         "false_positive_rate": 0.1789,
         "high_risk_recall": 0.9923
       },
-      "latency_ms_per_message": 8.61,
+      "latency_ms_per_message": 9.53,
       "by_lang": {
         "fr": {
           "precision": 0.8099,
@@ -347,7 +362,7 @@
         "fake_job": {
           "n": 56,
           "detected": 1.0,
-          "category_correct": 1.0
+          "category_correct": 0.9821
         },
         "impersonation": {
           "n": 56,
@@ -417,7 +432,7 @@
           "high_risk_recall": 0.9455
         }
       },
-      "category_accuracy_on_detected_scams": 0.9795,
+      "category_accuracy_on_detected_scams": 0.9769,
       "adversarial": {
         "n": 30,
         "scam_detection_rate": 0.8,
@@ -427,25 +442,25 @@
             "id": "adv_05",
             "trick": "paraphrase",
             "lang": "fr",
-            "risk": 0.013
+            "risk": 0.014
           },
           {
             "id": "adv_12",
             "trick": "defang",
             "lang": "ar",
-            "risk": 0.321
+            "risk": 0.304
           },
           {
             "id": "adv_15",
             "trick": "leet",
             "lang": "en",
-            "risk": 0.223
+            "risk": 0.283
           },
           {
             "id": "adv_18",
             "trick": "subdomain_lookalike",
             "lang": "fr",
-            "risk": 0.273
+            "risk": 0.263
           }
         ],
         "false_alarms": []
@@ -470,11 +485,11 @@
         "missed": [
           {
             "id": "sot_22",
-            "risk": 0.242
+            "risk": 0.251
           },
           {
             "id": "sot_25",
-            "risk": 0.028
+            "risk": 0.031
           }
         ]
       },
@@ -482,36 +497,30 @@
         "n_legit": 8,
         "n_scam": 6,
         "legit_false_positive_rate": 0.5,
-        "scam_detection_rate": 0.8333,
+        "scam_detection_rate": 1.0,
         "false_alarms": [
           {
             "id": "urg_00",
             "lang": "so",
-            "risk": 0.566
+            "risk": 0.576
           },
           {
             "id": "urg_04",
             "lang": "fr",
-            "risk": 0.543
+            "risk": 0.55
           },
           {
             "id": "urg_06",
             "lang": "ar",
-            "risk": 0.428
+            "risk": 0.429
           },
           {
             "id": "urg_07",
             "lang": "en",
-            "risk": 0.539
+            "risk": 0.544
           }
         ],
-        "missed": [
-          {
-            "id": "urg_12",
-            "lang": "ar",
-            "risk": 0.397
-          }
-        ]
+        "missed": []
       },
       "depot_holdout": {
         "n_legit": 8,
@@ -520,31 +529,76 @@
         "scam_detection_rate": 1.0,
         "false_alarms": [],
         "missed": []
+      },
+      "release_fee_holdout": {
+        "n_legit": 6,
+        "n_scam": 7,
+        "legit_false_positive_rate": 0.3333,
+        "scam_detection_rate": 0.2857,
+        "false_alarms": [
+          {
+            "id": "rel_00",
+            "lang": "ar",
+            "risk": 0.814
+          },
+          {
+            "id": "rel_01",
+            "lang": "ar",
+            "risk": 0.817
+          }
+        ],
+        "missed": [
+          {
+            "id": "rel_07",
+            "lang": "ar",
+            "risk": 0.281
+          },
+          {
+            "id": "rel_08",
+            "lang": "ar",
+            "risk": 0.252
+          },
+          {
+            "id": "rel_10",
+            "lang": "ar",
+            "risk": 0.06
+          },
+          {
+            "id": "rel_11",
+            "lang": "en",
+            "risk": 0.309
+          },
+          {
+            "id": "rel_12",
+            "lang": "so",
+            "risk": 0.323
+          }
+        ]
       }
     },
     "hybrid": {
       "binary": {
-        "precision": 1.0,
+        "precision": 0.9974,
         "recall": 0.9949,
-        "f1": 0.9974,
+        "f1": 0.9962,
         "tp": 390,
-        "fp": 0,
+        "fp": 1,
         "fn": 2,
         "n": 800,
-        "false_positive_rate": 0.0,
+        "false_positive_rate": 0.0025,
         "high_risk_recall": 0.7628
       },
-      "latency_ms_per_message": 8.69,
+      "latency_ms_per_message": 9.26,
       "by_lang": {
         "fr": {
-          "precision": 1.0,
+          "precision": 0.9899,
           "recall": 1.0,
-          "f1": 1.0,
+          "f1": 0.9949,
           "tp": 98,
-          "fp": 0,
+          "fp": 1,
           "fn": 0,
           "n": 194,
-          "false_positive_rate": 0.0,
+          "false_positive_rate": 0.0104,
           "high_risk_recall": 0.6735
         },
         "so": {
@@ -595,7 +649,7 @@
         "fake_job": {
           "n": 56,
           "detected": 1.0,
-          "category_correct": 1.0
+          "category_correct": 0.9821
         },
         "impersonation": {
           "n": 56,
@@ -618,7 +672,7 @@
           "category_correct": 0.9464
         }
       },
-      "legit_false_positive_rate": 0.0,
+      "legit_false_positive_rate": 0.0025,
       "by_variant": {
         "base": {
           "precision": 1.0,
@@ -654,18 +708,18 @@
           "high_risk_recall": 0.9231
         },
         "typo": {
-          "precision": 1.0,
+          "precision": 0.9815,
           "recall": 0.9636,
-          "f1": 0.9815,
+          "f1": 0.9725,
           "tp": 53,
-          "fp": 0,
+          "fp": 1,
           "fn": 2,
           "n": 169,
-          "false_positive_rate": 0.0,
+          "false_positive_rate": 0.0088,
           "high_risk_recall": 0.7091
         }
       },
-      "category_accuracy_on_detected_scams": 0.9795,
+      "category_accuracy_on_detected_scams": 0.9769,
       "adversarial": {
         "n": 30,
         "scam_detection_rate": 0.85,
@@ -681,7 +735,7 @@
             "id": "adv_14",
             "trick": "arabizi",
             "lang": "ar",
-            "risk": 0.379
+            "risk": 0.382
           },
           {
             "id": "adv_16",
@@ -712,11 +766,11 @@
         "missed": [
           {
             "id": "sot_22",
-            "risk": 0.205
+            "risk": 0.211
           },
           {
             "id": "sot_25",
-            "risk": 0.077
+            "risk": 0.079
           }
         ]
       },
@@ -724,15 +778,9 @@
         "n_legit": 8,
         "n_scam": 6,
         "legit_false_positive_rate": 0.0,
-        "scam_detection_rate": 0.8333,
+        "scam_detection_rate": 1.0,
         "false_alarms": [],
-        "missed": [
-          {
-            "id": "urg_12",
-            "lang": "ar",
-            "risk": 0.378
-          }
-        ]
+        "missed": []
       },
       "depot_holdout": {
         "n_legit": 8,
@@ -741,6 +789,31 @@
         "scam_detection_rate": 1.0,
         "false_alarms": [],
         "missed": []
+      },
+      "release_fee_holdout": {
+        "n_legit": 6,
+        "n_scam": 7,
+        "legit_false_positive_rate": 0.3333,
+        "scam_detection_rate": 0.8571,
+        "false_alarms": [
+          {
+            "id": "rel_00",
+            "lang": "ar",
+            "risk": 0.569
+          },
+          {
+            "id": "rel_01",
+            "lang": "ar",
+            "risk": 0.85
+          }
+        ],
+        "missed": [
+          {
+            "id": "rel_10",
+            "lang": "ar",
+            "risk": 0.036
+          }
+        ]
       }
     }
   },
@@ -777,9 +850,9 @@
         "legit": 0
       },
       "fake_job": {
-        "mobile_money_fraud": 0,
+        "mobile_money_fraud": 1,
         "fake_prize": 0,
-        "fake_job": 56,
+        "fake_job": 55,
         "impersonation": 0,
         "pin_otp_theft": 0,
         "fake_delivery": 0,
@@ -787,9 +860,9 @@
         "legit": 0
       },
       "impersonation": {
-        "mobile_money_fraud": 4,
+        "mobile_money_fraud": 5,
         "fake_prize": 0,
-        "fake_job": 1,
+        "fake_job": 0,
         "impersonation": 51,
         "pin_otp_theft": 0,
         "fake_delivery": 0,
@@ -831,10 +904,10 @@
         "fake_prize": 0,
         "fake_job": 0,
         "impersonation": 0,
-        "pin_otp_theft": 0,
+        "pin_otp_theft": 1,
         "fake_delivery": 0,
         "fake_charity": 0,
-        "legit": 408
+        "legit": 407
       }
     }
   },
@@ -850,20 +923,27 @@
         "id": "pot_en_00#05",
         "lang": "en",
         "label": "pin_otp_theft",
-        "risk": 0.008,
+        "risk": 0.009,
         "text": "D-Cash customer care: to secrue your account, send us the veriifcation code you just received."
       },
       {
         "id": "pot_en_00#09",
         "lang": "en",
         "label": "pin_otp_theft",
-        "risk": 0.008,
+        "risk": 0.009,
         "text": "D-Cash customer care: to secre your account, send us the vrification code you just received."
       }
     ],
-    "false_positives": [],
+    "false_positives": [
+      {
+        "id": "lg_fr_01#06",
+        "lang": "fr",
+        "risk": 0.402,
+        "text": "Vore code de vérification D-Cash est 850607. Ne le paratgez avec personne, même un agent D-Cash."
+      }
+    ],
     "n_false_negatives": 2,
-    "n_false_positives": 0
+    "n_false_positives": 1
   },
-  "total_seconds": 27.3
+  "total_seconds": 31.8
 }

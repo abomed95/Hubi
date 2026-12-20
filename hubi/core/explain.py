@@ -103,6 +103,12 @@ REASONS = {
         "ar": "وعد بجائزة أو هدية غير متوقعة.",
         "en": "Promise of an unexpected prize or gift.",
     },
+    "release_fee": {
+        "fr": "On vous annonce de l'argent puis on exige des frais pour le « débloquer » : un vrai virement ne demande jamais cela.",
+        "so": "Lacag ayaa laguu sheegay, kadibna khidmad ayaa lagaa rabaa si loo furo: lacag dhab ah weligeed sidaas ma codsato.",
+        "ar": "يُعلن لك عن مبلغ ثم يُطلب منك دفع رسوم «لتحريره»: التحويل الحقيقي لا يطلب ذلك أبدا.",
+        "en": "You are told about money, then asked to pay a fee to \"release\" it: a real transfer never asks for that.",
+    },
     "advance_fee": {
         "fr": "On vous demande de payer des frais avant de recevoir quelque chose.",
         "so": "Waxaa lagaa codsanayaa inaad lacag bixiso ka hor intaadan wax helin.",
@@ -216,7 +222,7 @@ REASONS = {
 
 # Order = priority when choosing the 2-4 reasons shown.
 REASON_PRIORITY = [
-    "credential_request", "brand_lookalike", "mobile_money_error", "advance_fee", "institution_threat",
+    "credential_request", "release_fee", "brand_lookalike", "mobile_money_error", "advance_fee", "institution_threat",
     "obfuscation", "url_shortener", "ip_or_punycode_url", "account_threat", "prize", "urgency",
     "suspicious_tld", "job_offer", "delivery", "charity", "foreign_phone", "click_request", "has_url",
     "phone_number",

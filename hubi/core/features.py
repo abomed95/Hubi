@@ -56,6 +56,7 @@ FEATURE_NAMES = [
     "credential_request", "protective_notice", "prize", "advance_fee", "money_amount",
     "job_offer", "institution_mention", "institution_threat", "account_threat", "delivery",
     "charity", "mobile_money_error", "click_request", "obfuscation", "ussd_code", "email_address", "transaction_notice",
+    "release_fee",
 ]
 
 # Any of these signals means the message is NOT a plain transaction notice.
@@ -89,6 +90,7 @@ RULE_WEIGHTS = {
     "charity": 0.05,
     "protective_notice": -0.45,
     "transaction_notice": -0.30,
+    "release_fee": 0.35,
     "ussd_code": -0.10,
 }
 
@@ -293,6 +295,12 @@ def extract(norm: Normalized) -> Features:
                 or _match(sk, L.CHARITY)):
         setf("advance_fee", fee)
     setf("job_offer", _match(sk, L.JOB))
+    # "Pay a fee to release money you received": fee + release purpose + an announced sum
+    # (a receipt wording, a prize, or at least two amounts: the sum and the fee).
+    release = _match(sk, L.RELEASE)
+    if flags["advance_fee"] and release and (
+            _match(sk, L.TRANSACTION) or flags["prize"] or len(AMOUNT_RE.findall(sk)) >= 2):
+        setf("release_fee", release)
     inst = _match(sk, L.INSTITUTION)
     setf("institution_mention", inst)
     threat = _match(sk, L.THREAT)

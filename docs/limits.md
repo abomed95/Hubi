@@ -44,8 +44,14 @@ Ces limites sont écrites **noir sur blanc** pour le jury et pour tout futur uti
   « risque faible » : elle n'a pas d'action dangereuse à empêcher, mais l'utilisateur doit vérifier son solde dans
   l'application. Si le fraudeur ajoute une demande dans un **second message**, c'est ce second message qui sera signalé.
   Depuis le 20/12, cela vaut aussi pour une fausse notification qui porte seulement un mot d'urgence (« Urgent: »).
-- Fausse notification arabe annonçant des **frais** (« رسوم ») sans lien ni numéro : manquée dans le jeu de contrôle
-  (score 0,38).
+- Fausses notifications exigeant des **frais pour « débloquer »** l'argent : détectées depuis le 20/12 si le message
+  contient un mot de but (« لتحرير », « لفك », « to unlock », « pour débloquer », « si loo furo »…). Une formulation
+  sans ce mot, ou en **arabizi** (« idfa3 … rusum »), passe encore.
+- Arabe : « سحب » (tirage au sort) est dans le lexique des gains, si bien qu'un **retrait** légitime (« تم سحب ») peut
+  sortir en risque élevé ; un reçu mentionnant « رسوم التحويل » (frais de transfert) peut sortir en risque moyen.
+  Le lexique arabe des frais (« دفع », « مبلغ ») est trop large. À corriger avec un jeu de contrôle dédié.
+- Message OTP français avec fautes (« Ne le paratgez avec personne ») : la mention protectrice n'est pas reconnue et
+  le score oscille autour du seuil (0,39-0,43) selon le ré-entraînement.
 - « Dépôt de » en français : traité comme un reçu seulement si un mot de confirmation suit dans la même phrase
   (« effectué », « crédité »…) ou si « j'ai fait le dépôt » précède. Risque : une arnaque qui écrit « dépôt de 3 000 FDJ
   confirmé, envoyez le code » perd l'indice « frais », mais reste signalée par la demande de code. Inversement, un reçu

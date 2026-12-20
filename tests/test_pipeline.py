@@ -139,3 +139,10 @@ def test_somali_payment_notification_is_low_risk():
 def test_forged_notification_still_flagged():
     r = analyze_text("D-Cash: Waxaad heshay 50 000 FDJ. Waxaa si qalad ah laguugu soo diray, fadlan dib ugu celi +253 99 18 27 36 hadda.")
     assert r.level in {"high", "medium"} and r.category == "mobile_money_fraud"
+
+
+def test_arabic_release_fee_scam_is_flagged_with_reason():
+    from hubi.core import explain
+    r = analyze_text("عاجل: استلمت 70 000 فرنك. ادفع 2 000 فرنك رسوم فورا لتحرير المبلغ.", use_llm=False)
+    assert r.level == "high" and r.category in {"mobile_money_fraud", "fake_prize"}  # category comes from the model
+    assert explain.REASONS["release_fee"]["ar"] in r.reply
