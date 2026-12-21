@@ -91,6 +91,11 @@ reçu avec « رسوم التحويل » en risque moyen. **Régression** : le m
 signalé comme fragile, repasse à 0,402 après ré-entraînement (aucun nouveau trait actif) ; non corrigé pour ne pas
 régler Hubi sur le jeu de test.
 
+**« سحب » en arabe (21/12)** : le mot seul signifie aussi « retrait » ; il ne compte plus comme gain, seules les formes
+de tirage au sort comptent (« في السحب », « السحب الشهري », « السحب على »…). Jeu de contrôle de 11 messages écrit avant :
+faux positifs 5/6 → 0/6, arnaques au tirage 5/5 → 5/5 ; jeu « frais pour débloquer » 2/6 → 1/6 faux positif ; jeu de test
+inchangé. Reste : un reçu avec « رسوم التحويل » (frais de transfert) en risque moyen.
+
 ## 5. Commandes exactes
 
 ```bash

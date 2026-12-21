@@ -119,8 +119,8 @@ Jeux de contrôle écrits avant chaque correction : notifications de paiement 0/
 détectées ; somali avec fautes 0/16 faux positifs (avant : 3/16) et 8/10 arnaques détectées (avant : 6/10) ;
 notifications avec mot d'urgence 0/8 faux positif (avant : 5/8) et 6/6 arnaques détectées (avant : 5/6) ;
 « dépôt » en français 0/8 faux positif (avant : 1/8) et 6/6 arnaques au dépôt exigé détectées (inchangé) ;
-« frais pour débloquer l'argent » (surtout en arabe) 6/7 arnaques détectées (avant : 1/7), 2/6 faux positifs (inchangé,
-non corrigés). Le faux positif somali est à 0 %, mais un message OTP français avec fautes, déjà fragile, est repassé
+« frais pour débloquer l'argent » (surtout en arabe) 6/7 arnaques détectées (avant : 1/7), 1/6 faux positif (avant : 2/6) ;
+« سحب » (retrait ou tirage) 0/6 faux positif (avant : 5/6) et 5/5 arnaques au tirage détectées (inchangé). Le faux positif somali est à 0 %, mais un message OTP français avec fautes, déjà fragile, est repassé
 juste au-dessus du seuil (0,402) après le dernier ré-entraînement.
 Analyse complète et échecs : [`docs/results.md`](docs/results.md) · [`metrics.json`](metrics.json).
 

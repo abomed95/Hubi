@@ -25,7 +25,7 @@ log = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parents[2]
 MODEL_PATH = Path(os.environ.get("HUBI_MODEL_PATH", ROOT / "models" / "hubi_model.joblib"))
-MODEL_VERSION = 10  # bump whenever features change: forces a retrain
+MODEL_VERSION = 11  # bump whenever features change: forces a retrain
 
 SCAM_CATEGORIES = ["mobile_money_fraud", "fake_prize", "fake_job", "impersonation", "pin_otp_theft",
                    "fake_delivery", "fake_charity"]

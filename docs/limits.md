@@ -47,8 +47,10 @@ Ces limites sont écrites **noir sur blanc** pour le jury et pour tout futur uti
 - Fausses notifications exigeant des **frais pour « débloquer »** l'argent : détectées depuis le 20/12 si le message
   contient un mot de but (« لتحرير », « لفك », « to unlock », « pour débloquer », « si loo furo »…). Une formulation
   sans ce mot, ou en **arabizi** (« idfa3 … rusum »), passe encore.
-- Arabe : « سحب » (tirage au sort) est dans le lexique des gains, si bien qu'un **retrait** légitime (« تم سحب ») peut
-  sortir en risque élevé ; un reçu mentionnant « رسوم التحويل » (frais de transfert) peut sortir en risque moyen.
+- Arabe : depuis le 21/12, « سحب » seul (retrait) ne compte plus comme gain ; seules les formes de tirage comptent.
+  Limite : « مشكلة في سحب الفلوس » (« problème pour retirer l'argent ») garde l'indice « gain » (« في سحب »), sans
+  effet sur le niveau dans le jeu de contrôle ; un tirage formulé autrement (« أنت الرابح ») perd l'indice. Un reçu
+  mentionnant « رسوم التحويل » (frais de transfert) peut encore sortir en risque moyen.
   Le lexique arabe des frais (« دفع », « مبلغ ») est trop large. À corriger avec un jeu de contrôle dédié.
 - Message OTP français avec fautes (« Ne le paratgez avec personne ») : la mention protectrice n'est pas reconnue et
   le score oscille autour du seuil (0,39-0,43) selon le ré-entraînement.

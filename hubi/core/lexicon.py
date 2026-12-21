@@ -98,7 +98,10 @@ PRIZE = {
            "lot de", "recompense", "cadeau", "bonus exceptionnel", "selectionne", "heureux elu"],
     "so": ["ku guuleysatay", "ku guuleystay", "ku guulaysatay", "guuleyste", "guuleystay", "abaalmarin", "bakhtiyaanasiib", "hadiyad",
            "lagu doortay", "lottery", "jaa'isad"],
-    "ar": ["ربحت", "فزت", "جائزه", "الفائز", "يانصيب", "سحب", "هديه", "مكافاه", "تم اختيارك"],
+    "ar": ["ربحت", "فزت", "جائزه", "الفائز", "يانصيب", "هديه", "مكافاه", "تم اختيارك",
+           # "سحب" alone also means a cash withdrawal ("تم سحب", "رسوم السحب"): only draw phrasings count
+           "في سحب", "في السحب", "السحب الشهري", "السحب الاسبوعي", "السحب السنوي", "السحب على",
+           "سحب الجوائز", "سحب اليانصيب"],
     "en": ["you have won", "you won", "winner", "lottery", "prize", "jackpot", "reward",
            "selected", "lucky draw", "gift card"],
     "ar_latn": ["rbe7t", "rbiht", "rbe7", "jaiza", "ja2iza", "mabrouk rbe7t", "fozt"],

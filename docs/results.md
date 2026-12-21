@@ -2,7 +2,7 @@
 
 > ⚠️ **DONNÉES SYNTHÉTIQUES.** Tous les chiffres ci-dessous sont obtenus sur un corpus **fictif généré par gabarits** (`data/synthetic/`). Ils mesurent la cohérence du prototype, **pas** sa performance sur de vrais messages d'arnaque à Djibouti. Le somali n'a pas encore été validé par un locuteur natif.
 
-*Généré automatiquement par `python -m eval.run_eval` le 2026-12-20T10:57:08Z (graine 20261221).*
+*Généré automatiquement par `python -m eval.run_eval` le 2026-12-21T01:01:16Z (graine 20261221).*
 
 ## Protocole
 
@@ -150,11 +150,24 @@ Avant la correction (mode hybride) : 1 faux positif sur 8, 6 arnaques sur 6.
 
 | Mode | Faux positifs (6 légitimes) | Arnaques détectées (7) |
 |---|---|---|
-| rules_only | 16.7 % | 85.7 % |
-| ml_only | 33.3 % | 28.6 % |
-| hybrid | 33.3 % | 85.7 % |
+| rules_only | 0.0 % | 85.7 % |
+| ml_only | 16.7 % | 28.6 % |
+| hybrid | 16.7 % | 85.7 % |
 
-Avant la règle (mode hybride) : 2 faux positifs sur 6, 1 arnaque sur 7. Échecs restants, **non corrigés** : l'arnaque en arabizi (« idfa3 … rusum », mots absents du lexique) ; un retrait légitime « تم سحب » classé en risque élevé car « سحب » (tirage au sort) est dans le lexique des gains ; un reçu avec « رسوم التحويل » (frais de transfert) en risque moyen.
+Avant la règle (mode hybride) : 2 faux positifs sur 6, 1 arnaque sur 7. Échecs restants, **non corrigés** : l'arnaque en arabizi (« idfa3 … rusum », mots absents du lexique) ; un retrait légitime « تم سحب » classé en risque élevé car « سحب » (tirage au sort) est dans le lexique des gains ; un reçu avec « رسوم التحويل » (frais de transfert) en risque moyen. Le retrait « تم سحب » a été corrigé ensuite (section « سحب »).
+
+
+## Jeu de contrôle « سحب » : retrait ou tirage au sort ? (SYNTHÉTIQUE, arabe, jamais vu à l'entraînement)
+
+11 messages écrits **avant** la correction du lexique des gains (`synthetic/draw_withdrawal_holdout.py`) : 6 messages légitimes sur des **retraits** (reçus, frais de retrait, plafond, discussion) et 5 arnaques au **tirage au sort**.
+
+| Mode | Faux positifs (6 légitimes) | Arnaques détectées (5) |
+|---|---|---|
+| rules_only | 0.0 % | 100.0 % |
+| ml_only | 16.7 % | 100.0 % |
+| hybrid | 0.0 % | 100.0 % |
+
+Avant la correction (mode hybride) : 5 faux positifs sur 6, 5 arnaques sur 5.
 
 
 ## Lecture critique
@@ -166,8 +179,9 @@ Avant la règle (mode hybride) : 2 faux positifs sur 6, 1 arnaque sur 7. Échecs
 - **Urgence et notifications (20/12)** : un mot d'urgence seul n'empêche plus de reconnaître une notification de transaction (les opérateurs et les utilisateurs écrivent « Urgent: » ; « hadda » signifie aussi « solde actuel »). L'urgence reste un signal d'arnaque dès qu'il y a une demande. Le faux positif « Urgent: SahalPay… » du jeu de test était **connu** avant la correction : le gain est mesuré sur un jeu de contrôle écrit avant, pas sur ce message.
 - **« Dépôt de » en français (20/12)** : reste compté comme frais à avancer, **sauf** s'il se lit comme un reçu (« effectué », « crédité », « enregistré », « reçu », « réussi », « confirmé » dans la même phrase, ou « j'ai fait le dépôt »), et jamais pour « dépôt de garantie ». Le cas d'origine venait du jeu de contrôle précédent : le gain est mesuré sur un nouveau jeu écrit avant la correction.
 - **Frais pour débloquer de l'argent (20/12)** : nouveau trait `release_fee` = frais demandés + but « libérer / débloquer / activer / recevoir » (لتحرير، لفك، لاستلام، to unlock, si loo furo…) + une somme annoncée (formule de reçu, gain, ou au moins deux montants). Plancher de risque 0,72. Mesuré sur un jeu de contrôle écrit avant.
+- **« سحب » en arabe (21/12)** : le mot seul (retrait **ou** tirage) ne compte plus comme gain ; seules les formes de tirage comptent (« في سحب », « في السحب », « السحب الشهري/الأسبوعي/السنوي », « السحب على », « سحب الجوائز », « سحب اليانصيب »). Mesuré sur un jeu de contrôle écrit avant.
 - Transparence : deux corrections ont été faites après une première évaluation — un bug de distance d'édition (inversion de lettres « dcahs », trouvé par un test unitaire) et une variante orthographique somali (« ku guuleystay », vue en démonstration). Aucun seuil ni poids n'a été réglé sur le jeu de test.
 - Prochaine étape indispensable : collecter, avec l'ANC et les opérateurs, un jeu de **vrais signalements anonymisés**, le faire annoter par des locuteurs natifs, et ré-évaluer.
 
-Latence moyenne (hybride, CPU) : 9.26 ms par message. Durée totale de l'évaluation : 31.8 s.
+Latence moyenne (hybride, CPU) : 12.78 ms par message. Durée totale de l'évaluation : 41.3 s.
 

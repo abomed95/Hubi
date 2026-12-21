@@ -1,6 +1,6 @@
 {
   "WARNING": "Données SYNTHÉTIQUES : ces chiffres ne mesurent PAS la performance en conditions réelles.",
-  "generated_at": "2026-12-20T10:57:08Z",
+  "generated_at": "2026-12-21T01:01:16Z",
   "seed": 20261221,
   "split": {
     "method": "par gabarit (aucun gabarit commun entre entraînement et test)",
@@ -9,7 +9,7 @@
     "n_train_templates": 96,
     "n_test_templates": 45
   },
-  "train_seconds": 11.6,
+  "train_seconds": 13.5,
   "modes": {
     "rules_only": {
       "binary": {
@@ -23,7 +23,7 @@
         "false_positive_rate": 0.0,
         "high_risk_recall": 0.4515
       },
-      "latency_ms_per_message": 3.09,
+      "latency_ms_per_message": 4.02,
       "by_lang": {
         "fr": {
           "precision": 1.0,
@@ -271,15 +271,9 @@
       "release_fee_holdout": {
         "n_legit": 6,
         "n_scam": 7,
-        "legit_false_positive_rate": 0.1667,
+        "legit_false_positive_rate": 0.0,
         "scam_detection_rate": 0.8571,
-        "false_alarms": [
-          {
-            "id": "rel_01",
-            "lang": "ar",
-            "risk": 0.72
-          }
-        ],
+        "false_alarms": [],
         "missed": [
           {
             "id": "rel_10",
@@ -287,6 +281,14 @@
             "risk": 0.0
           }
         ]
+      },
+      "draw_withdrawal_holdout": {
+        "n_legit": 6,
+        "n_scam": 5,
+        "legit_false_positive_rate": 0.0,
+        "scam_detection_rate": 1.0,
+        "false_alarms": [],
+        "missed": []
       }
     },
     "ml_only": {
@@ -301,7 +303,7 @@
         "false_positive_rate": 0.1789,
         "high_risk_recall": 0.9923
       },
-      "latency_ms_per_message": 9.53,
+      "latency_ms_per_message": 13.02,
       "by_lang": {
         "fr": {
           "precision": 0.8099,
@@ -533,18 +535,13 @@
       "release_fee_holdout": {
         "n_legit": 6,
         "n_scam": 7,
-        "legit_false_positive_rate": 0.3333,
+        "legit_false_positive_rate": 0.1667,
         "scam_detection_rate": 0.2857,
         "false_alarms": [
           {
             "id": "rel_00",
             "lang": "ar",
             "risk": 0.814
-          },
-          {
-            "id": "rel_01",
-            "lang": "ar",
-            "risk": 0.817
           }
         ],
         "missed": [
@@ -574,6 +571,19 @@
             "risk": 0.323
           }
         ]
+      },
+      "draw_withdrawal_holdout": {
+        "n_legit": 6,
+        "n_scam": 5,
+        "legit_false_positive_rate": 0.1667,
+        "scam_detection_rate": 1.0,
+        "false_alarms": [
+          {
+            "id": "drw_03",
+            "risk": 0.559
+          }
+        ],
+        "missed": []
       }
     },
     "hybrid": {
@@ -588,7 +598,7 @@
         "false_positive_rate": 0.0025,
         "high_risk_recall": 0.7628
       },
-      "latency_ms_per_message": 9.26,
+      "latency_ms_per_message": 12.78,
       "by_lang": {
         "fr": {
           "precision": 0.9899,
@@ -793,18 +803,13 @@
       "release_fee_holdout": {
         "n_legit": 6,
         "n_scam": 7,
-        "legit_false_positive_rate": 0.3333,
+        "legit_false_positive_rate": 0.1667,
         "scam_detection_rate": 0.8571,
         "false_alarms": [
           {
             "id": "rel_00",
             "lang": "ar",
             "risk": 0.569
-          },
-          {
-            "id": "rel_01",
-            "lang": "ar",
-            "risk": 0.85
           }
         ],
         "missed": [
@@ -814,6 +819,14 @@
             "risk": 0.036
           }
         ]
+      },
+      "draw_withdrawal_holdout": {
+        "n_legit": 6,
+        "n_scam": 5,
+        "legit_false_positive_rate": 0.0,
+        "scam_detection_rate": 1.0,
+        "false_alarms": [],
+        "missed": []
       }
     }
   },
@@ -945,5 +958,5 @@
     "n_false_negatives": 2,
     "n_false_positives": 1
   },
-  "total_seconds": 31.8
+  "total_seconds": 41.3
 }

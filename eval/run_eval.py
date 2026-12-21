@@ -28,6 +28,7 @@ from synthetic.somali_typo_holdout import SOMALI_TYPO_HOLDOUT
 from synthetic.urgent_notice_holdout import URGENT_NOTICE_HOLDOUT
 from synthetic.depot_holdout import DEPOT_HOLDOUT
 from synthetic.release_fee_holdout import RELEASE_FEE_HOLDOUT
+from synthetic.draw_withdrawal_holdout import DRAW_WITHDRAWAL_HOLDOUT
 
 ROOT = Path(__file__).resolve().parents[1]
 LABELS = SCAM_CATEGORIES + ["legit"]
@@ -220,6 +221,17 @@ def evaluate() -> dict:
             "false_alarms": [{"id": x["id"], "lang": x["lang"], "risk": x["risk"]} for x in rel_legit if x["pred_scam"]],
             "missed": [{"id": x["id"], "lang": x["lang"], "risk": x["risk"]} for x in rel_scam if not x["pred_scam"]],
         }
+        drw = predict_all(engine, [dict(x, id=f"drw_{i:02d}", lang="ar", label="legit" if not x["is_scam"] else "scam",
+                                        variant="", template_id="") for i, x in enumerate(DRAW_WITHDRAWAL_HOLDOUT)], mode)
+        drw_legit = [x for x in drw if not x["y"]]
+        drw_scam = [x for x in drw if x["y"]]
+        m["draw_withdrawal_holdout"] = {
+            "n_legit": len(drw_legit), "n_scam": len(drw_scam),
+            "legit_false_positive_rate": round(sum(x["pred_scam"] for x in drw_legit) / max(1, len(drw_legit)), 4),
+            "scam_detection_rate": round(sum(x["pred_scam"] for x in drw_scam) / max(1, len(drw_scam)), 4),
+            "false_alarms": [{"id": x["id"], "risk": x["risk"]} for x in drw_legit if x["pred_scam"]],
+            "missed": [{"id": x["id"], "risk": x["risk"]} for x in drw_scam if not x["pred_scam"]],
+        }
         results["modes"][mode] = m
 
     hyb = per_mode_items["hybrid"]
@@ -380,7 +392,18 @@ def write_report(res: dict, path: Path) -> None:
     a("\nAvant la règle (mode hybride) : 2 faux positifs sur 6, 1 arnaque sur 7. Échecs restants, **non corrigés** : "
       "l'arnaque en arabizi (« idfa3 … rusum », mots absents du lexique) ; un retrait légitime « تم سحب » classé en "
       "risque élevé car « سحب » (tirage au sort) est dans le lexique des gains ; un reçu avec « رسوم التحويل » "
-      "(frais de transfert) en risque moyen.\n")
+      "(frais de transfert) en risque moyen. Le retrait « تم سحب » a été corrigé ensuite (section « سحب »).\n")
+    a("\n## Jeu de contrôle « سحب » : retrait ou tirage au sort ? (SYNTHÉTIQUE, arabe, jamais vu à l'entraînement)\n")
+    a("11 messages écrits **avant** la correction du lexique des gains (`synthetic/draw_withdrawal_holdout.py`) : 6 "
+      "messages légitimes sur des **retraits** (reçus, frais de retrait, plafond, discussion) et 5 arnaques au **tirage "
+      "au sort**.\n")
+    a("| Mode | Faux positifs (6 légitimes) | Arnaques détectées (5) |")
+    a("|---|---|---|")
+    for mode in MODES:
+        dw = res["modes"][mode].get("draw_withdrawal_holdout")
+        if dw:
+            a(f"| {mode} | {_pct(dw['legit_false_positive_rate'])} | {_pct(dw['scam_detection_rate'])} |")
+    a("\nAvant la correction (mode hybride) : 5 faux positifs sur 6, 5 arnaques sur 5.\n")
     a("\n## Lecture critique\n")
     a("- Les scores élevés viennent en grande partie du caractère **régulier** du corpus synthétique : mêmes marques "
       "fictives, mêmes domaines réservés (`.test`, `.example`, `.invalid`), mêmes structures de phrase. Sur de vrais SMS, "
@@ -412,6 +435,9 @@ def write_report(res: dict, path: Path) -> None:
     a("- **Frais pour débloquer de l'argent (20/12)** : nouveau trait `release_fee` = frais demandés + but « libérer / "
       "débloquer / activer / recevoir » (لتحرير، لفك، لاستلام، to unlock, si loo furo…) + une somme annoncée (formule de "
       "reçu, gain, ou au moins deux montants). Plancher de risque 0,72. Mesuré sur un jeu de contrôle écrit avant.")
+    a("- **« سحب » en arabe (21/12)** : le mot seul (retrait **ou** tirage) ne compte plus comme gain ; seules les "
+      "formes de tirage comptent (« في سحب », « في السحب », « السحب الشهري/الأسبوعي/السنوي », « السحب على », « سحب "
+      "الجوائز », « سحب اليانصيب »). Mesuré sur un jeu de contrôle écrit avant.")
     a("- Transparence : deux corrections ont été faites après une première évaluation — un bug de distance d'édition "
       "(inversion de lettres « dcahs », trouvé par un test unitaire) et une variante orthographique somali (« ku "
       "guuleystay », vue en démonstration). Aucun seuil ni poids n'a été réglé sur le jeu de test.")

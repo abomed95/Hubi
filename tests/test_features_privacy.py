@@ -124,3 +124,10 @@ def test_release_fee_scam_in_arabic_and_others():
     # a fee mentioned without any "release" purpose, or a single amount, is not this pattern
     assert not feats("تذكير: فاتورة الكهرباء 3 200 فرنك. يرجى الدفع قبل 30 ديسمبر.").flags["release_fee"]
     assert not feats("يرجى الحضور لاستلام البطاقة ودفع رسوم 500 فرنك في الوكالة.").flags["release_fee"]
+
+
+def test_arabic_withdrawal_is_not_a_prize_draw():
+    assert not feats("SahalPay: تم سحب 5 000 فرنك من الوكيل 3301. رسوم السحب 50 فرنك.").flags["prize"]
+    assert not feats("D-Cash: عملية سحب نقدي بقيمة 10 000 فرنك ناجحة.").flags["prize"]
+    assert feats("مبروك! رقمك فاز في السحب الشهري بمبلغ 300 000 فرنك.").flags["prize"]
+    assert feats("مبروك! رقمك ربح 50 000 فرنك في سحب DjibTel.").flags["prize"]
